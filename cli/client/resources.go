@@ -630,8 +630,11 @@ func (c *Client) Positions(ctx context.Context, q PositionQuery) (*PositionList,
 	return &out, loc, err
 }
 
-func (c *Client) Airports(ctx context.Context, q string) (*List[Airport], error) {
-	p := params{"limit": {"100"}}
+func (c *Client) Airports(ctx context.Context, q string, limit int) (*List[Airport], error) {
+	if limit <= 0 {
+		limit = 100
+	}
+	p := params{"limit": {strconv.Itoa(limit)}}
 	p.set("q", q)
 	var out List[Airport]
 	return &out, c.Get(ctx, "/v1/flights/airports", url.Values(p), &out)

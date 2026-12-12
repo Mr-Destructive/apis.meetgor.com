@@ -109,3 +109,12 @@ func TestJSONOutput(t *testing.T) {
 		t.Errorf("got %q called=%v", b.String(), called)
 	}
 }
+
+func TestPerMillionRoundsFloatNoise(t *testing.T) {
+	for in, want := range map[float64]string{0.09999999999999999: "$0.1", 2.5: "$2.5", 0.000035: "$0.000035", 10: "$10"} {
+		v := in
+		if got := PerMillion(&v); got != want {
+			t.Errorf("PerMillion(%v) = %q, want %q", in, got, want)
+		}
+	}
+}

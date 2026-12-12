@@ -1,4 +1,5 @@
 import { HttpError, Params, json, list, notFound, paginate, readJson, type Ctx, type Router } from "../../lib/http"
+import { ifMatchAccepts } from "../../lib/etag"
 import { clientKey } from "../../lib/middleware"
 import { groupIndex, type GroupInfo } from "../common"
 import { ENGINES, type Engine } from "./engines"
@@ -96,7 +97,9 @@ function present(engine: Engine<unknown>, row: Row) {
 }
 
 function sessionResponse(engine: Engine<unknown>, row: Row, status = 200, extra: Record<string, string> = {}): Response {
-  return json(present(engine, row), { status, headers: { etag: etag(row), ...extra } })
+  // no-transform: Cloudflare compresses responses and then weakens strong ETags
+  // (W/"..."), which can never satisfy If-Match. Session bodies are small.
+  return json(present(engine, row), { status, headers: { etag: etag(row), "cache-control": "no-store, no-transform", ...extra } })
 }
 
 async function load(ctx: Ctx, engine: Engine<unknown>): Promise<Row> {
@@ -174,7 +177,7 @@ async function move(ctx: Ctx): Promise<Response> {
   const body = await readJson(ctx.req)
   const row = await load(ctx, engine)
   const ifMatch = ctx.req.headers.get("if-match")
-  if (ifMatch && ifMatch.trim() !== etag(row) && ifMatch.trim() !== "*") {
+  if (ifMatch && !ifMatchAccepts(ifMatch, etag(row))) {
     throw new HttpError(412, "precondition-failed", `Session is at version ${row.version}.`, { current_version: row.version })
   }
   if (row.status === "finished") {

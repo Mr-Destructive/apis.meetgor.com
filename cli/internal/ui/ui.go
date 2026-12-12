@@ -150,7 +150,9 @@ func PerMillion(v *float64) string {
 	if v == nil {
 		return "-"
 	}
-	return "$" + strconv.FormatFloat(*v, 'f', -1, 64)
+	// Round away float noise (0.09999999999999999) but keep sub-cent prices.
+	r, _ := strconv.ParseFloat(strconv.FormatFloat(*v, 'g', 10, 64), 64)
+	return "$" + strconv.FormatFloat(r, 'f', -1, 64)
 }
 
 // Count formats large integers as 1.2M, 128k.

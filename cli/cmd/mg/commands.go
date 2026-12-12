@@ -538,8 +538,9 @@ func cmdFlights(fs *flag.FlagSet) action {
 
 func cmdAirports(fs *flag.FlagSet) action {
 	q := fs.String("q", "", "filter by code, name or city")
+	limit := fs.Int("limit", 100, "how many airports to show")
 	return func(ctx context.Context, a *app, _ []string) error {
-		l, err := a.c.Airports(ctx, *q)
+		l, err := a.c.Airports(ctx, *q, *limit)
 		if err != nil {
 			return err
 		}
