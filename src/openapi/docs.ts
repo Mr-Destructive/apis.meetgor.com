@@ -11,7 +11,7 @@ export function scalarHtml(title: string, specUrl: string): string {
 </head>
 <body>
   <script id="api-reference" data-url="${specUrl}"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference@latest"></script>
+  <script src="/scalar-standalone.js"></script>
 </body>
 </html>`
 }

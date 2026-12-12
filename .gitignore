@@ -7,3 +7,6 @@ assets/
 
 # Scalar standalone (built from fork)
 /scalar-standalone.js
+
+# Scalar fork (QUERY support) is a separate checkout; build-specs copies its bundle
+/scalar

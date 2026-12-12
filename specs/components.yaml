@@ -636,6 +636,91 @@ components:
           default: desc
           description: Sort direction
 
+    FlightQueryResponse:
+      type: object
+      description: |
+        Paginated response containing flights that match the query,
+        along with a summary of the current airspace snapshot.
+      required:
+        - total
+        - limit
+        - offset
+        - summary
+        - items
+      properties:
+        total:
+          type: integer
+          description: Number of flights matching the query filters (before pagination)
+          example: 42
+        limit:
+          type: integer
+          description: Maximum items returned in this response
+          example: 5
+        offset:
+          type: integer
+          description: Number of items skipped for pagination
+          example: 0
+        summary:
+          type: object
+          description: Snapshot-level metadata about the current airspace state
+          required:
+            - generated_at
+            - total_flights
+            - unique_airlines
+            - unique_airports
+            - airborne
+            - on_ground
+          properties:
+            generated_at:
+              type: string
+              format: date-time
+              description: Timestamp of the data snapshot
+              example: "2026-07-07T04:03:13.926571+00:00"
+            total_flights:
+              type: integer
+              description: Total flights in the raw snapshot
+              example: 6879
+            unique_airlines:
+              type: integer
+              description: Distinct airlines present
+              example: 532
+            unique_airports:
+              type: integer
+              description: Distinct airports referenced
+              example: 761
+            airborne:
+              type: integer
+              description: Count of currently airborne flights
+              example: 6030
+            on_ground:
+              type: integer
+              description: Count of flights on the ground
+              example: 849
+        items:
+          type: array
+          description: The filtered and paginated flight results (field-projected if requested)
+          items:
+            $ref: "#/components/schemas/Flight"
+      example:
+        total: 4
+        limit: 5
+        offset: 0
+        summary:
+          generated_at: "2026-07-07T04:03:13.926571+00:00"
+          total_flights: 6879
+          unique_airlines: 532
+          unique_airports: 761
+          airborne: 6030
+          on_ground: 849
+        items:
+          - callsign: "IGO058"
+            airline: "IndiGo Airlines"
+            altitude: 11269.98
+            velocity: 232.84
+            heading: 117.07
+            lat: 19.2088
+            lon: 72.6227
+
     FlightQuery:
       type: object
       description: |

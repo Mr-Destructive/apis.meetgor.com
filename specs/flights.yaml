@@ -6,13 +6,8 @@ info:
     Query live global flight data from the OpenSky Network using the HTTP
     QUERY method (RFC 10008).
 
-    Unlike GET, QUERY accepts a JSON body, making it possible to express
-    complex multi-dimensional filters (altitude ranges, speed ranges,
-    bounding boxes, airlines, countries, etc.) that would be unwieldy or
-    impossible in URL query parameters.
-
-    QUERY is safe and idempotent — it can be cached and retried without
-    side effects, unlike POST.
+    QUERY is safe and idempotent like GET, but accepts a JSON body like POST,
+    making it ideal for complex multi-dimensional filters.
   version: "1.0.0"
   contact:
     name: Meet Gor
@@ -29,8 +24,10 @@ tags:
 paths:
   /flights:
     get:
-      summary: Flight API information
-      description: Returns metadata about the Flight Observatory API and how to use it.
+      summary: API information
+      description: |
+        Returns metadata about the Flight Observatory API and links to
+        documentation. Use the QUERY endpoint (below) to search flights.
       operationId: getFlightsInfo
       tags:
         - Flights
@@ -58,28 +55,11 @@ paths:
     query:
       summary: Query live flights
       description: |
-        Query the latest snapshot of global flight data from the OpenSky
-        Network. The request body is a JSON object where every filter
-        field is optional.
+        Search the latest global flight snapshot with rich multi-dimensional
+        filters expressed as a JSON body.
 
-        **Why QUERY instead of GET or POST?**
-
-        A GET request for the same filters would look like:
-
-        ```
-        GET /flights?callsign=AXB&airline=Air+India&altitude_min=3000&altitude_max=12000&speed_min=100&bbox.south=18.5&bbox.north=19.5&bbox.west=72.5&bbox.east=73.5&on_ground=false&sort=-altitude&limit=50&fields=callsign,airline,altitude,lat,lon
-        ```
-
-        This is:
-        - Unwieldy (long URLs, encoding issues, logging noise)
-        - Flattened (nested structures like bounding boxes are unnatural)
-        - Not cacheable by content
-
-        POST is not ideal because it is not safe or idempotent —
-        searching data should not imply resource creation.
-
-        QUERY solves all of these: structured JSON body, safe & idempotent,
-        cacheable, and self-documenting via the `Accept-Query` header.
+        Every field in the request body is optional — omit fields to skip
+        that filter.
       operationId: queryFlights
       tags:
         - Flights
@@ -91,9 +71,7 @@ paths:
               $ref: "./components.yaml#/components/schemas/FlightQuery"
       responses:
         "200":
-          description: |
-            Flights matching the query, with pagination metadata and a
-            summary of the current airspace snapshot.
+          description: Flights matching the query
           headers:
             Accept-Query:
               schema:
@@ -103,50 +81,49 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                required:
-                  - total
-                  - limit
-                  - offset
-                  - summary
-                  - items
-                properties:
-                  total:
-                    type: integer
-                    description: Number of flights matching the query (before pagination)
-                  limit:
-                    type: integer
-                    description: Maximum items returned in this response
-                  offset:
-                    type: integer
-                    description: Number of items skipped
-                  summary:
-                    type: object
-                    description: Airspace snapshot metadata
-                    properties:
-                      generated_at:
-                        type: string
-                        format: date-time
-                      total_flights:
-                        type: integer
-                      unique_airlines:
-                        type: integer
-                      unique_airports:
-                        type: integer
-                      airborne:
-                        type: integer
-                      on_ground:
-                        type: integer
-                  items:
-                    type: array
-                    description: The matching flights
-                    items:
-                      $ref: "./components.yaml#/components/schemas/Flight"
+                $ref: "./components.yaml#/components/schemas/FlightQueryResponse"
         "400":
           description: Invalid JSON body
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Request body must be valid JSON"
         "415":
-          description: Unsupported media type (Content-Type must be application/json)
+          description: Unsupported media type
+          headers:
+            Accept-Query:
+              schema:
+                type: string
+              example: application/json
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Content-Type must be application/json"
         "422":
-          description: Unprocessable query parameters
+          description: Invalid query parameters
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "limit must be an integer between 1 and 500"
         "502":
           description: Upstream flight data source unavailable
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Failed to fetch flight data"
