@@ -1,0 +1,22 @@
+export interface Env {
+  DB: D1Database
+  ASSETS: Fetcher
+  // Upstream sources. Defaults point at production; tests point them at fixtures.
+  BLOG_RSS_URL?: string
+  LINKS_RSS_URL?: string
+  NEWSLETTER_RSS_URL?: string
+  FLIGHTS_DATA_URL?: string
+  // Bearer token for POST /v1/my/newsletter/refresh. Unset disables the endpoint.
+  REFRESH_TOKEN?: string
+  // Requests per minute per client IP, per isolate. Defaults to 120.
+  RATE_LIMIT_PER_MINUTE?: string
+}
+
+export function upstreams(env: Partial<Env>) {
+  return {
+    blogRss: env.BLOG_RSS_URL || "https://www.meetgor.com/rss.xml",
+    linksRss: env.LINKS_RSS_URL || "https://www.meetgor.com/type/links/rss.xml",
+    newsletterRss: env.NEWSLETTER_RSS_URL || "https://www.meetgor.com/type/newsletter/rss.xml",
+    flights: env.FLIGHTS_DATA_URL || "https://raw.githubusercontent.com/mr-destructive/flight-observatory/main/dashboard/data/latest.json",
+  }
+}
