@@ -11,6 +11,7 @@
 import { after, before, describe, test } from "node:test"
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
+import { request as httpRequest } from "node:http"
 import { resolve, dirname } from "node:path"
 import { fileURLToPath } from "node:url"
 import { start, upstreamHits } from "./lib/harness.mjs"
@@ -509,4 +510,64 @@ describe("security", () => {
     const ok = await call({ method: "POST", path: "/my/newsletter/refresh", headers: { authorization: "Bearer test-token" } })
     assert.equal(ok.res.status, 200)
   })
+})
+
+// Sends a body with Transfer-Encoding: chunked and no Content-Length, on its
+// own connection, since the server answers 413 and stops reading mid-body.
+// wrangler dev's proxy answers the request after one whose body the Worker
+// stopped reading with a 503 "restarted mid-request"; production does not.
+async function chunked(...args) {
+  for (let i = 0; ; i++) {
+    const r = await chunkedOnce(...args)
+    if (i === 4 || r.res.status !== 503 || !r.text.includes("restarted mid-request")) return r
+    await new Promise(ok => setTimeout(ok, 200))
+  }
+}
+
+function chunkedOnce(method, path, contentType, size, prefix = "", suffix = "") {
+  return new Promise((ok, fail) => {
+    const req = httpRequest(new URL(path, base), { method, agent: false, headers: { "content-type": contentType, connection: "close" } }, res => {
+      let text = ""
+      res.setEncoding("utf8")
+      res.on("data", d => (text += d))
+      res.on("end", () => ok({ res: { status: res.statusCode }, text }))
+    })
+    req.on("error", fail)
+    const chunk = Buffer.alloc(1024 * 1024, 97)
+    let sent = 0
+    req.write(prefix)
+    const pump = () => {
+      while (sent < size) {
+        sent += chunk.length
+        if (!req.write(chunk)) return req.once("drain", pump)
+      }
+      req.end(suffix)
+    }
+    pump()
+  })
+}
+
+describe("body limits", () => {
+  const boundary = "----limit"
+  const head = `--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="big.txt"\r\nContent-Type: text/plain\r\n\r\n`
+  const tail = `\r\n--${boundary}--\r\n`
+
+  for (const path of ["/v1/doclet/inspect", "/doclet/v1/inspect"]) {
+    test(`chunked upload over 20 MB is 413 on ${path}`, async () => {
+      const { res, text } = await chunked("POST", path, `multipart/form-data; boundary=${boundary}`, 21 * 1024 * 1024, head, tail)
+      assert.equal(res.status, 413, text.slice(0, 200))
+    })
+  }
+
+  test("chunked upload under 20 MB still works", async () => {
+    const { res } = await chunked("POST", "/v1/doclet/inspect", `multipart/form-data; boundary=${boundary}`, 1024 * 1024, head, tail)
+    assert.equal(res.status, 200)
+  })
+
+  for (const [method, path] of [["QUERY", "/v1/my/blogs"], ["POST", "/v1/games/tic-tac-toe/sessions"], ["POST", "/tokenomics/v1/estimate"]]) {
+    test(`JSON body over 64 KB is 413 on ${method} ${path}`, async () => {
+      const { res, text } = await chunked(method, path, "application/json", 2 * 1024 * 1024, '{"q":"', '"}')
+      assert.equal(res.status, 413, text.slice(0, 200))
+    })
+  }
 })

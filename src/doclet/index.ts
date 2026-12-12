@@ -37,6 +37,50 @@ type FormValue = string | File | null | undefined
 
 const DOCLET_BASE = "/doclet/v1"
 
+// Every upload, and every document fetched from a URL, is capped while it is
+// read. Content-Length alone is not enough: a chunked request has none.
+export const MAX_UPLOAD_BYTES = 20 * 1024 * 1024
+
+export class UploadTooLargeError extends Error {
+  constructor() {
+    super(`Uploads are limited to ${MAX_UPLOAD_BYTES / 1024 / 1024} MB.`)
+  }
+}
+
+export async function readLimited(body: ReadableStream<Uint8Array> | null, declaredLength: string | null, max = MAX_UPLOAD_BYTES): Promise<Uint8Array> {
+  if (declaredLength !== null && Number(declaredLength) > max) {
+    await body?.cancel().catch(() => undefined)
+    throw new UploadTooLargeError()
+  }
+  if (!body) return new Uint8Array()
+  const reader = body.getReader()
+  const chunks: Uint8Array[] = []
+  let total = 0
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    total += value.byteLength
+    if (total > max) {
+      await reader.cancel().catch(() => undefined)
+      throw new UploadTooLargeError()
+    }
+    chunks.push(value)
+  }
+  const out = new Uint8Array(total)
+  let at = 0
+  for (const c of chunks) {
+    out.set(c, at)
+    at += c.byteLength
+  }
+  return out
+}
+
+// Legacy handlers turn input errors into problems; oversize is a 413.
+function inputProblem(error: unknown, fallback: string): Response {
+  if (error instanceof UploadTooLargeError) return problem(413, "Payload Too Large", error.message)
+  return problem(400, "Bad Request", error instanceof Error ? error.message : fallback)
+}
+
 export const CAPABILITIES: DocletCapability[] = [
   { action: "inspect", description: "Detect file type and return metadata", kinds: ["pdf", "docx", "image", "text", "html", "xml", "csv", "markdown", "zip"], supported: true },
   { action: "split", description: "Extract selected PDF pages into a new PDF", kinds: ["pdf"], supported: true },
@@ -209,7 +253,14 @@ async function readFileBytes(file: File): Promise<Uint8Array> {
 }
 
 async function loadInputFromJson(request: Request): Promise<FormInput> {
-  const body = await request.json() as { url?: string; intent?: DocletIntent }
+  const raw = await readLimited(request.body, request.headers.get("content-length"))
+  let body: { url?: string; intent?: DocletIntent }
+  try {
+    body = JSON.parse(new TextDecoder().decode(raw))
+  } catch {
+    throw new Error("The body is not valid JSON.")
+  }
+  if (!body || typeof body !== "object") throw new Error("The body must be a JSON object.")
   if (!body.url) return { intent: body.intent }
   if (!/^https:\/\//i.test(body.url)) throw new Error("url must be an https URL")
   const response = await fetch(body.url)
@@ -224,7 +275,13 @@ async function loadInputFromJson(request: Request): Promise<FormInput> {
 }
 
 async function loadInputFromForm(request: Request): Promise<FormInput> {
-  const form = await request.formData()
+  const raw = await readLimited(request.body, request.headers.get("content-length"))
+  const buffered = new Request(request.url, {
+    method: "POST",
+    headers: { "content-type": request.headers.get("content-type") || "" },
+    body: raw,
+  })
+  const form = await buffered.formData()
   const fileValue = form.get("file")
   const rawFiles = form.getAll("files") as Array<string | File>
   const files = rawFiles.filter(isFile)
@@ -658,7 +715,7 @@ export async function handleDoclet(request: Request): Promise<Response> {
       if (!input.file) return problem(400, "Bad Request", "Provide a file upload or a JSON body with a URL.")
       return inspectInput(input.file)
     } catch (error) {
-      return problem(400, "Bad Request", error instanceof Error ? error.message : "Unable to inspect input.")
+      return inputProblem(error, "Unable to inspect input.")
     }
   }
 
@@ -671,7 +728,7 @@ export async function handleDoclet(request: Request): Promise<Response> {
       const files = input.files && input.files.length > 0 ? input.files : input.file ? [input.file] : []
       return mergePdfs(files, input.intent?.outputName)
     } catch (error) {
-      return problem(400, "Bad Request", error instanceof Error ? error.message : "Unable to merge files.")
+      return inputProblem(error, "Unable to merge files.")
     }
   }
 
@@ -690,7 +747,7 @@ export async function handleDoclet(request: Request): Promise<Response> {
       if (!input.file) return problem(400, "Bad Request", "Provide a file upload or a JSON URL input.")
       return operateSingle(input.file, intent)
     } catch (error) {
-      return problem(400, "Bad Request", error instanceof Error ? error.message : "Unable to process the document.")
+      return inputProblem(error, "Unable to process the document.")
     }
   }
 

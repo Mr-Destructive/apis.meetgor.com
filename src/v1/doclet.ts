@@ -1,5 +1,15 @@
 import { HttpError, json, type Ctx, type Router } from "../lib/http"
-import { CAPABILITIES, PAGE_SIZES, inspectDocument, loadInput, mergePdfs, normalizeAction, operateSingle } from "../doclet"
+import {
+  CAPABILITIES,
+  MAX_UPLOAD_BYTES,
+  PAGE_SIZES,
+  UploadTooLargeError,
+  inspectDocument,
+  loadInput,
+  mergePdfs,
+  normalizeAction,
+  operateSingle,
+} from "../doclet"
 import { groupIndex, type GroupInfo } from "./common"
 
 // Doclet stays on POST. inspect is side-effect free, but its body is a
@@ -7,7 +17,6 @@ import { groupIndex, type GroupInfo } from "./common"
 // multi-megabyte upload buys nothing. operate and merge produce new files.
 
 const BASE = "/v1/doclet"
-const MAX_UPLOAD_BYTES = 20 * 1024 * 1024
 
 function snake(key: string): string {
   return key.replace(/[A-Z]/g, c => `_${c.toLowerCase()}`)
@@ -21,15 +30,13 @@ function snakeKeys(value: unknown): unknown {
   return value
 }
 
-function checkSize(ctx: Ctx): void {
-  const len = Number(ctx.req.headers.get("content-length") || "0")
-  if (len > MAX_UPLOAD_BYTES) {
-    throw new HttpError(413, "payload-too-large", `Uploads are limited to ${MAX_UPLOAD_BYTES / 1024 / 1024} MB.`)
-  }
+function tooLarge(): HttpError {
+  return new HttpError(413, "payload-too-large", `Uploads are limited to ${MAX_UPLOAD_BYTES / 1024 / 1024} MB.`)
 }
 
+// loadInput enforces the size cap while it reads the body, so a chunked
+// upload without Content-Length is held to the same limit.
 async function input(ctx: Ctx) {
-  checkSize(ctx)
   const type = (ctx.req.headers.get("content-type") || "").toLowerCase()
   if (!type.includes("multipart/form-data") && !type.includes("application/json")) {
     throw new HttpError(415, "unsupported-media-type", "Send multipart/form-data with a file field, or JSON with an https url.")
@@ -37,6 +44,7 @@ async function input(ctx: Ctx) {
   try {
     return await loadInput(ctx.req)
   } catch (err) {
+    if (err instanceof UploadTooLargeError) throw tooLarge()
     throw new HttpError(400, "bad-request", err instanceof Error ? err.message : "Could not read the upload.")
   }
 }

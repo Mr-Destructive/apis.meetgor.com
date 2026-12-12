@@ -1,5 +1,5 @@
 import { type Env, upstreams } from "./lib/env"
-import { problemResponse } from "./lib/http"
+import { problemResponse, readBytes } from "./lib/http"
 import { markDeprecated, serve } from "./lib/middleware"
 import { renderLanding } from "./landing"
 import { handleLegacy, legacySuccessor } from "./legacy"
@@ -22,6 +22,17 @@ function landing(): Response {
   })
 }
 
+// Legacy handlers call request.json() directly. Buffer their bodies through
+// the same cap as v1 JSON bodies first; doclet applies its own upload cap.
+async function boundLegacyBody(request: Request, pathname: string): Promise<Request> {
+  if (!request.body || request.method === "GET" || request.method === "HEAD" || pathname.startsWith("/doclet")) return request
+  const body = await readBytes(request)
+  const headers = new Headers(request.headers)
+  headers.delete("content-length")
+  headers.delete("transfer-encoding")
+  return new Request(request.url, { method: request.method, headers, body })
+}
+
 export default {
   async scheduled(_event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {
     ctx.waitUntil(refreshNewsletter(env.DB, upstreams(env).newsletterRss).then(() => undefined))
@@ -38,7 +49,7 @@ export default {
       const v1 = await router.handle(ctx)
       if (v1) return v1
 
-      const legacy = await handleLegacy(request, env)
+      const legacy = await handleLegacy(await boundLegacyBody(request, pathname), env)
       if (legacy) return markDeprecated(legacy, legacySuccessor(pathname))
 
       // Static assets (Scalar bundle, legacy specs).

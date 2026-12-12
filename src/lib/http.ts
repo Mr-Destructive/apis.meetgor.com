@@ -381,6 +381,41 @@ export class Router {
   }
 }
 
+// JSON bodies (QUERY filters, game moves, refresh) are small; cap them while
+// reading so a chunked body cannot stream megabytes into the isolate.
+export const MAX_JSON_BYTES = 64 * 1024
+
+export async function readBytes(req: Request, max = MAX_JSON_BYTES): Promise<Uint8Array> {
+  const tooLarge = () => new HttpError(413, "payload-too-large", `Request bodies here are limited to ${max / 1024} KB.`)
+  const declared = req.headers.get("content-length")
+  if (declared !== null && Number(declared) > max) throw tooLarge()
+  if (!req.body) return new Uint8Array()
+  const reader = req.body.getReader()
+  const chunks: Uint8Array[] = []
+  let total = 0
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    total += value.byteLength
+    if (total > max) {
+      await reader.cancel().catch(() => undefined)
+      throw tooLarge()
+    }
+    chunks.push(value)
+  }
+  const out = new Uint8Array(total)
+  let at = 0
+  for (const c of chunks) {
+    out.set(c, at)
+    at += c.byteLength
+  }
+  return out
+}
+
+async function readText(req: Request): Promise<string> {
+  return new TextDecoder().decode(await readBytes(req))
+}
+
 // RFC 10008: a QUERY without Content-Type, or with a body that does not match
 // it, is a 400. An unsupported format is a 415 that lists Accept-Query.
 async function readQueryBody(req: Request): Promise<Record<string, unknown>> {
@@ -391,9 +426,10 @@ async function readQueryBody(req: Request): Promise<Record<string, unknown>> {
   if (type !== "application/json") {
     throw new HttpError(415, "unsupported-media-type", `Query format ${type} is not supported. Use application/json.`, {}, { "accept-query": ACCEPT_QUERY })
   }
+  const text = await readText(req)
   let body: unknown
   try {
-    body = await req.json()
+    body = JSON.parse(text)
   } catch {
     throw new HttpError(400, "bad-request", "The body is not valid JSON.")
   }
@@ -406,7 +442,7 @@ async function readQueryBody(req: Request): Promise<Record<string, unknown>> {
 // Read a JSON body for POST endpoints.
 export async function readJson<T = Record<string, unknown>>(req: Request, opts: { optional?: boolean } = {}): Promise<T> {
   const type = (req.headers.get("content-type") || "").split(";")[0].trim().toLowerCase()
-  const text = await req.text()
+  const text = await readText(req)
   if (!text.trim()) {
     if (opts.optional) return {} as T
     throw new HttpError(400, "bad-request", "A JSON body is required.")
