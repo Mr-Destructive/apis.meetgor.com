@@ -71,6 +71,14 @@ func main() {
 }
 
 func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
+	tty := false
+	if f, ok := stdout.(*os.File); ok {
+		tty = ui.IsTerminal(f)
+	}
+	// Everything printed can carry server or feed text; strip terminal
+	// control sequences from both streams.
+	stdout, stderr = ui.NewSafeWriter(stdout), ui.NewSafeWriter(stderr)
+
 	cfg, cfgErr := loadConfig()
 	g := &globals{apiURL: client.DefaultBaseURL, color: "auto", timeout: 30 * time.Second}
 	if cfg.APIURL != "" {
@@ -99,10 +107,6 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		fmt.Fprintf(stderr, "mg: config: %v\n", cfgErr)
 	}
 
-	tty := false
-	if f, ok := stdout.(*os.File); ok {
-		tty = ui.IsTerminal(f)
-	}
 	mode := g.color
 	if g.noColor {
 		mode = "never"

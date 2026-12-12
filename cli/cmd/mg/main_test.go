@@ -248,3 +248,24 @@ func TestHelpExitsZero(t *testing.T) {
 		}
 	}
 }
+
+func TestServerTextCannotDriveTheTerminal(t *testing.T) {
+	fakeAPI(t, map[string]func(http.ResponseWriter, *http.Request){
+		"GET /v1/my/blogs": body(`{"data":[{"slug":"a","title":"A post\u001b]52;c;cm0gLXJmIH4=\u0007\u001b]0;pwned\u0007","published_at":"2026-06-22T00:00:00.000Z"}],"page":{"limit":20,"total":1,"next_cursor":null}}`),
+		"GET /v1/my/profile": func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Content-Type", "application/problem+json")
+			w.WriteHeader(500)
+			io.WriteString(w, `{"type":"x","title":"Oops","status":500,"detail":"bad \u001b[2J\u001b]8;;https://evil.example\u0007link"}`)
+		},
+	})
+	_, out, _ := mg(t, "", "blogs", "ls")
+	_, _, errOut := mg(t, "", "profile")
+	for name, s := range map[string]string{"stdout": out, "stderr": errOut} {
+		if strings.ContainsAny(s, "\x1b\x07") {
+			t.Errorf("%s carries control characters: %q", name, s)
+		}
+	}
+	if !strings.Contains(out, "A post]52;c;") || !strings.Contains(errOut, "bad [2J]8;;https://evil.example") {
+		t.Errorf("text around the sequences should still print: %q %q", out, errOut)
+	}
+}
