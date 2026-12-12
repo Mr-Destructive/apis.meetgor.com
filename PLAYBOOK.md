@@ -1,5 +1,8 @@
 # apis.meetgor.com Playbook
 
+The commands below use the pre-v1 paths, which still work but are deprecated.
+For the v1 API see API.md, or start at `curl $BASE/v1`.
+
 ```sh
 BASE=https://apis.meetgor.com
 ```
