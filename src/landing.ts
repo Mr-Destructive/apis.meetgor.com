@@ -1,7 +1,8 @@
-interface LandingApi {
+export interface LandingApi {
   name: string
   description: string
   path: string
+  docs: string
   endpoints: string[]
 }
 
@@ -11,10 +12,6 @@ function esc(value: string): string {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
-}
-
-function docsPath(path: string): string {
-  return `/${path.split("/").filter(Boolean)[0]}/docs`
 }
 
 // Endpoints with {params} or non-GET methods can't be opened in a browser, so they render as text.
@@ -30,7 +27,7 @@ export function renderLanding(apis: LandingApi[]): string {
       <section class="api">
         <div class="api-head">
           <h2><a href="${esc(api.path)}">${esc(api.name)}</a></h2>
-          <a class="docs" href="${esc(docsPath(api.path))}">docs</a>
+          <a class="docs" href="${esc(api.docs)}">docs</a>
         </div>
         <p>${esc(api.description)}</p>
         <ul>${api.endpoints.map(e => `<li>${endpointHtml(e)}</li>`).join("")}</ul>
@@ -89,12 +86,14 @@ export function renderLanding(apis: LandingApi[]): string {
   <header>
     <h1>apis.meetgor.com</h1>
     <p class="sub">Small APIs I built for my own stuff. Free to use, no keys. Be nice to them.</p>
-    <pre>curl https://apis.meetgor.com/my/blogs?limit=3</pre>
+    <pre>curl https://apis.meetgor.com/v1/my/blogs?limit=3</pre>
   </header>
   <main class="grid">${rows}
   </main>
   <footer>
-    <a href="/docs">openapi</a>
+    <a href="/docs">docs</a>
+    <a href="/v1/openapi.json">openapi</a>
+    <a href="/v1">/v1 index</a>
     <a href="https://www.meetgor.com">meetgor.com</a>
     <a href="https://github.com/Mr-Destructive/apis.meetgor.com">source</a>
     <span>JSON for clients, this page for browsers.</span>
