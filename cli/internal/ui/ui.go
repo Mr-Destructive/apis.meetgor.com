@@ -91,7 +91,11 @@ func (o *Output) Printf(format string, a ...any) {
 func (o *Output) Table(header []string, rows [][]string) {
 	if !o.TTY {
 		for _, r := range rows {
-			fmt.Fprintln(o.W, strings.Join(r, "\t"))
+			cells := make([]string, len(r))
+			for i, c := range r {
+				cells[i] = strings.Join(strings.Fields(c), " ") // keep one row per line
+			}
+			fmt.Fprintln(o.W, strings.Join(cells, "\t"))
 		}
 		return
 	}

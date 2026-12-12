@@ -127,8 +127,8 @@ func TestInspectUploadsMultipart(t *testing.T) {
 			t.Fatal(err)
 		}
 		b, _ := io.ReadAll(f)
-		if h.Filename != "notes.md" || string(b) != "# hi" {
-			t.Errorf("file %s = %q", h.Filename, b)
+		if h.Filename != "notes.md" || string(b) != "# hi" || h.Header.Get("Content-Type") != "text/markdown; charset=utf-8" {
+			t.Errorf("file %s (%s) = %q", h.Filename, h.Header.Get("Content-Type"), b)
 		}
 		io.WriteString(w, `{"file":{"name":"notes.md","mime_type":"text/markdown","size":4,"extension":"md"},"kind":"markdown","metadata":{"line_count":1},"supported_actions":["inspect"]}`)
 	})

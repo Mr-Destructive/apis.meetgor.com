@@ -52,8 +52,8 @@ func TestParseKM(t *testing.T) {
 func TestTablePipedIsTabSeparatedWithoutHeader(t *testing.T) {
 	var b bytes.Buffer
 	o := &Output{W: &b}
-	o.Table([]string{"A", "B"}, [][]string{{"x", "y z"}, {"1", "2"}})
-	if b.String() != "x\ty z\n1\t2\n" {
+	o.Table([]string{"A", "B"}, [][]string{{"x", "y z"}, {"1", "two\nlines\there"}})
+	if b.String() != "x\ty z\n1\ttwo lines here\n" {
 		t.Errorf("got %q", b.String())
 	}
 }
