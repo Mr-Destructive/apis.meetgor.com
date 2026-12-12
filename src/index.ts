@@ -15,7 +15,7 @@ function landing(): Response {
     description: g.description,
     path: `/v1/${g.id}`,
     docs: `/v1/${g.id}/docs`,
-    endpoints: g.resources.map(r => (r.methods.includes("GET") ? r.href : `${r.methods.join("|")} ${r.href}`)),
+    endpoints: g.resources.map(r => ({ methods: r.methods, href: r.href })),
   }))
   return new Response(renderLanding(apis), {
     headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600" },
