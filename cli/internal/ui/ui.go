@@ -99,12 +99,10 @@ func (o *Output) Table(header []string, rows [][]string) {
 		}
 		return
 	}
-	tw := tabwriter.NewWriter(o.W, 0, 0, 2, ' ', 0)
-	h := make([]string, len(header))
-	for i, c := range header {
-		h[i] = o.Bold(c)
-	}
-	fmt.Fprintln(tw, strings.Join(h, "\t"))
+	// Align first, then paint the header: escape codes would skew tabwriter's widths.
+	var buf strings.Builder
+	tw := tabwriter.NewWriter(&buf, 0, 0, 2, ' ', 0)
+	fmt.Fprintln(tw, strings.Join(header, "\t"))
 	for _, r := range rows {
 		cells := make([]string, len(r))
 		for i, c := range r {
@@ -113,6 +111,8 @@ func (o *Output) Table(header []string, rows [][]string) {
 		fmt.Fprintln(tw, strings.Join(cells, "\t"))
 	}
 	tw.Flush()
+	head, body, _ := strings.Cut(buf.String(), "\n")
+	fmt.Fprintf(o.W, "%s\n%s", o.Bold(strings.TrimRight(head, " ")), body)
 }
 
 // Truncate shortens s to n runes with an ellipsis.

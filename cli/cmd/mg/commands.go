@@ -439,11 +439,7 @@ func cmdCompare(fs *flag.FlagSet) action {
 				for _, b := range e.Breakdown {
 					parts = append(parts, fmt.Sprintf("%s %s", b.Component, ui.Money(b.Cost)))
 				}
-				name := e.ModelID
-				if e.ModelID == cmp.CheapestModelID {
-					name = a.out.Green(name)
-				}
-				rows = append(rows, []string{name, e.ProviderID, ui.Money(e.TotalCost), strings.Join(parts, ", ")})
+				rows = append(rows, []string{e.ModelID, e.ProviderID, ui.Money(e.TotalCost), strings.Join(parts, ", ")})
 			}
 			a.out.Table([]string{"MODEL", "PROVIDER", "TOTAL", "BREAKDOWN"}, rows)
 			for _, id := range cmp.NotFound {
