@@ -1,6 +1,4 @@
-const FLIGHTS_RAW_URL = "https://raw.githubusercontent.com/mr-destructive/flight-observatory/main/dashboard/data/latest.json"
-
-interface Flight {
+export interface Flight {
   timestamp: string
   icao24: string
   callsign: string
@@ -36,8 +34,8 @@ const SORT_FIELDS = ["altitude", "velocity", "heading", "callsign", "airline", "
 const ALLOWED_ORDERS = ["asc", "desc"]
 const FLIGHT_FIELDS = ["timestamp", "icao24", "callsign", "airline", "origin_country", "lat", "lon", "altitude", "on_ground", "velocity", "heading", "airport"]
 
-async function fetchLatestFlights(): Promise<{ summary: Record<string, unknown>; flights: Flight[] }> {
-  const response = await fetch(FLIGHTS_RAW_URL, {
+export async function fetchLatestFlights(dataUrl: string): Promise<{ summary: Record<string, unknown>; flights: Flight[] }> {
+  const response = await fetch(dataUrl, {
     headers: { "user-agent": "apis.meetgor.com" },
   })
   if (!response.ok) {
@@ -98,7 +96,7 @@ function matchesFlight(flight: Flight, q: FlightQuery): boolean {
   return true
 }
 
-export async function handleFlights(request: Request): Promise<Response> {
+export async function handleFlights(request: Request, dataUrl: string): Promise<Response> {
   const contentType = request.headers.get("Content-Type") || ""
 
   if (!contentType.includes("application/json")) {
@@ -179,7 +177,7 @@ export async function handleFlights(request: Request): Promise<Response> {
 
   let data: { summary: Record<string, unknown>; flights: Flight[] }
   try {
-    data = await fetchLatestFlights()
+    data = await fetchLatestFlights(dataUrl)
   } catch (e) {
     return Response.json(
       { error: "Failed to fetch flight data" },

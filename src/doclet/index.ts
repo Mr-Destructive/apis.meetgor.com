@@ -1,7 +1,7 @@
 import JSZip from "jszip"
 import { degrees, PDFDocument } from "pdf-lib"
 
-interface DocletIntent {
+export interface DocletIntent {
   action: string
   params?: Record<string, unknown>
   outputName?: string
@@ -37,7 +37,7 @@ type FormValue = string | File | null | undefined
 
 const DOCLET_BASE = "/doclet/v1"
 
-const CAPABILITIES: DocletCapability[] = [
+export const CAPABILITIES: DocletCapability[] = [
   { action: "inspect", description: "Detect file type and return metadata", kinds: ["pdf", "docx", "image", "text", "html", "xml", "csv", "markdown", "zip"], supported: true },
   { action: "split", description: "Extract selected PDF pages into a new PDF", kinds: ["pdf"], supported: true },
   { action: "merge", description: "Merge multiple PDFs into one PDF", kinds: ["pdf"], supported: true },
@@ -50,7 +50,7 @@ const CAPABILITIES: DocletCapability[] = [
   { action: "ocr", description: "OCR a raster image or scanned PDF", kinds: ["image", "pdf"], supported: false },
 ]
 
-const PAGE_SIZES: Record<string, [number, number]> = {
+export const PAGE_SIZES: Record<string, [number, number]> = {
   a4: [595.28, 841.89],
   letter: [612, 792],
   legal: [612, 1008],
@@ -75,7 +75,7 @@ function isFile(value: FormValue): value is File {
   return typeof File !== "undefined" && value instanceof File
 }
 
-function normalizeAction(action: string): string {
+export function normalizeAction(action: string): string {
   return action.trim().toLowerCase().replace(/_/g, "-")
 }
 
@@ -211,6 +211,7 @@ async function readFileBytes(file: File): Promise<Uint8Array> {
 async function loadInputFromJson(request: Request): Promise<FormInput> {
   const body = await request.json() as { url?: string; intent?: DocletIntent }
   if (!body.url) return { intent: body.intent }
+  if (!/^https:\/\//i.test(body.url)) throw new Error("url must be an https URL")
   const response = await fetch(body.url)
   if (!response.ok) {
     throw new Error(`Unable to fetch input URL: ${response.status}`)
@@ -242,7 +243,7 @@ async function loadInputFromForm(request: Request): Promise<FormInput> {
   return { file: isFile(fileValue) ? fileValue : undefined, intent: intent || (action ? { action } : undefined) }
 }
 
-async function loadInput(request: Request): Promise<FormInput> {
+export async function loadInput(request: Request): Promise<FormInput> {
   const contentType = request.headers.get("content-type") || ""
   if (contentType.includes("application/json")) return loadInputFromJson(request)
   if (contentType.includes("multipart/form-data")) return loadInputFromForm(request)
@@ -362,7 +363,7 @@ function countLines(text: string): number {
   return text ? text.split(/\r\n|\r|\n/).length : 0
 }
 
-async function inspectDocument(file: File): Promise<DocletInspection> {
+export async function inspectDocument(file: File): Promise<DocletInspection> {
   const bytes = await readFileBytes(file)
   const mimeType = inferMimeType(file, bytes)
   const kind = detectKind(file, mimeType, bytes)
@@ -426,7 +427,7 @@ async function splitPdf(file: File, params: Record<string, unknown>, outputName?
   return makePdfResponse(bytes, outputName || pdfOutputName(file.name, "-split"))
 }
 
-async function mergePdfs(files: File[], outputName?: string): Promise<Response> {
+export async function mergePdfs(files: File[], outputName?: string): Promise<Response> {
   if (files.length < 2) return problem(400, "Bad Request", "Provide at least two PDF files to merge.")
   const out = await PDFDocument.create()
   for (const file of files) {
@@ -567,7 +568,7 @@ async function inspectInput(file: File): Promise<Response> {
   })
 }
 
-async function operateSingle(file: File, intent: DocletIntent): Promise<Response> {
+export async function operateSingle(file: File, intent: DocletIntent): Promise<Response> {
   const action = normalizeAction(intent.action)
   const params = intent.params || {}
   const outputName = intent.outputName

@@ -1,4 +1,4 @@
-interface Fighter {
+export interface Fighter {
   id: string
   name: string
   health: number
@@ -10,7 +10,7 @@ interface Fighter {
   specialDescription: string
 }
 
-interface FightState {
+export interface FightState {
   player: Fighter
   robot: Fighter
   turn: "player" | "robot"
@@ -21,7 +21,7 @@ interface FightState {
   defendBoost: number
 }
 
-const CHARACTERS: Fighter[] = [
+export const CHARACTERS: Fighter[] = [
   { id: "cyber-samurai", name: "Cyber Samurai", health: 100, maxHealth: 100, attack: 18, defense: 12, specialName: "Blade Storm", specialDamage: 35, specialDescription: "Unleash a flurry of quick slashes" },
   { id: "flame-titan", name: "Flame Titan", health: 120, maxHealth: 120, attack: 22, defense: 8, specialName: "Inferno Blast", specialDamage: 45, specialDescription: "Engulf the opponent in flames" },
   { id: "frost-mage", name: "Frost Mage", health: 90, maxHealth: 90, attack: 14, defense: 16, specialName: "Glacial Prison", specialDamage: 30, specialDescription: "Trap opponent in ice and shatter" },
@@ -46,7 +46,7 @@ function createRobot(character: Fighter): Fighter {
   }
 }
 
-function createState(playerChar: Fighter): FightState {
+export function createState(playerChar: Fighter): FightState {
   return {
     player: { ...playerChar, health: playerChar.maxHealth },
     robot: createRobot(playerChar),
@@ -66,7 +66,7 @@ function calcDamage(attacker: Fighter, defender: Fighter, isSpecial: boolean, de
   return { damage, log: `${attacker.name} used ${action} for ${damage} damage!` }
 }
 
-function playerAction(state: FightState, action: string): FightState {
+export function playerAction(state: FightState, action: string): FightState {
   if (state.turn !== "player") return state
   const newState = { ...state, log: [] as string[], defendBoost: 0, round: state.round + 1 }
 

@@ -1,20 +1,22 @@
-import { handleTokenomics } from "./tokenomics"
-import { handleTicTacToe } from "./games/tic-tac-toe"
-import { handleChess } from "./games/chess"
-import { handleRockPaperScissors } from "./games/rock-paper-scissors"
-import { handleHandyCricket } from "./games/handy-cricket"
-import { handleVirtualFight } from "./games/virtual-fight"
-import { handleLlamaline } from "./llamaline"
-import { handleDoclet } from "./doclet"
-import { handleQuiz } from "./quiz"
-import { handleFlights } from "./flights"
-import { scalarHtml } from "./openapi/docs"
-import { renderLanding } from "./landing"
-
-const RSS_URL = "https://www.meetgor.com/type/newsletter/rss.xml"
-const MEETGOR_RSS_URL = "https://www.meetgor.com/rss.xml"
-const MEETGOR_LINKS_RSS_URL = "https://www.meetgor.com/type/links/rss.xml"
-const GOODREADS_RSS_URL = "https://www.goodreads.com/review/list_rss/82596574"
+// Pre-v1 routes. They keep their original response shapes so existing
+// clients do not break; new work goes into src/v1. The entry point adds
+// Deprecation and successor-version Link headers to everything served here.
+import { handleTokenomics } from "../tokenomics"
+import { handleTicTacToe } from "../games/tic-tac-toe"
+import { handleChess } from "../games/chess"
+import { handleRockPaperScissors } from "../games/rock-paper-scissors"
+import { handleHandyCricket } from "../games/handy-cricket"
+import { handleVirtualFight } from "../games/virtual-fight"
+import { handleLlamaline } from "../llamaline"
+import { handleDoclet } from "../doclet"
+import { handleQuiz } from "../quiz"
+import { handleFlights } from "../flights"
+import { scalarHtml } from "../openapi/docs"
+import { upstreams, type Env } from "../lib/env"
+import { problemResponse } from "../lib/http"
+import { loadFeed, toBlogItem, type BlogItem } from "../sources/feeds"
+import { refreshNewsletter } from "../sources/newsletter"
+import { booksUnavailable, getBlogrollLinks, getSocialLinks, thoughtsUnavailable } from "../sources/profile"
 
 interface ApiEntry {
   name: string
@@ -47,41 +49,6 @@ interface ListParams {
   search: string | null
 }
 
-interface GoodreadsItem {
-  title: string
-  link: string
-  book_id: string
-  book_image_url: string
-  book_small_image_url: string
-  book_medium_image_url: string
-  book_large_image_url: string
-  book_description: string
-  author_name: string
-  isbn: string
-  user_name: string
-  user_rating: string
-  user_read_at: string
-  user_date_added: string
-  user_date_created: string
-  user_shelves: string
-  user_review: string
-  average_rating: string
-  book_published: string
-  num_pages: string
-  review: string
-  shelves: string[]
-}
-
-interface BlogItem {
-  title: string
-  link: string
-  content: string
-  description: string
-  pub_date: string
-  slug: string
-  section: "thoughts" | "links" | "posts" | "other"
-}
-
 interface BlogQuery {
   search?: string | {
     query: string
@@ -102,26 +69,7 @@ interface BlogQuery {
   fields?: ("title" | "link" | "content" | "description" | "pub_date" | "slug" | "section")[]
 }
 
-interface SocialLink {
-  name: string
-  handle: string
-  url: string
-}
-
-interface BlogrollLink {
-  name: string
-  site: string
-  feed: string
-  source: string
-  note: string
-}
-
-interface Env {
-  DB: D1Database
-  ASSETS: Fetcher
-}
-
-const apis: ApiEntry[] = [
+export const apis: ApiEntry[] = [
   {
     name: "My API",
     description: "Personal info, books, blog, newsletter, socials, and blogroll",
@@ -206,158 +154,8 @@ const BLOG_SORT_FIELDS = ["pub_date", "title"]
 const BLOG_QUERY_FIELDS = ["title", "link", "content", "description", "pub_date", "slug", "section"]
 const BLOG_SEARCH_FIELDS = ["title", "description", "content"]
 
-function extractTag(text: string, tag: string): string {
-  const match = text.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\/${tag}>`))
-  return match ? match[1].trim() : ""
-}
-
-function extractCdata(text: string): string {
-  const match = text.match(/<!\[CDATA\[([\s\S]*?)\]\]>/)
-  return match ? match[1].trim() : ""
-}
-
-function getPathnameFromLink(link: string): string {
-  try {
-    return new URL(link).pathname.replace(/\/$/, "")
-  } catch {
-    return link
-  }
-}
-
-function normalizeSlugFromLink(link: string): string {
-  const pathname = getPathnameFromLink(link)
-  const parts = pathname.split("/").filter(Boolean)
-  return parts[parts.length - 1] || ""
-}
-
 function normalizeSearchText(text: string): string {
   return text.toLowerCase().replace(/\s+/g, " ").trim()
-}
-
-function parseRssItems(xml: string): NewsletterItem[] {
-  const items: NewsletterItem[] = []
-  const itemRegex = /<item>([\s\S]*?)<\/item>/g
-  let itemMatch
-
-  while ((itemMatch = itemRegex.exec(xml)) !== null) {
-    const raw = itemMatch[1]
-    const title = extractTag(raw, "title")
-    const link = extractTag(raw, "link")
-
-    if (!title || !link) continue
-
-    const rawDescription = extractTag(raw, "description")
-    const description = extractCdata(rawDescription) || rawDescription
-    const rawContent = extractTag(raw, "content")
-    const content = extractCdata(rawContent) || rawContent
-    const rawType = extractTag(raw, "type")
-    const type = extractCdata(rawType) || rawType || "newsletter"
-    const pubDate = extractTag(raw, "pubDate")
-
-    items.push({ title, link, description, content, type, pub_date: pubDate })
-  }
-
-  return items
-}
-
-function parseMeetGorItems(xml: string): BlogItem[] {
-  const items: BlogItem[] = []
-  const itemRegex = /<item>([\s\S]*?)<\/item>/g
-  let itemMatch
-
-  while ((itemMatch = itemRegex.exec(xml)) !== null) {
-    const raw = itemMatch[1]
-    const title = extractTag(raw, "title")
-    const link = extractTag(raw, "link")
-    if (!title || !link) continue
-
-    const rawDescription = extractTag(raw, "description")
-    const description = extractCdata(rawDescription) || rawDescription
-    const rawContent = extractTag(raw, "content")
-    const content = extractCdata(rawContent) || rawContent
-    const pubDate = extractTag(raw, "pubDate")
-    const pathname = getPathnameFromLink(link)
-    const section = pathname.includes("/thoughts/")
-      ? "thoughts"
-      : pathname.includes("/links/")
-        ? "links"
-        : pathname.includes("/posts/")
-          ? "posts"
-          : "other"
-
-    items.push({
-      title,
-      link,
-      content,
-      description,
-      pub_date: pubDate,
-      slug: normalizeSlugFromLink(link),
-      section,
-    })
-  }
-
-  return items
-}
-
-function parseGoodreadsItems(xml: string): GoodreadsItem[] {
-  const items: GoodreadsItem[] = []
-  const itemRegex = /<item>([\s\S]*?)<\/item>/g
-  let itemMatch
-
-  while ((itemMatch = itemRegex.exec(xml)) !== null) {
-    const raw = itemMatch[1]
-    const title = extractCdata(extractTag(raw, "title")) || extractTag(raw, "title")
-    const link = extractCdata(extractTag(raw, "link")) || extractTag(raw, "link")
-    if (!title || !link) continue
-
-    const review = extractCdata(extractTag(raw, "user_review")) || extractTag(raw, "user_review")
-    const userShelves = extractCdata(extractTag(raw, "user_shelves")) || extractTag(raw, "user_shelves")
-
-    items.push({
-      title,
-      link,
-      book_id: extractTag(raw, "book_id"),
-      book_image_url: extractCdata(extractTag(raw, "book_image_url")) || extractTag(raw, "book_image_url"),
-      book_small_image_url: extractCdata(extractTag(raw, "book_small_image_url")) || extractTag(raw, "book_small_image_url"),
-      book_medium_image_url: extractCdata(extractTag(raw, "book_medium_image_url")) || extractTag(raw, "book_medium_image_url"),
-      book_large_image_url: extractCdata(extractTag(raw, "book_large_image_url")) || extractTag(raw, "book_large_image_url"),
-      book_description: extractCdata(extractTag(raw, "book_description")) || extractTag(raw, "book_description"),
-      author_name: extractTag(raw, "author_name"),
-      isbn: extractTag(raw, "isbn"),
-      user_name: extractTag(raw, "user_name"),
-      user_rating: extractTag(raw, "user_rating"),
-      user_read_at: extractCdata(extractTag(raw, "user_read_at")) || extractTag(raw, "user_read_at"),
-      user_date_added: extractCdata(extractTag(raw, "user_date_added")) || extractTag(raw, "user_date_added"),
-      user_date_created: extractCdata(extractTag(raw, "user_date_created")) || extractTag(raw, "user_date_created"),
-      user_shelves: userShelves,
-      user_review: review,
-      average_rating: extractTag(raw, "average_rating"),
-      book_published: extractTag(raw, "book_published"),
-      num_pages: extractTag(raw, "num_pages"),
-      review,
-      shelves: userShelves
-        .split(",")
-        .map(shelf => shelf.trim())
-        .filter(Boolean),
-    })
-  }
-
-  return items
-}
-
-async function fetchXml(url: string, init?: RequestInit): Promise<string> {
-  const headers = new Headers(init?.headers)
-  headers.set("user-agent", "Mozilla/5.0 (apis.meetgor.com)")
-  const response = await fetch(url, {
-    ...init,
-    headers,
-  })
-
-  if (!response.ok) {
-    throw new Error(`Failed to fetch ${url}: ${response.status}`)
-  }
-
-  return response.text()
 }
 
 function parseListQuery(url: URL): ListParams {
@@ -365,27 +163,6 @@ function parseListQuery(url: URL): ListParams {
   const offset = Math.max(parseInt(url.searchParams.get("offset") || "0") || 0, 0)
   const search = url.searchParams.get("search")
   return { limit, offset, search }
-}
-
-function normalizeShelfName(shelf: string | null): string {
-  const value = (shelf || "all").toLowerCase().trim()
-  if (value === "tbr") return "to-read"
-  if (value === "reading") return "currently-reading"
-  return value
-}
-
-function matchesShelf(item: GoodreadsItem, shelf: string): boolean {
-  if (shelf === "all") return true
-  const explicitShelves = item.shelves.length > 0
-    ? item.shelves
-    : item.user_shelves.split(",").map(s => s.trim()).filter(Boolean)
-
-  if (shelf === "read") {
-    const hasReadSignal = Number(item.user_rating || "0") > 0 || item.user_review.trim().length > 0 || item.user_read_at.trim().length > 0
-    return explicitShelves.includes("read") || hasReadSignal
-  }
-
-  return explicitShelves.includes(shelf)
 }
 
 function matchesText(fields: string[], search: string | null): boolean {
@@ -411,8 +188,8 @@ function matchesBlogQuery(item: BlogItem, q: BlogQuery): boolean {
     if (terms.length === 0) return false
 
     const match = mode === "all"
-      ? terms.every(term => searchFields.some(field => normalizeSearchText(item[field as keyof BlogItem]).includes(term)))
-      : terms.some(term => searchFields.some(field => normalizeSearchText(item[field as keyof BlogItem]).includes(term)))
+      ? terms.every(term => searchFields.some(field => normalizeSearchText(String(item[field as keyof BlogItem])).includes(term)))
+      : terms.some(term => searchFields.some(field => normalizeSearchText(String(item[field as keyof BlogItem])).includes(term)))
 
     if (!match) return false
   }
@@ -428,125 +205,24 @@ function matchesBlogQuery(item: BlogItem, q: BlogQuery): boolean {
   return true
 }
 
+function legacyItem({ categories: _, ...item }: BlogItem) {
+  return item
+}
+
 function paginate<T>(items: T[], limit: number, offset: number): T[] {
   return items.slice(offset, offset + limit)
 }
 
-function getGoodreadsBookSummary(item: GoodreadsItem) {
-  return {
-    title: item.title,
-    link: item.link,
-    slug: normalizeSlugFromLink(item.link),
-    book_id: item.book_id,
-    author_name: item.author_name,
-    book_image_url: item.book_image_url,
-    average_rating: item.average_rating,
-    user_rating: item.user_rating,
-    user_read_at: item.user_read_at,
-    user_date_added: item.user_date_added,
-    user_shelves: item.user_shelves,
-    shelves: item.shelves,
-  }
+async function fetchMeetGorPosts(env: Env): Promise<BlogItem[]> {
+  return (await loadFeed(upstreams(env).blogRss)).map(toBlogItem)
 }
 
-function getGoodreadsBookReview(item: GoodreadsItem) {
-  return {
-    ...getGoodreadsBookSummary(item),
-    book_description: item.book_description,
-    isbn: item.isbn,
-    user_review: item.user_review,
-    review: item.review,
-    book_published: item.book_published,
-    num_pages: item.num_pages,
-    user_name: item.user_name,
-    user_date_created: item.user_date_created,
-    book_small_image_url: item.book_small_image_url,
-    book_medium_image_url: item.book_medium_image_url,
-    book_large_image_url: item.book_large_image_url,
-    link: item.link,
-  }
-}
-
-async function fetchMeetGorPosts(): Promise<BlogItem[]> {
-  const xml = await fetchXml(MEETGOR_RSS_URL)
-  return parseMeetGorItems(xml)
-}
-
-async function fetchGoodreadsBooks(): Promise<GoodreadsItem[]> {
-  const allItems: GoodreadsItem[] = []
-  const PER_PAGE = 200
-
-  for (let page = 1; page <= 10; page++) {
-    const url = `${GOODREADS_RSS_URL}?per_page=${PER_PAGE}&page=${page}`
-    const xml = await fetchXml(url)
-    const items = parseGoodreadsItems(xml)
-    if (items.length === 0) break
-    allItems.push(...items)
-  }
-
-  return allItems
-}
-
-async function loadGoodreadsBooks(): Promise<GoodreadsItem[] | Response> {
-  try {
-    return await fetchGoodreadsBooks()
-  } catch (err) {
-    return Response.json(
-      { error: "Goodreads feed unavailable", detail: err instanceof Error ? err.message : String(err) },
-      { status: 502 },
-    )
-  }
-}
-
-async function handleGoodreadsBooks(url: URL): Promise<Response> {
+async function handleLinks(url: URL, env: Env): Promise<Response> {
+  const section = "links"
   const { limit, offset, search } = parseListQuery(url)
-  const shelf = normalizeShelfName(url.searchParams.get("shelf"))
-  const books = await loadGoodreadsBooks()
-  if (books instanceof Response) return books
-
-  const filtered = books.filter(item => matchesShelf(item, shelf) && matchesText([item.title, item.author_name, item.user_review], search))
-  const items = paginate(filtered, limit, offset).map(getGoodreadsBookSummary)
-
-  return Response.json({
-    shelf,
-    total: filtered.length,
-    limit,
-    offset,
-    items,
-  })
-}
-
-async function handleGoodreadsReviews(url: URL): Promise<Response> {
-  const { limit, offset, search } = parseListQuery(url)
-  const shelf = normalizeShelfName(url.searchParams.get("shelf"))
-  const books = await loadGoodreadsBooks()
-  if (books instanceof Response) return books
-
-  const reviewed = books.filter(item => {
-    const hasReview = item.user_review.trim().length > 0
-    const hasRating = Number(item.user_rating || "0") > 0
-    return hasReview || hasRating
-  })
-
-  const filtered = reviewed.filter(item => matchesShelf(item, shelf) && matchesText([item.title, item.author_name, item.user_review], search))
-  const items = paginate(filtered, limit, offset).map(getGoodreadsBookReview)
-
-  return Response.json({
-    shelf,
-    total: filtered.length,
-    limit,
-    offset,
-    items,
-  })
-}
-
-async function handleMeetGorSection(url: URL, section: "thoughts" | "links"): Promise<Response> {
-  const { limit, offset, search } = parseListQuery(url)
-  const posts = section === "links"
-    ? parseMeetGorItems(await fetchXml(MEETGOR_LINKS_RSS_URL))
-    : await fetchMeetGorPosts()
+  const posts = (await loadFeed(upstreams(env).linksRss)).map(toBlogItem)
   const filtered = posts.filter(item => item.section === section && matchesText([item.title, item.description, item.content], search))
-  const items = paginate(filtered, limit, offset)
+  const items = paginate(filtered, limit, offset).map(legacyItem)
 
   return Response.json({
     section,
@@ -557,11 +233,11 @@ async function handleMeetGorSection(url: URL, section: "thoughts" | "links"): Pr
   })
 }
 
-async function handleAllBlogPosts(url: URL): Promise<Response> {
+async function handleAllBlogPosts(url: URL, env: Env): Promise<Response> {
   const { limit, offset, search } = parseListQuery(url)
-  const posts = await fetchMeetGorPosts()
+  const posts = await fetchMeetGorPosts(env)
   const filtered = posts.filter(item => matchesText([item.title, item.description, item.content], search))
-  const items = paginate(filtered, limit, offset)
+  const items = paginate(filtered, limit, offset).map(legacyItem)
 
   return Response.json({
     total: filtered.length,
@@ -571,7 +247,7 @@ async function handleAllBlogPosts(url: URL): Promise<Response> {
   })
 }
 
-async function handleBlogQuery(request: Request): Promise<Response> {
+async function handleBlogQuery(request: Request, env: Env): Promise<Response> {
   const contentType = request.headers.get("Content-Type") || ""
 
   if (!contentType.includes("application/json")) {
@@ -658,7 +334,7 @@ async function handleBlogQuery(request: Request): Promise<Response> {
     }
   }
 
-  const posts = await fetchMeetGorPosts()
+  const posts = await fetchMeetGorPosts(env)
   let filtered = posts.filter(item => matchesBlogQuery(item, query))
 
   if (query.sort) {
@@ -684,7 +360,7 @@ async function handleBlogQuery(request: Request): Promise<Response> {
         }
         return projected
       })
-    : paginated
+    : paginated.map(legacyItem)
 
   return Response.json(
     {
@@ -702,87 +378,6 @@ async function handleBlogQuery(request: Request): Promise<Response> {
   )
 }
 
-function getSocialLinks(): SocialLink[] {
-  return [
-    { name: "Email", handle: "gormeet711@gmail.com", url: "mailto:gormeet711@gmail.com" },
-    { name: "GitHub", handle: "Mr-Destructive", url: "https://github.com/Mr-Destructive" },
-    { name: "X", handle: "@MeetGor21", url: "https://twitter.com/MeetGor21" },
-    { name: "LinkedIn", handle: "meetgor", url: "https://www.linkedin.com/in/meetgor/" },
-    { name: "Bluesky", handle: "meetgor.bsky.social", url: "https://bsky.app/profile/meetgor.bsky.social" },
-    { name: "YouTube", handle: "Meet-Technically", url: "https://www.youtube.com/@Meet-Technically" },
-    { name: "Twitch", handle: "Meet_Gor", url: "https://www.twitch.tv/Meet_Gor" },
-    { name: "dev.to", handle: "mr_destructive", url: "https://dev.to/mr_destructive" },
-  ]
-}
-
-function getBlogrollLinks(): BlogrollLink[] {
-  return [
-    {
-      name: "Zed",
-      site: "https://zed.dev/blog",
-      feed: "https://zed.dev/blog.rss",
-      source: "https://www.meetgor.com/links/zed-blog-software-is-made-between-commits",
-      note: "High-signal product and engineering writing around the editor and agent workflows.",
-    },
-    {
-      name: "Sean Goedecke",
-      site: "https://www.seangoedecke.com",
-      feed: "https://www.seangoedecke.com/rss.xml",
-      source: "https://www.meetgor.com/links/sean-goedecke-wired-projects-i-shipped-with-ai",
-      note: "Clear, skeptical writing on software teams, product work, and AI.",
-    },
-    {
-      name: "API Evangelist",
-      site: "https://apievangelist.com",
-      feed: "https://apievangelist.com/feed.xml",
-      source: "https://www.meetgor.com/links/api-evangelist-replacing-the-petstore-openapi-with-the-train-travel-openapi-specs",
-      note: "Useful if you care about OpenAPI, API governance, and practical API design.",
-    },
-    {
-      name: "Lorna Jane Mitchell",
-      site: "https://lornajane.net/blog",
-      feed: "https://lornajane.net/feed",
-      source: "https://www.meetgor.com/links/lorna-jane-s-blog",
-      note: "Consistently strong API and developer-experience posts.",
-    },
-    {
-      name: "Bob Belderbos",
-      site: "https://belderbos.dev/blog",
-      feed: "https://belderbos.dev/atom.xml",
-      source: "https://www.meetgor.com/links/belderbos-dev-rust-is-for-people-who-want-to-be-punished-now-jochen-trusts-it-more-than-python",
-      note: "Python, Rust, and AI with a practical coaching angle.",
-    },
-    {
-      name: "Kevin Kelly",
-      site: "https://kk.org/thetechnium",
-      feed: "https://feedpress.me/thetechnium",
-      source: "https://www.meetgor.com/links/kevin-kelly-substack-your-most-improbable-life",
-      note: "Long-form thinking about tech, culture, and improbable futures.",
-    },
-    {
-      name: "Waylon Walker",
-      site: "https://waylonwalker.com",
-      feed: "https://waylonwalker.com/rss.xml",
-      source: "https://www.meetgor.com/links/why-building-my-blog-is-more-fun-than-filling-it",
-      note: "Thoughtful personal writing about RSS, self-hosting, and building his own web stack.",
-    },
-    {
-      name: "Dave Rupert",
-      site: "https://daverupert.com",
-      feed: "https://daverupert.com/atom.xml",
-      source: "https://daverupert.com/2025/03/tag-you-re-it/",
-      note: "Web craft, tooling, and browser-era writing with a strong RSS culture.",
-    },
-    {
-      name: "Chris Coyier",
-      site: "https://chriscoyier.net",
-      feed: "https://chriscoyier.net/feed/",
-      source: "https://chriscoyier.net/2026/06/01/social-rss-2/",
-      note: "Practical web publishing and RSS-adjacent notes from a long-time web author.",
-    },
-  ]
-}
-
 async function handleBlogroll(url: URL): Promise<Response> {
   const { limit, offset, search } = parseListQuery(url)
   const entries = getBlogrollLinks()
@@ -797,40 +392,6 @@ async function handleBlogroll(url: URL): Promise<Response> {
     offset,
     items,
   })
-}
-
-// RSS dates look like "Fri, 04 Dec 2026 00:00:00 GMT", which sort by weekday as text.
-function toIsoDate(value: string): string {
-  const parsed = Date.parse(value)
-  return Number.isNaN(parsed) ? value : new Date(parsed).toISOString()
-}
-
-async function fetchAndStoreRss(db: D1Database): Promise<NewsletterItem[]> {
-  const response = await fetch(RSS_URL)
-  if (!response.ok) throw new Error(`Failed to fetch ${RSS_URL}: ${response.status}`)
-  const xml = await response.text()
-  const items = parseRssItems(xml)
-
-  const stmt = db.prepare(
-    `INSERT INTO newsletter_items (title, link, description, content, type, pub_date)
-     VALUES (?, ?, ?, ?, ?, ?)
-     ON CONFLICT(link) DO UPDATE SET
-       title = excluded.title,
-       description = excluded.description,
-       content = excluded.content,
-       type = excluded.type,
-       pub_date = excluded.pub_date`
-  )
-
-  const batch = items.map(item =>
-    stmt.bind(item.title, item.link, item.description, item.content, item.type, toIsoDate(item.pub_date))
-  )
-
-  if (batch.length > 0) {
-    await db.batch(batch)
-  }
-
-  return items
 }
 
 function parseListParams(url: URL): NewsletterListParams {
@@ -851,7 +412,7 @@ function getSlugFromLink(link: string): string {
   return parts[parts.length - 1]
 }
 
-async function handleNewsletterList(url: URL, db: D1Database): Promise<Response> {
+async function handleNewsletterList(url: URL, db: D1Database, env: Env): Promise<Response> {
   const { limit, offset, search, sort, order } = parseListParams(url)
   const conditions: string[] = []
   const bindParams: (string | number)[] = []
@@ -874,14 +435,15 @@ async function handleNewsletterList(url: URL, db: D1Database): Promise<Response>
   ).bind(...bindParams, limit, offset).all<NewsletterItem>()
 
   if (items.length === 0 && !search && offset === 0) {
-    const rssItems = await fetchAndStoreRss(db)
+    await refreshNewsletter(db, upstreams(env).newsletterRss)
 
     const { results: fresh } = await db.prepare(
       `SELECT id, title, link, description, type, pub_date FROM newsletter_items ORDER BY ${orderClause} LIMIT ? OFFSET ?`
     ).bind(limit, offset).all<NewsletterItem>()
 
+    const refreshedTotal = await db.prepare("SELECT COUNT(*) AS n FROM newsletter_items").first<number>("n")
     return Response.json({
-      total: fresh.length,
+      total: refreshedTotal ?? fresh.length,
       limit,
       offset,
       items: fresh.map(item => ({ ...item, slug: getSlugFromLink(item.link) })),
@@ -912,8 +474,8 @@ async function handleNewsletterSingle(pathSegments: string[], db: D1Database): P
   return Response.json({ item: { ...item, slug: getSlugFromLink(item.link) } })
 }
 
-async function handleNewsletterRefresh(db: D1Database): Promise<Response> {
-  const items = await fetchAndStoreRss(db)
+async function handleNewsletterRefresh(db: D1Database, env: Env): Promise<Response> {
+  const items = await refreshNewsletter(db, upstreams(env).newsletterRss)
   return Response.json({ message: "Newsletter refreshed", count: items.length })
 }
 
@@ -929,12 +491,12 @@ async function handleNewsletterStats(db: D1Database): Promise<Response> {
   return Response.json({ stats })
 }
 
-async function handleNewsletter(request: Request, url: URL, db: D1Database): Promise<Response> {
+async function handleNewsletter(request: Request, url: URL, db: D1Database, env: Env): Promise<Response> {
   const path = url.pathname.replace(/\/$/, "")
   const basePath = "/my/newsletter"
 
   if (path === basePath) {
-    return handleNewsletterList(url, db)
+    return handleNewsletterList(url, db, env)
   }
 
   const rest = path.slice(basePath.length + 1)
@@ -944,7 +506,7 @@ async function handleNewsletter(request: Request, url: URL, db: D1Database): Pro
     if (request.method !== "POST") {
       return Response.json({ error: "Method not allowed. Use POST." }, { status: 405 })
     }
-    return handleNewsletterRefresh(db)
+    return handleNewsletterRefresh(db, env)
   }
 
   if (rest === "stats") {
@@ -954,16 +516,11 @@ async function handleNewsletter(request: Request, url: URL, db: D1Database): Pro
   return handleNewsletterSingle(segments, db)
 }
 
-function handleRootHtml(): Response {
-  return new Response(renderLanding(apis), {
-    headers: { "content-type": "text/html; charset=utf-8" },
-  })
-}
-
 function handleRoot(): Response {
   return Response.json({
     name: "apis.meetgor.com",
     version: "1.0.0",
+    v1: "/v1",
     apis,
   })
 }
@@ -1030,117 +587,112 @@ function serveDocs(title: string, specUrl: string): Response {
   })
 }
 
-export default {
-  async scheduled(_event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {
-    ctx.waitUntil(fetchAndStoreRss(env.DB).then(() => undefined))
-  },
+// Pre-v1 routes. Returns null when the path is not a legacy route.
+export async function handleLegacy(request: Request, env: Env): Promise<Response | null> {
+  const url = new URL(request.url)
+  const pathname = url.pathname
 
-  async fetch(request: Request, env: Env): Promise<Response> {
-    const url = new URL(request.url)
-    const pathname = url.pathname
+  if (pathname === "/") return handleRoot()
+  if (pathname === "/docs" || pathname === "/docs/legacy") return serveDocs("apis.meetgor.com", "/docs/openapi.yaml")
 
-    if (pathname === "/") {
-      const accept = request.headers.get("accept") || ""
-      return accept.includes("text/html") ? handleRootHtml() : handleRoot()
-    }
-    if (pathname === "/docs") return serveDocs("apis.meetgor.com", "/docs/openapi.yaml")
+  if (pathname === "/my") return handleMy()
+  if (pathname === "/my/docs") return serveDocs("My API", "/my/docs/openapi.yaml")
+  if (pathname.startsWith("/my/newsletter")) {
+    if (pathname === "/my/newsletter/docs") return serveDocs("Newsletter API", "/my/newsletter/docs/openapi.yaml")
+    return handleNewsletter(request, url, env.DB, env)
+  }
+  // Goodreads stopped serving the shelf feed (404), and the blog has no
+  // thoughts feed. Say so instead of returning empty lists.
+  if (pathname === "/my/books" || pathname === "/my/books/reviews") {
+    return problemResponse(503, "source-unavailable", booksUnavailable)
+  }
+  if (pathname === "/my/thoughts") {
+    return problemResponse(503, "source-unavailable", thoughtsUnavailable)
+  }
+  if (pathname === "/my/links") {
+    return handleLinks(url, env)
+  }
+  if (pathname === "/my/blogs") {
+    if (request.method === "GET") return handleAllBlogPosts(url, env)
+    if (request.method === "QUERY") return handleBlogQuery(request, env)
+    return Response.json({ error: "Method not allowed. Use GET or QUERY." }, { status: 405 })
+  }
+  if (pathname === "/my/blogroll") {
+    return handleBlogroll(url)
+  }
+  if (pathname === "/my/socials") {
+    return Response.json({
+      name: "Meet Gor",
+      tree: getSocialLinks(),
+    })
+  }
 
-    if (pathname === "/my") return handleMy()
-    if (pathname === "/my/docs") return serveDocs("My API", "/my/docs/openapi.yaml")
-    if (pathname.startsWith("/my/newsletter")) {
-      if (pathname === "/my/newsletter/docs") return serveDocs("Newsletter API", "/my/newsletter/docs/openapi.yaml")
-      return handleNewsletter(request, url, env.DB)
-    }
-    if (pathname === "/my/books") {
-      return handleGoodreadsBooks(url)
-    }
-    if (pathname === "/my/books/reviews") {
-      return handleGoodreadsReviews(url)
-    }
-    if (pathname === "/my/thoughts") {
-      return handleMeetGorSection(url, "thoughts")
-    }
-    if (pathname === "/my/links") {
-      return handleMeetGorSection(url, "links")
-    }
-    if (pathname === "/my/blogs") {
-      if (request.method === "GET") return handleAllBlogPosts(url)
-      if (request.method === "QUERY") return handleBlogQuery(request)
-      return Response.json({ error: "Method not allowed. Use GET or QUERY." }, { status: 405 })
-    }
-    if (pathname === "/my/blogroll") {
-      return handleBlogroll(url)
-    }
-    if (pathname === "/my/socials") {
-      return Response.json({
-        name: "Meet Gor",
-        tree: getSocialLinks(),
-      })
-    }
+  if (pathname === "/games") return handleGames()
+  if (pathname === "/games/docs") return serveDocs("Games API", "/games/docs/openapi.yaml")
+  for (const [slug, title, handler] of GAME_ROUTES) {
+    if (pathname === `/games/${slug}/docs`) return serveDocs(title, `/games/${slug}/docs/openapi.yaml`)
+    if (pathname === `/games/${slug}`) return handler(request)
+  }
 
-    if (pathname === "/games") return handleGames()
-    if (pathname === "/games/docs") return serveDocs("Games API", "/games/docs/openapi.yaml")
-    if (pathname.startsWith("/games/tic-tac-toe")) {
-      if (pathname === "/games/tic-tac-toe") return handleTicTacToe(request)
-      if (pathname === "/games/tic-tac-toe/docs") return serveDocs("Tic Tac Toe", "/games/tic-tac-toe/docs/openapi.yaml")
-    }
-    if (pathname === "/games/chess" || pathname === "/games/chess/docs") {
-      if (pathname === "/games/chess/docs") return serveDocs("Chess", "/games/chess/docs/openapi.yaml")
-      return handleChess(request)
-    }
-    if (pathname === "/games/rock-paper-scissors" || pathname === "/games/rock-paper-scissors/docs") {
-      if (pathname === "/games/rock-paper-scissors/docs") return serveDocs("Rock Paper Scissors", "/games/rock-paper-scissors/docs/openapi.yaml")
-      return handleRockPaperScissors(request)
-    }
-    if (pathname === "/games/handy-cricket" || pathname === "/games/handy-cricket/docs") {
-      if (pathname === "/games/handy-cricket/docs") return serveDocs("Handy Cricket", "/games/handy-cricket/docs/openapi.yaml")
-      return handleHandyCricket(request)
-    }
-    if (pathname === "/games/virtual-fight" || pathname === "/games/virtual-fight/docs") {
-      if (pathname === "/games/virtual-fight/docs") return serveDocs("Virtual Fight", "/games/virtual-fight/docs/openapi.yaml")
-      return handleVirtualFight(request)
-    }
+  if (pathname === "/quiz" || pathname.startsWith("/quiz/")) {
+    if (pathname === "/quiz/docs") return serveDocs("Quiz API", "/quiz/docs/openapi.yaml")
+    return handleQuiz(request)
+  }
 
-    if (pathname === "/quiz" || pathname.startsWith("/quiz/")) {
-      if (pathname === "/quiz/docs") return serveDocs("Quiz API", "/quiz/docs/openapi.yaml")
-      return handleQuiz(request)
-    }
+  if (pathname === "/llamaline/docs") return serveDocs("Llamaline API", "/llamaline/docs/openapi.yaml")
+  if (pathname.startsWith("/llamaline/")) return handleLlamaline(request, env)
 
-    if (pathname === "/llamaline/docs") return serveDocs("Llamaline API", "/llamaline/docs/openapi.yaml")
-    if (pathname.startsWith("/llamaline")) {
-      return handleLlamaline(request, env)
-    }
+  if (pathname === "/doclet/docs") return serveDocs("Doclet API", "/doclet/docs/openapi.yaml")
+  // /doclet was advertised in the root index but only /doclet/v1 answered.
+  if (pathname === "/doclet") return handleDoclet(new Request(new URL("/doclet/v1", url), request))
+  if (pathname.startsWith("/doclet/")) return handleDoclet(request)
 
-    if (pathname === "/doclet/docs") return serveDocs("Doclet API", "/doclet/docs/openapi.yaml")
-    if (pathname.startsWith("/doclet")) {
-      return handleDoclet(request)
-    }
+  if (pathname === "/flights") {
+    if (request.method === "QUERY") return handleFlights(request, upstreams(env).flights)
+    if (request.method === "GET") return Response.json({
+      name: "Flight Observatory API",
+      description: "Query live global flight data from the OpenSky Network via the HTTP QUERY method (RFC 10008).",
+      usage: "Send a QUERY request with Content-Type: application/json and a JSON body of filters. See /flights/docs for full schema.",
+      methods: ["QUERY"],
+      docs: "/flights/docs",
+    })
+    return Response.json({ error: "Method not allowed. Use QUERY." }, { status: 405 })
+  }
+  if (pathname === "/flights/docs") return serveDocs("Flight Observatory", "/flights/docs/openapi.yaml")
 
-    if (pathname === "/flights") {
-      if (request.method === "QUERY") return handleFlights(request)
-      if (request.method === "GET") return Response.json({
-        name: "Flight Observatory API",
-        description: "Query live global flight data from the OpenSky Network via the HTTP QUERY method (RFC 10008).",
-        usage: "Send a QUERY request with Content-Type: application/json and a JSON body of filters. See /flights/docs for full schema.",
-        methods: ["QUERY"],
-        docs: "/flights/docs",
-      })
-      return Response.json({ error: "Method not allowed. Use QUERY." }, { status: 405 })
-    }
-    if (pathname === "/flights/docs") return serveDocs("Flight Observatory", "/flights/docs/openapi.yaml")
+  if (pathname === "/tokenomics/docs") return serveDocs("Tokenomics API", "/tokenomics/docs/openapi.yaml")
+  if (pathname.startsWith("/tokenomics/")) return handleTokenomics(request, env)
 
-    if (pathname === "/tokenomics/docs") return serveDocs("Tokenomics API", "/tokenomics/docs/openapi.yaml")
-    if (pathname.startsWith("/tokenomics")) {
-      return handleTokenomics(request, env)
-    }
+  return null
+}
 
-    // Try static assets (scalar-standalone.js, etc.)
-    try {
-      const asset = await env.ASSETS.fetch(request)
-      if (asset.status !== 404) return asset
-    } catch {
-      // ASSETS binding unavailable or request failed
-    }
-    return Response.json({ error: "Not found" }, { status: 404 })
-  },
+const GAME_ROUTES: [string, string, (r: Request) => Promise<Response>][] = [
+  ["tic-tac-toe", "Tic Tac Toe", handleTicTacToe],
+  ["chess", "Chess", handleChess],
+  ["rock-paper-scissors", "Rock Paper Scissors", handleRockPaperScissors],
+  ["handy-cricket", "Handy Cricket", handleHandyCricket],
+  ["virtual-fight", "Virtual Fight", handleVirtualFight],
+]
+
+// The v1 resource that replaces a legacy path, for the successor-version link.
+export function legacySuccessor(pathname: string): string | null {
+  const p = pathname.replace(/\/$/, "")
+  if (p === "" || p === "/docs/legacy") return "/v1"
+  if (p.endsWith("/docs")) return "/docs"
+  const rules: [RegExp, string][] = [
+    [/^\/my$/, "/v1/my/profile"],
+    [/^\/my\/books(\/reviews)?$/, "/v1/my/books"],
+    [/^\/my\/(thoughts|links|blogs|blogroll|socials)$/, "/v1/my/$1"],
+    [/^\/my\/newsletter(\/.*)?$/, "/v1/my/newsletter$1"],
+    [/^\/games$/, "/v1/games/catalog"],
+    [/^\/games\/([^/]+)$/, "/v1/games/$1"],
+    [/^\/quiz$/, "/v1/quiz/topics"],
+    [/^\/quiz\/([^/]+)(\/submit)?$/, "/v1/quiz/topics/$1"],
+    [/^\/llamaline\/v1(\/.*)?$/, "/v1/llamaline$1"],
+    [/^\/tokenomics\/v1(\/.*)?$/, "/v1/tokenomics$1"],
+    [/^\/doclet(\/v1)?(\/.*)?$/, "/v1/doclet$2"],
+    [/^\/flights$/, "/v1/flights/positions"],
+  ]
+  for (const [re, to] of rules) if (re.test(p)) return p.replace(re, to)
+  return null
 }

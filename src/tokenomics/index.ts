@@ -7,7 +7,7 @@ interface Env {
   OPENROUTER_API_KEY?: string
 }
 
-async function getAllModels(env: Env): Promise<TokenomicsModel[]> {
+export async function getAllModels(env: Env): Promise<TokenomicsModel[]> {
   // Merge curated models with the statically scraped OpenRouter catalogue and
   // any pricing facts mined from recent news/feeds by scripts/scrape-news.mjs.
   return [...models, ...orModels, ...newsModels]
@@ -268,7 +268,7 @@ async function handleGetModelPricing(modelId: string, env: Env): Promise<Respons
 
 // ─── Cost Estimate ────────────────────────────────────────────────────────────
 
-interface EstimateRequest {
+export interface EstimateRequest {
   modelId: string
   inputTokens: number
   outputTokens: number
@@ -286,7 +286,7 @@ interface BreakdownItem {
   cost: number
 }
 
-function computeEstimate(m: TokenomicsModel, req: EstimateRequest): {
+export function computeEstimate(m: TokenomicsModel, req: EstimateRequest): {
   breakdown: BreakdownItem[]
   totalCost: number
   pricing: PricingTier

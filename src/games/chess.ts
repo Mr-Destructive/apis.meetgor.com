@@ -1,13 +1,13 @@
-interface ChessPiece {
+export interface ChessPiece {
   type: PieceType
   color: "w" | "b"
 }
 
-type PieceType = "K" | "Q" | "R" | "B" | "N" | "P"
+export type PieceType = "K" | "Q" | "R" | "B" | "N" | "P"
 
-type ChessBoard = (ChessPiece | null)[][]
+export type ChessBoard = (ChessPiece | null)[][]
 
-interface ChessState {
+export interface ChessState {
   board: ChessBoard
   turn: "w" | "b"
   gameOver: boolean
@@ -15,9 +15,9 @@ interface ChessState {
   lastMove: string | null
 }
 
-const INITIAL_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w"
+export const INITIAL_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w"
 
-function fenToBoard(fen: string): ChessState {
+export function fenToBoard(fen: string): ChessState {
   const parts = fen.split(" ")
   const ranks = parts[0].split("/")
   const board: ChessBoard = []
@@ -38,7 +38,7 @@ function fenToBoard(fen: string): ChessState {
   return { board, turn, gameOver: false, result: null, lastMove: null }
 }
 
-function boardToFen(state: ChessState): string {
+export function boardToFen(state: ChessState): string {
   const ranks = state.board.map(row => {
     let fen = ""
     let empty = 0
@@ -58,7 +58,7 @@ function boardToFen(state: ChessState): string {
 
 const FILE_NAMES = "abcdefgh"
 
-function parseUci(uci: string): { fromR: number; fromC: number; toR: number; toC: number } | null {
+export function parseUci(uci: string): { fromR: number; fromC: number; toR: number; toC: number } | null {
   if (uci.length < 4) return null
   const fromC = FILE_NAMES.indexOf(uci[0])
   const fromR = 8 - parseInt(uci[1])
@@ -77,7 +77,7 @@ function isOpponent(piece: ChessPiece, color: "w" | "b"): boolean {
   return piece.color !== color
 }
 
-function isValidMove(state: ChessState, fromR: number, fromC: number, toR: number, toC: number): string | null {
+export function isValidMove(state: ChessState, fromR: number, fromC: number, toR: number, toC: number): string | null {
   const piece = state.board[fromR][fromC]
   if (!piece) return "No piece at source square"
   if (piece.color !== state.turn) return "Not your turn"
@@ -149,7 +149,7 @@ function isValidMove(state: ChessState, fromR: number, fromC: number, toR: numbe
   }
 }
 
-function applyMove(state: ChessState, fromR: number, fromC: number, toR: number, toC: number): ChessState {
+export function applyMove(state: ChessState, fromR: number, fromC: number, toR: number, toC: number): ChessState {
   const newBoard: ChessBoard = state.board.map(row => row.map(cell => cell ? { ...cell } : null))
   newBoard[toR][toC] = newBoard[fromR][fromC]
   newBoard[fromR][fromC] = null

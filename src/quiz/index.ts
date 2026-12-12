@@ -12,7 +12,7 @@ interface Topic {
   questionCount: number
 }
 
-const TOPICS: Record<string, { name: string; description: string; questions: Question[] }> = {
+export const TOPICS: Record<string, { name: string; description: string; questions: Question[] }> = {
   "general-knowledge": {
     name: "General Knowledge",
     description: "Questions about general knowledge and trivia.",
