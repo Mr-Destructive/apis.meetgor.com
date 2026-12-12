@@ -102,7 +102,7 @@ function minimax(b: Cell[][], turn: Mark, me: Mark): { score: number; move?: [nu
 
 function tttPlace(s: TttState, r: number, c: number): string {
   s.board[r][c] = s.turn
-  const placed = `${s.turn} at row ${r}, col ${c}`
+  const placed = `${s.turn} on cell ${r * 3 + c + 1} (row ${r}, col ${c})`
   s.winner = tttWinner(s.board)
   s.turn = other(s.turn)
   return placed
