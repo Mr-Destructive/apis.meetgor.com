@@ -147,7 +147,8 @@ function loadV1(file) {
   return yaml.load(readFileSync(resolve(V1_DIR, file), "utf-8"))
 }
 
-// Prefix a document's own components and rewrite its local refs.
+// Prefix a document's own components and rewrite refs to them. Refs to the
+// shared components are left alone.
 function namespace(doc, prefix) {
   const renamed = {}
   for (const [section, entries] of Object.entries(doc.components || {})) {
@@ -156,7 +157,7 @@ function namespace(doc, prefix) {
   }
   const rewrite = ref => {
     const m = ref.match(/^#\/components\/(\w+)\/(.+)$/)
-    return m ? `#/components/${m[1]}/${prefix}${m[2]}` : ref
+    return m && doc.components?.[m[1]]?.[m[2]] ? `#/components/${m[1]}/${prefix}${m[2]}` : ref
   }
   return { ...mapRefs({ ...doc, components: undefined }, rewrite), components: mapRefs(renamed, rewrite) }
 }

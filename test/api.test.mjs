@@ -1,0 +1,496 @@
+// Contract tests against `wrangler dev` with fixture upstreams.
+//
+//   npm run build:specs && npm test
+//
+// 1. Every operation in assets/v1/openapi.json has at least one case below,
+//    and each response matches the documented status, content type, headers
+//    and schema (strictly: undocumented properties fail).
+// 2. Every legacy path still answers as it did, plus Deprecation headers.
+// 3. Cross-cutting behaviour: QUERY rules, CORS, conditional requests,
+//    request ids, 405 + Allow, problem+json.
+import { after, before, describe, test } from "node:test"
+import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
+import { resolve, dirname } from "node:path"
+import { fileURLToPath } from "node:url"
+import { start, upstreamHits } from "./lib/harness.mjs"
+import { resolveRef, validate } from "./lib/schema.mjs"
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..")
+const spec = JSON.parse(readFileSync(resolve(ROOT, "assets/v1/openapi.json"), "utf-8"))
+
+let server
+let base
+const state = {}
+
+before(async () => {
+  server = await start()
+  base = server.base
+})
+
+after(async () => {
+  await server?.stop()
+})
+
+async function call({ method = "GET", path, query, body, headers = {}, form }) {
+  const url = new URL(path, base)
+  for (const [k, v] of Object.entries(query || {})) url.searchParams.set(k, String(v))
+  const init = { method, headers: { ...headers } }
+  if (form) init.body = form
+  else if (body !== undefined) {
+    init.body = typeof body === "string" ? body : JSON.stringify(body)
+    if (!Object.keys(headers).some(h => h.toLowerCase() === "content-type")) init.headers["content-type"] = "application/json"
+  }
+  const res = await fetch(url, init)
+  const text = await res.text()
+  let json
+  try {
+    json = text ? JSON.parse(text) : undefined
+  } catch {
+    json = undefined
+  }
+  return { res, text, json }
+}
+
+// ─── Cases ───────────────────────────────────────────────────────────────────
+
+const pdf = () => {
+  // A one-page PDF built by hand: enough for pdf-lib to load.
+  const objs = [
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] >>",
+  ]
+  let out = "%PDF-1.4\n"
+  const offsets = []
+  objs.forEach((o, i) => {
+    offsets.push(out.length)
+    out += `${i + 1} 0 obj\n${o}\nendobj\n`
+  })
+  const xref = out.length
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`
+  for (const off of offsets) out += `${String(off).padStart(10, "0")} 00000 n \n`
+  out += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`
+  return new Blob([out], { type: "application/pdf" })
+}
+
+function upload(fields) {
+  const form = new FormData()
+  for (const [k, v] of Object.entries(fields)) {
+    if (Array.isArray(v)) v.forEach(x => form.append(k, x.blob, x.name))
+    else if (v && v.blob) form.append(k, v.blob, v.name)
+    else form.append(k, v)
+  }
+  return form
+}
+
+const cases = [
+  // Index
+  { op: "getIndex", path: "/v1", status: 200 },
+  { op: "listProblemTypes", path: "/problems", status: 200 },
+  { op: "getProblemType", path: "/problems/not-found", status: 200 },
+  { op: "getProblemType", path: "/problems/nope", status: 404 },
+
+  // My
+  { op: "getMyIndex", path: "/v1/my", status: 200 },
+  { op: "getProfile", path: "/v1/my/profile", status: 200 },
+  { op: "listSocials", path: "/v1/my/socials", query: { limit: 3 }, status: 200, check: ({ json }) => assert.ok(json.page.next_cursor) },
+  { op: "listBlogroll", path: "/v1/my/blogroll", query: { q: "rss" }, status: 200 },
+  { op: "listBlogs", path: "/v1/my/blogs", query: { limit: 3 }, status: 200, check: ({ json, res }) => {
+    assert.equal(json.data.length, 3)
+    assert.ok(!("content" in json.data[0]), "lists omit content by default")
+    assert.match(res.headers.get("link"), /rel="next"/)
+  } },
+  { op: "listBlogs", path: "/v1/my/blogs", query: { q: "query", fields: "slug,published_at", sort: "title" }, status: 200, check: ({ json }) => {
+    assert.ok(json.data.length >= 1)
+    assert.deepEqual(Object.keys(json.data[0]), ["slug", "published_at"])
+  } },
+  { op: "listBlogs", path: "/v1/my/blogs", query: { limit: 0 }, status: 422 },
+  { op: "listBlogs", path: "/v1/my/blogs", query: { tag: "go" }, status: 503 },
+  { op: "queryBlogs", method: "QUERY", path: "/v1/my/blogs", body: { q: "flight", in: ["title", "summary"], limit: 2 }, status: 200, check: ({ res }) => {
+    assert.equal(res.headers.get("content-location"), "/v1/my/blogs?q=flight&limit=2")
+  } },
+  { op: "queryBlogs", method: "QUERY", path: "/v1/my/blogs", body: "{nope", status: 400 },
+  { op: "queryBlogs", method: "QUERY", path: "/v1/my/blogs", body: "q=x", headers: { "content-type": "application/x-www-form-urlencoded" }, status: 415 },
+  { op: "queryBlogs", method: "QUERY", path: "/v1/my/blogs", body: { search: "old shape" }, status: 422 },
+  { op: "getBlog", path: "/v1/my/blogs/http-query-method", status: 200 },
+  { op: "getBlog", path: "/v1/my/blogs/does-not-exist", status: 404 },
+  { op: "listLinks", path: "/v1/my/links", query: { limit: 2 }, status: 200 },
+  { op: "queryLinks", method: "QUERY", path: "/v1/my/links", body: { limit: 1, sort: "title" }, status: 200 },
+  { op: "listNewsletter", path: "/v1/my/newsletter", query: { limit: 2 }, status: 200, check: ({ json }) => {
+    assert.equal(json.page.total, 5, "empty archive is filled from the feed")
+    assert.match(json.data[0].published_at, /^\d{4}-\d{2}-\d{2}T/)
+  } },
+  { op: "queryNewsletter", method: "QUERY", path: "/v1/my/newsletter", body: { q: "weekly", sort: "published_at" }, status: 200 },
+  { op: "getNewsletterStats", path: "/v1/my/newsletter/stats", status: 200 },
+  { op: "getNewsletterIssue", path: "/v1/my/newsletter/techstructive-weekly-122", status: 200 },
+  { op: "getNewsletterIssue", path: "/v1/my/newsletter/nope", status: 404 },
+  { op: "refreshNewsletter", method: "POST", path: "/v1/my/newsletter/refresh", status: 401 },
+  { op: "refreshNewsletter", method: "POST", path: "/v1/my/newsletter/refresh", headers: { authorization: "Bearer test-token" }, status: 200 },
+  { op: "listBooks", path: "/v1/my/books", status: 503 },
+  { op: "listBookReviews", path: "/v1/my/books/reviews", status: 503 },
+  { op: "listThoughts", path: "/v1/my/thoughts", status: 503 },
+
+  // Games
+  { op: "getGamesIndex", path: "/v1/games", status: 200 },
+  { op: "listGames", path: "/v1/games/catalog", status: 200 },
+  { op: "getGame", path: "/v1/games/chess", status: 200 },
+  { op: "getGame", path: "/v1/games/pong", status: 404 },
+  { op: "createSession", method: "POST", path: "/v1/games/tic-tac-toe/sessions", body: { mark: "X" }, status: 201, check: ({ json, res }) => {
+    state.ttt = json.id
+    state.tttEtag = res.headers.get("etag")
+    assert.equal(res.headers.get("location"), `/v1/games/tic-tac-toe/sessions/${json.id}`)
+  } },
+  { op: "createSession", method: "POST", path: "/v1/games/tic-tac-toe/sessions", body: { mark: "Z" }, status: 422 },
+  { op: "getSession", path: () => `/v1/games/tic-tac-toe/sessions/${state.ttt}`, status: 200 },
+  { op: "getSession", path: "/v1/games/tic-tac-toe/sessions/missing", status: 404 },
+  { op: "makeMove", method: "POST", path: () => `/v1/games/tic-tac-toe/sessions/${state.ttt}/moves`, headers: () => ({ "if-match": '"stale"' }), body: { row: 1, col: 1 }, status: 412 },
+  { op: "makeMove", method: "POST", path: () => `/v1/games/tic-tac-toe/sessions/${state.ttt}/moves`, headers: () => ({ "if-match": state.tttEtag }), body: { row: 1, col: 1 }, status: 200, check: ({ json }) => {
+    assert.equal(json.state.board[1][1], "X")
+    assert.equal(json.last_events.length, 2, "computer answered")
+    assert.equal(json.version, 2)
+  } },
+  { op: "makeMove", method: "POST", path: () => `/v1/games/tic-tac-toe/sessions/${state.ttt}/moves`, body: { row: 1, col: 1 }, status: 422 },
+  { op: "makeMove", method: "POST", path: () => `/v1/games/tic-tac-toe/sessions/${state.ttt}/moves`, body: "{", status: 400 },
+  { op: "createSession", method: "POST", path: "/v1/games/chess/sessions", status: 201, check: ({ json }) => (state.chess = json.id) },
+  { op: "makeMove", method: "POST", path: () => `/v1/games/chess/sessions/${state.chess}/moves`, body: { move: "e2e4" }, status: 200 },
+  { op: "makeMove", method: "POST", path: () => `/v1/games/chess/sessions/${state.chess}/moves`, body: { move: "e2e5" }, status: 422 },
+  { op: "createSession", method: "POST", path: "/v1/games/rock-paper-scissors/sessions", body: { best_of: 1 }, status: 201, check: ({ json }) => (state.rps = json.id) },
+  { op: "makeMove", method: "POST", path: () => `/v1/games/rock-paper-scissors/sessions/${state.rps}/moves`, body: { choice: "rock" }, status: 200 },
+  { op: "createSession", method: "POST", path: "/v1/games/handy-cricket/sessions", body: { overs: 1, wickets: 1 }, status: 201, check: ({ json }) => (state.cricket = json.id) },
+  { op: "makeMove", method: "POST", path: () => `/v1/games/handy-cricket/sessions/${state.cricket}/moves`, body: { number: 7 }, status: 422 },
+  { op: "makeMove", method: "POST", path: () => `/v1/games/handy-cricket/sessions/${state.cricket}/moves`, body: { number: 4 }, status: 200 },
+  { op: "createSession", method: "POST", path: "/v1/games/virtual-fight/sessions", body: { character: "frost-mage" }, status: 201, check: ({ json }) => (state.fight = json.id) },
+  { op: "makeMove", method: "POST", path: () => `/v1/games/virtual-fight/sessions/${state.fight}/moves`, body: { action: "attack" }, status: 200 },
+  { op: "deleteSession", method: "DELETE", path: () => `/v1/games/virtual-fight/sessions/${state.fight}`, status: 204 },
+  { op: "deleteSession", method: "DELETE", path: () => `/v1/games/virtual-fight/sessions/${state.fight}`, status: 404 },
+
+  // Quiz
+  { op: "getQuizIndex", path: "/v1/quiz", status: 200 },
+  { op: "listQuizTopics", path: "/v1/quiz/topics", status: 200 },
+  { op: "getQuizTopic", path: "/v1/quiz/topics/science", status: 200, check: ({ text }) => assert.ok(!text.includes('"answer"')) },
+  { op: "getQuizTopic", path: "/v1/quiz/topics/nope", status: 404 },
+  { op: "scoreQuiz", path: "/v1/quiz/topics/science/score", query: { answers: "1:0,2:0" }, status: 200, check: ({ json }) => assert.equal(json.score, 2) },
+  { op: "scoreQuiz", path: "/v1/quiz/topics/science/score", status: 422 },
+  { op: "scoreQuizQuery", method: "QUERY", path: "/v1/quiz/topics/science/score", body: { answers: { 1: 0, 99: 1 } }, status: 422 },
+  { op: "scoreQuizQuery", method: "QUERY", path: "/v1/quiz/topics/science/score", body: { answers: { 1: 0, 2: 0 } }, status: 200, check: ({ res }) => {
+    assert.equal(res.headers.get("content-location"), "/v1/quiz/topics/science/score?answers=1%3A0%2C2%3A0")
+  } },
+
+  // Llamaline
+  { op: "getLlamalineIndex", path: "/v1/llamaline", status: 200 },
+  { op: "listLlamalineProviders", path: "/v1/llamaline/providers", status: 200 },
+  { op: "getLlamalineProvider", path: "/v1/llamaline/providers/openai", status: 200 },
+  { op: "getLlamalineProvider", path: "/v1/llamaline/providers/nope", status: 404 },
+  { op: "getProviderTimeline", path: "/v1/llamaline/providers/anthropic/timeline", status: 200, check: ({ json }) => {
+    assert.ok(json.data.length > 0)
+    assert.ok(json.data.every(e => e.provider_id === "anthropic"), "scoped to the provider")
+  } },
+  { op: "queryProviderTimeline", method: "QUERY", path: "/v1/llamaline/providers/openai/timeline", body: { type: ["model_released"] }, status: 200 },
+  { op: "listLlamalineModels", path: "/v1/llamaline/models", query: { provider: "openai,anthropic", sort: "name" }, status: 200 },
+  { op: "queryLlamalineModels", method: "QUERY", path: "/v1/llamaline/models", body: { provider: ["google"], type: ["multimodal"] }, status: 200, check: ({ res }) => {
+    assert.equal(res.headers.get("content-location"), "/v1/llamaline/models?provider=google&type=multimodal")
+  } },
+  { op: "getLlamalineModel", path: "/v1/llamaline/models/gpt-4o", status: 200 },
+  { op: "getModelTimeline", path: "/v1/llamaline/models/gpt-4o/timeline", status: 200, check: ({ json }) => {
+    assert.ok(json.data.every(e => e.model_id === "gpt-4o"))
+  } },
+  { op: "queryModelTimeline", method: "QUERY", path: "/v1/llamaline/models/gpt-4o/timeline", body: {}, status: 200 },
+  { op: "listTimeline", path: "/v1/llamaline/timeline", query: { from: "2024-01-01", to: "2024-12-31" }, status: 200 },
+  { op: "listTimeline", path: "/v1/llamaline/timeline", query: { from: "last week" }, status: 422 },
+  { op: "queryTimeline", method: "QUERY", path: "/v1/llamaline/timeline", body: { provider: ["openai"], limit: 2 }, status: 200 },
+  { op: "getTimelineEvent", path: "/v1/llamaline/timeline/evt_gpt5_release", status: 200 },
+
+  // Doclet
+  { op: "getDocletIndex", path: "/v1/doclet", status: 200 },
+  { op: "getDocletCapabilities", path: "/v1/doclet/capabilities", status: 200 },
+  { op: "inspectDocument", method: "POST", path: "/v1/doclet/inspect", form: () => upload({ file: { blob: pdf(), name: "one.pdf" } }), status: 200, check: ({ json }) => {
+    assert.equal(json.kind, "pdf")
+    assert.equal(json.metadata.page_count, 1)
+  } },
+  { op: "inspectDocument", method: "POST", path: "/v1/doclet/inspect", form: () => upload({ file: { blob: new Blob(["hello\nworld"], { type: "text/plain" }), name: "a.txt" } }), status: 200 },
+  { op: "inspectDocument", method: "POST", path: "/v1/doclet/inspect", body: "x", headers: { "content-type": "text/plain" }, status: 415 },
+  { op: "operateDocument", method: "POST", path: "/v1/doclet/operate", form: () => upload({ file: { blob: pdf(), name: "one.pdf" }, intent: JSON.stringify({ action: "rotate", params: { angle: 90 } }) }), status: 200 },
+  { op: "operateDocument", method: "POST", path: "/v1/doclet/operate", form: () => upload({ file: { blob: new Blob(["# hi"], { type: "text/markdown" }), name: "a.md" }, intent: JSON.stringify({ action: "extract-text" }) }), status: 200 },
+  { op: "operateDocument", method: "POST", path: "/v1/doclet/operate", form: () => upload({ file: { blob: pdf(), name: "one.pdf" } }), status: 422 },
+  { op: "mergeDocuments", method: "POST", path: "/v1/doclet/merge", form: () => upload({ files: [{ blob: pdf(), name: "a.pdf" }, { blob: pdf(), name: "b.pdf" }] }), status: 200 },
+
+  // Flights
+  { op: "getFlightsIndex", path: "/v1/flights", status: 200 },
+  { op: "listPositions", path: "/v1/flights/positions", query: { near: "BOM", radius_km: 300 }, status: 200, check: ({ json }) => {
+    assert.equal(json.data.length, 4)
+    assert.ok(json.data.every((p, i, a) => i === 0 || a[i - 1].distance_km <= p.distance_km), "nearest first")
+  } },
+  { op: "listPositions", path: "/v1/flights/positions", query: { near: "XXX" }, status: 422 },
+  { op: "listPositions", path: "/v1/flights/positions", query: { on_ground: false, sort: "-altitude_m", fields: "callsign,altitude_m", limit: 2 }, status: 200 },
+  { op: "queryPositions", method: "QUERY", path: "/v1/flights/positions", body: { near: { airport: "VABB", radius_km: 300 }, altitude: { min: 1000 } }, status: 200, check: ({ res }) => {
+    assert.equal(res.headers.get("content-location"), "/v1/flights/positions?near=VABB&radius_km=300&min_altitude=1000")
+  } },
+  { op: "queryPositions", method: "QUERY", path: "/v1/flights/positions", body: { bbox: { south: 99, west: 0, north: 100, east: 1 } }, status: 422 },
+  { op: "listAirports", path: "/v1/flights/airports", query: { q: "mumbai" }, status: 200 },
+
+  // Tokenomics
+  { op: "getTokenomicsIndex", path: "/v1/tokenomics", status: 200 },
+  { op: "listPricingProviders", path: "/v1/tokenomics/providers", status: 200 },
+  { op: "getPricingProvider", path: "/v1/tokenomics/providers/openai", status: 200 },
+  { op: "listPricedModels", path: "/v1/tokenomics/models", query: { provider: "openai", sort: "input_price", limit: 5 }, status: 200 },
+  { op: "listPricedModels", path: "/v1/tokenomics/models", query: { sort: "price" }, status: 422 },
+  { op: "queryPricedModels", method: "QUERY", path: "/v1/tokenomics/models", body: { provider: ["anthropic"], max_input_price: 5 }, status: 200 },
+  { op: "getPricedModel", path: "/v1/tokenomics/models/gpt-4o", status: 200 },
+  { op: "getModelPricing", path: "/v1/tokenomics/models/gpt-4o/pricing", status: 200 },
+  { op: "getModelPricing", path: "/v1/tokenomics/models/nope/pricing", status: 404 },
+  { op: "estimateCost", path: "/v1/tokenomics/estimate", query: { model: "gpt-4o", input_tokens: 1000000, output_tokens: 100000 }, status: 200, check: ({ json }) => assert.equal(json.total_cost, 3.5) },
+  { op: "estimateCost", path: "/v1/tokenomics/estimate", query: { model: "gpt-4o" }, status: 422 },
+  { op: "estimateCostQuery", method: "QUERY", path: "/v1/tokenomics/estimate", body: { model: "gpt-4o", input_tokens: 1000000, output_tokens: 100000, batch: true }, status: 200 },
+  { op: "compareCosts", path: "/v1/tokenomics/compare", query: { models: "gpt-4o,gpt-4o-mini", input_tokens: 1000, output_tokens: 1000 }, status: 200, check: ({ json }) => assert.equal(json.cheapest_model_id, "gpt-4o-mini") },
+  { op: "compareCosts", path: "/v1/tokenomics/compare", query: { models: "gpt-4o", input_tokens: 1, output_tokens: 1 }, status: 422 },
+  { op: "compareCostsQuery", method: "QUERY", path: "/v1/tokenomics/compare", body: { models: ["gpt-4o", "nope-model"], input_tokens: 10, output_tokens: 10 }, status: 200, check: ({ json }) => assert.deepEqual(json.not_found, ["nope-model"]) },
+  { op: "cheapestModels", path: "/v1/tokenomics/cheapest", query: { limit: 5 }, status: 200, check: ({ json }) => {
+    assert.ok(json.data.every(m => m.total_cost >= 0), "no negative prices")
+  } },
+  { op: "cheapestModelsQuery", method: "QUERY", path: "/v1/tokenomics/cheapest", body: { provider: ["openai"], min_context: 100000, limit: 3 }, status: 200 },
+]
+
+// ─── Contract ────────────────────────────────────────────────────────────────
+
+function operations() {
+  const ops = new Map()
+  for (const [path, item] of Object.entries(spec.paths)) {
+    for (const [method, op] of Object.entries(item)) {
+      if (["get", "post", "delete", "query", "put", "patch"].includes(method)) ops.set(op.operationId, { path, method, op, item })
+    }
+  }
+  return ops
+}
+
+function deref(node) {
+  while (node && node.$ref) node = resolveRef(spec, node.$ref)
+  return node
+}
+
+describe("v1 contract", () => {
+  const ops = operations()
+
+  test("every documented operation has a case", () => {
+    const covered = new Set(cases.map(c => c.op))
+    const missing = [...ops.keys()].filter(id => !covered.has(id))
+    assert.deepEqual(missing, [])
+  })
+
+  test("every case names a documented operation with the right method and path", () => {
+    for (const c of cases) {
+      const o = ops.get(c.op)
+      assert.ok(o, `unknown operation ${c.op}`)
+      assert.equal((c.method || "GET").toLowerCase(), o.method, c.op)
+    }
+  })
+
+  for (const c of cases) {
+    const label = `${c.method || "GET"} ${typeof c.path === "function" ? c.path.toString().match(/`(.*)`/)?.[1] : c.path} -> ${c.status} (${c.op})`
+    test(label, async () => {
+      const r = await call({
+        method: c.method,
+        path: typeof c.path === "function" ? c.path() : c.path,
+        query: c.query,
+        body: c.body,
+        headers: typeof c.headers === "function" ? c.headers() : c.headers,
+        form: c.form?.(),
+      })
+      assert.equal(r.res.status, c.status, `status; body: ${r.text.slice(0, 300)}`)
+
+      const { op } = ops.get(c.op)
+      const documented = deref(op.responses[String(c.status)])
+      assert.ok(documented, `status ${c.status} is not documented for ${c.op}`)
+
+      const type = (r.res.headers.get("content-type") || "").split(";")[0]
+      const content = documented.content || {}
+      if (Object.keys(content).length === 0) {
+        assert.equal(r.text, "", "no body expected")
+      } else {
+        assert.ok(content[type], `content type ${type} not in ${Object.keys(content).join(", ")}`)
+        if (type.endsWith("json")) {
+          const errors = validate(spec, content[type].schema, r.json)
+          assert.deepEqual(errors, [], `schema errors for ${c.op}`)
+        }
+      }
+
+      for (const name of Object.keys(documented.headers || {})) {
+        if (name === "Link") continue // only when there is a next page
+        // Shared response objects list these for the QUERY twin of a GET.
+        if ((name === "Content-Location" || name === "Accept-Query") && c.method !== "QUERY") continue
+        assert.ok(r.res.headers.has(name), `missing header ${name}`)
+      }
+      if (type === "application/problem+json") {
+        assert.equal(r.json.status, c.status)
+        assert.match(r.json.type, /^https:\/\/apis\.meetgor\.com\/problems\/[a-z-]+$/)
+        assert.ok(r.json.request_id)
+        const slug = r.json.type.split("/").pop()
+        assert.equal((await call({ path: `/problems/${slug}` })).res.status, 200, `problem type ${slug} resolves`)
+      }
+      if (r.res.status === 200 && type === "application/json" && ["GET", "QUERY", undefined].includes(c.method)) {
+        assert.ok(r.res.headers.get("etag"), "ETag on reads")
+        assert.ok(r.res.headers.get("cache-control"), "Cache-Control on reads")
+      }
+      c.check?.(r)
+    })
+  }
+})
+
+// ─── Cross-cutting ───────────────────────────────────────────────────────────
+
+describe("http behaviour", () => {
+  test("CORS preflight allows QUERY and advertises Accept-Query", async () => {
+    const { res } = await call({ method: "OPTIONS", path: "/v1/flights/positions", headers: { origin: "https://example.com", "access-control-request-method": "QUERY" } })
+    assert.equal(res.status, 204)
+    assert.equal(res.headers.get("access-control-allow-origin"), "*")
+    assert.match(res.headers.get("access-control-allow-methods"), /QUERY/)
+    assert.equal(res.headers.get("allow"), "GET, QUERY, HEAD, OPTIONS")
+    assert.equal(res.headers.get("accept-query"), "application/json")
+  })
+
+  test("GET on a QUERY resource also advertises Accept-Query", async () => {
+    const { res } = await call({ path: "/v1/tokenomics/models", query: { limit: 1 } })
+    assert.equal(res.headers.get("accept-query"), "application/json")
+  })
+
+  test("QUERY without Content-Type is 400", async () => {
+    const res = await fetch(`${base}/v1/my/blogs`, { method: "QUERY", body: new Uint8Array([123, 125]) })
+    assert.equal(res.status, 400)
+  })
+
+  test("If-None-Match gives 304 on GET and QUERY", async () => {
+    const first = await call({ path: "/v1/quiz/topics" })
+    const again = await call({ path: "/v1/quiz/topics", headers: { "if-none-match": first.res.headers.get("etag") } })
+    assert.equal(again.res.status, 304)
+    const q = { method: "QUERY", path: "/v1/tokenomics/compare", body: { models: ["gpt-4o", "gpt-4o-mini"], input_tokens: 5, output_tokens: 5 } }
+    const a = await call(q)
+    const b = await call({ ...q, headers: { "if-none-match": a.res.headers.get("etag") } })
+    assert.equal(b.res.status, 304)
+  })
+
+  test("QUERY and its Content-Location GET return the same body", async () => {
+    const q = await call({ method: "QUERY", path: "/v1/tokenomics/cheapest", body: { provider: ["anthropic"], limit: 2 } })
+    const g = await call({ path: q.res.headers.get("content-location") })
+    assert.equal(g.text, q.text)
+  })
+
+  test("HEAD returns headers without a body", async () => {
+    const res = await fetch(`${base}/v1/my/profile`, { method: "HEAD" })
+    assert.equal(res.status, 200)
+    assert.equal(await res.text(), "")
+    assert.ok(res.headers.get("etag"))
+  })
+
+  test("405 lists allowed methods", async () => {
+    const { res, json } = await call({ method: "DELETE", path: "/v1/my/blogs" })
+    assert.equal(res.status, 405)
+    assert.equal(res.headers.get("allow"), "GET, QUERY, HEAD, OPTIONS")
+    assert.equal(json.type, "https://apis.meetgor.com/problems/method-not-allowed")
+  })
+
+  test("request ids are echoed or generated", async () => {
+    const a = await call({ path: "/v1", headers: { "x-request-id": "trace-123" } })
+    assert.equal(a.res.headers.get("x-request-id"), "trace-123")
+    const b = await call({ path: "/v1" })
+    assert.ok(b.res.headers.get("x-request-id"))
+  })
+
+  test("rate-limit headers on every response", async () => {
+    const { res } = await call({ path: "/v1/nope" })
+    assert.equal(res.status, 404)
+    for (const h of ["ratelimit-limit", "ratelimit-remaining", "ratelimit-reset"]) assert.ok(res.headers.get(h), h)
+    assert.equal(res.headers.get("content-type"), "application/problem+json")
+  })
+
+  test("pagination cursors walk the whole list", async () => {
+    let cursor
+    const seen = []
+    do {
+      const { json } = await call({ path: "/v1/my/blogs", query: { limit: 3, fields: "slug", ...(cursor ? { cursor } : {}) } })
+      seen.push(...json.data.map(d => d.slug))
+      cursor = json.page.next_cursor
+    } while (cursor)
+    assert.equal(seen.length, 8)
+    assert.equal(new Set(seen).size, 8)
+  })
+
+  test("browsers get the landing page at /", async () => {
+    const { res, text } = await call({ path: "/", headers: { accept: "text/html" } })
+    assert.match(res.headers.get("content-type"), /text\/html/)
+    assert.match(text, /\/v1\/my/)
+  })
+
+  test("docs pages and specs are served", async () => {
+    for (const p of ["/docs", "/v1/my/docs", "/v1/openapi.json", "/v1/flights/openapi.json"]) {
+      assert.equal((await call({ path: p })).res.status, 200, p)
+    }
+  })
+
+  test("tests only reached the fixture server", () => {
+    assert.ok(upstreamHits.length > 0)
+  })
+})
+
+// ─── Legacy paths ────────────────────────────────────────────────────────────
+
+const legacy = [
+  ["GET", "/", 200, "application/json"],
+  ["GET", "/my", 200, "application/json"],
+  ["GET", "/my/socials", 200, "application/json"],
+  ["GET", "/my/blogroll", 200, "application/json"],
+  ["GET", "/my/blogs?limit=2", 200, "application/json"],
+  ["QUERY", "/my/blogs", 200, "application/json", { search: "query", limit: 1 }],
+  ["GET", "/my/links", 200, "application/json"],
+  ["GET", "/my/newsletter", 200, "application/json"],
+  ["GET", "/my/newsletter/stats", 200, "application/json"],
+  ["GET", "/my/newsletter/techstructive-weekly-122", 200, "application/json"],
+  ["GET", "/my/books", 503, "application/problem+json"],
+  ["GET", "/my/books/reviews", 503, "application/problem+json"],
+  ["GET", "/my/thoughts", 503, "application/problem+json"],
+  ["GET", "/my/docs", 200, "text/html"],
+  ["GET", "/games", 200, "application/json"],
+  ["GET", "/games/tic-tac-toe", 200, "application/json"],
+  ["POST", "/games/tic-tac-toe", 200, "application/json", { board: [[null, null, null], [null, null, null], [null, null, null]], row: 0, col: 0, player: "X" }],
+  ["GET", "/games/chess", 200, "application/json"],
+  ["POST", "/games/chess", 200, "application/json", { fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w", move: "e2e4" }],
+  ["POST", "/games/rock-paper-scissors", 200, "application/json", { choice: "rock" }],
+  ["POST", "/games/handy-cricket", 200, "application/json", { run: 4 }],
+  ["POST", "/games/virtual-fight", 200, "application/json", { characterId: "frost-mage" }],
+  ["GET", "/games/chess/docs", 200, "text/html"],
+  ["GET", "/quiz", 200, "application/json"],
+  ["GET", "/quiz/science", 200, "application/json"],
+  ["POST", "/quiz/science/submit", 200, "application/json", { answers: { 1: 0 } }],
+  ["GET", "/llamaline/v1/providers", 200, "application/json"],
+  ["GET", "/llamaline/v1/models/gpt-4o", 200, "application/json"],
+  ["GET", "/llamaline/v1/timeline?limit=2", 200, "application/json"],
+  ["GET", "/llamaline/docs", 200, "text/html"],
+  ["GET", "/doclet", 200, "application/json"],
+  ["GET", "/doclet/v1", 200, "application/json"],
+  ["GET", "/doclet/v1/capabilities", 200, "application/json"],
+  ["GET", "/flights", 200, "application/json"],
+  ["QUERY", "/flights", 200, "application/json", { limit: 2 }],
+  ["GET", "/tokenomics/v1/providers", 200, "application/json"],
+  ["GET", "/tokenomics/v1/models?limit=2", 200, "application/json"],
+  ["GET", "/tokenomics/v1/models/gpt-4o/pricing", 200, "application/json"],
+  ["GET", "/tokenomics/v1/cheapest?limit=2", 200, "application/json"],
+  ["POST", "/tokenomics/v1/estimate", 200, "application/json", { modelId: "gpt-4o", inputTokens: 1000, outputTokens: 100 }],
+  ["POST", "/tokenomics/v1/compare", 200, "application/json", { modelIds: ["gpt-4o", "gpt-4o-mini"], inputTokens: 1000, outputTokens: 100 }],
+  ["GET", "/tokenomics/docs", 200, "text/html"],
+  ["GET", "/docs/legacy", 200, "text/html"],
+  ["GET", "/docs/openapi.yaml", 200, null],
+]
+
+describe("legacy paths", () => {
+  for (const [method, path, status, type, body] of legacy) {
+    test(`${method} ${path} -> ${status}`, async () => {
+      const { res, json } = await call({ method, path, body })
+      assert.equal(res.status, status)
+      if (type) assert.equal((res.headers.get("content-type") || "").split(";")[0], type)
+      if (path !== "/docs/openapi.yaml") {
+        assert.match(res.headers.get("deprecation") || "", /^@\d+$/, "Deprecation header")
+        assert.match(res.headers.get("link") || "", /rel="successor-version"/)
+      }
+      if (path === "/my/blogs?limit=2") assert.ok("pub_date" in json.items[0], "legacy shape kept")
+    })
+  }
+})

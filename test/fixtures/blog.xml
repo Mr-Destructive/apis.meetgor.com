@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Meet Gor</title>
+    <link>https://www.meetgor.com</link>
+    <description>Fixture trimmed from the live feed</description>
+    <item>
+      <title>HTTP QUERY Method</title>
+      <link>https://www.meetgor.com/posts/http-query-method</link>
+      <description>Exploring the new HTTP Query method with first principles, what is the need for new method, and where it sits. We explore the limitations of GET and the unintuitive use of POST methods for filtering</description>
+      <pubDate>Mon, 22 Jun 2026 00:00:00 UTC</pubDate>
+      <content><![CDATA[<p>## Why a new method?&#xA;-----------------&#xA;&#xA;We all know and love the 5 HTTP Methods right? GET, POST, PATCH, PUT, DELETE. Some of us even know a couple more with OPTIONS and HEAD. Then you might ask, why is there a need for another method like QUERY. Well, let me explain with an example and </p>]]></content>
+      <type></type>
+    </item>
+    <item>
+      <title>Flight Observatory Mumbai Airspace Case Study</title>
+      <link>https://www.meetgor.com/posts/flight-observatory-mumbai-airspace-case-study</link>
+      <description>A closer analysis on the airspace around Mumbai&#39;s BOM/VABB (CSMIA) Airport. Questioning the intuitions from memories and answering and reasoning through the data.</description>
+      <pubDate>Thu, 02 Apr 2026 00:00:00 UTC</pubDate>
+      <content><![CDATA[<p>## Introduction&#xA;&#xA;I do write blogs, newsletters, but this is something wild I had written in a while. I was always curious and interested in knowing about the flights flowing over Mumbai, I do always look up and see the Airline when it appears above my head in front or on the side. But I neve</p>]]></content>
+      <type></type>
+    </item>
+    <item>
+      <title>2025: Year Review</title>
+      <link>https://www.meetgor.com/posts/2025-review</link>
+      <description>I had focused on tech on this reviews. I would keep it same this year, I might write a separate non-tech, a human yearly review on my separate blog. Gist I move</description>
+      <pubDate>Wed, 31 Dec 2025 00:00:00 UTC</pubDate>
+      <content><![CDATA[<p>I had focused on tech on this reviews. I would keep it same this year, I might write a separate non-tech, a human yearly review on my separate blog.&#xA;&#xA;## Gist&#xA;&#xA;I moved from a software developer to a reliable and responsible developer. I took ownership and sat on problems more than the</p>]]></content>
+      <type></type>
+    </item>
+    <item>
+      <title>Golang Web: DELETE Method</title>
+      <link>https://www.meetgor.com/posts/golang-web-delete-method</link>
+      <description>Introduction We have explored GET, POST, PUT, and PATCH methods in our previous entries for this series. It is the final entry for all the HTTP methods which is</description>
+      <pubDate>Sun, 12 Jan 2025 00:00:00 UTC</pubDate>
+      <content><![CDATA[<p>## Introduction&#xA;&#xA;We have explored GET, POST, PUT, and PATCH methods in our previous entries for this series. It is the final entry for all the HTTP methods which is going to be the `DELETE` method. In this entry of the series, we will take a view on how to construct and request an HTTP DELET</p>]]></content>
+      <type></type>
+    </item>
+    <item>
+      <title>Golang Web: PATCH Method</title>
+      <link>https://www.meetgor.com/posts/golang-web-patch-method</link>
+      <description>Introduction In previous sections of this series, we&#39;ve covered the GET, POST, and PUT methods. Now, we will explore the PATCH method, which differs from the ot</description>
+      <pubDate>Sat, 11 Jan 2025 00:00:00 UTC</pubDate>
+      <content><![CDATA[<p>## Introduction&#xA;&#xA;In previous sections of this series, we&#39;ve covered the GET, POST, and PUT methods. Now, we will explore the PATCH method, which differs from the others in several key ways. The PATCH method is somewhat more flexible and depends on how the server or API you&#39;re working</p>]]></content>
+      <type></type>
+    </item>
+    <item>
+      <title>Understanding Go&#39;s Weak Package</title>
+      <link>https://www.meetgor.com/posts/understanding-go-s-weak-package</link>
+      <description>Go&#39;s weak package provides weak references for garbage collection.</description>
+      <pubDate>Thu, 02 Jan 2025 00:00:00 UTC</pubDate>
+      <content><![CDATA[<p>&#xA;Go&#39;s weak package provides weak references for garbage collection.&#xA;</p>]]></content>
+      <type></type>
+    </item>
+    <item>
+      <title>Golang weak package</title>
+      <link>https://www.meetgor.com/posts/golang-weak-package</link>
+      <description>Introduction What is weak package about? What are weak pointers Difference of weak and strong references Context of Garbage collector and unique pointers Mechan</description>
+      <pubDate>Thu, 02 Jan 2025 00:00:00 UTC</pubDate>
+      <content><![CDATA[<p>## Introduction&#xA;&#xA;## What is weak package about?&#xA;&#xA;## What are weak pointers&#xA;&#xA;## Difference of weak and strong references&#xA;&#xA;## Context of Garbage collector and unique pointers&#xA;&#xA;## Mechanism of weak pointers&#xA;&#xA;## Usage of weak pointers&#xA;&#xA;## Examples&</p>]]></content>
+      <type></type>
+    </item>
+    <item>
+      <title>2024: Year Review</title>
+      <link>https://www.meetgor.com/posts/2024-review</link>
+      <description>Introduction It is the end of the year, and I write this yearly as I have been writing it since . I get a lot of insights on the things after writing them. Let�</description>
+      <pubDate>Tue, 31 Dec 2024 00:00:00 UTC</pubDate>
+      <content><![CDATA[<p>## Introduction&#xA;&#xA;It is the end of the year, and I write this yearly as I have been writing it since [2022](https://www.meetgor.com/tag/developer-life/). I get a lot of insights on the things after writing them. Let’s dive in for my journey from intern to full-time backend developer.&#xA;&#xA</p>]]></content>
+      <type></type>
+    </item>
+  </channel>
+</rss>

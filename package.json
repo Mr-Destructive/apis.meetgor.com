@@ -7,7 +7,8 @@
     "dev": "npm run build:specs && wrangler dev",
     "deploy": "npm run build:specs && wrangler deploy",
     "typecheck": "tsc --noEmit",
-    "lint:specs": "npx @stoplight/spectral-cli lint specs/*.yaml --fail-severity=warn"
+    "lint:specs": "npx @stoplight/spectral-cli lint specs/*.yaml --fail-severity=warn",
+    "test": "npm run build:specs && node --test --test-reporter=dot test/"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250214.0",
