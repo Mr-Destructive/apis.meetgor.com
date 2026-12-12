@@ -10,6 +10,9 @@ export interface Env {
   REFRESH_TOKEN?: string
   // Requests per minute per client IP, per isolate. Defaults to 120.
   RATE_LIMIT_PER_MINUTE?: string
+  // Cloudflare rate limiter for requests that write game sessions to D1,
+  // keyed by client IP and counted per location, not per isolate.
+  GAME_WRITES?: RateLimit
 }
 
 export function upstreams(env: Partial<Env>) {

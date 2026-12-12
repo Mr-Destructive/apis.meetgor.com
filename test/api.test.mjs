@@ -571,3 +571,18 @@ describe("body limits", () => {
     })
   }
 })
+
+// Last: it spends this client's game-write budget for the minute.
+describe("game write limit", () => {
+  test("session writes from one address are rate limited", async () => {
+    let last
+    for (let i = 0; i < 40; i++) {
+      last = await call({ method: "POST", path: "/v1/games/tic-tac-toe/sessions", body: {} })
+      if (last.res.status === 503 && last.text.includes("restarted mid-request")) continue // wrangler dev, see chunked()
+      if (last.res.status !== 201) break
+    }
+    assert.equal(last.res.status, 429)
+    assert.equal(last.json.type, "https://apis.meetgor.com/problems/rate-limited")
+    assert.equal(last.res.headers.get("retry-after"), "60")
+  })
+})

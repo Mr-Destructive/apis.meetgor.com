@@ -45,6 +45,20 @@ interface Row {
   expires_at: string
 }
 
+// Every create, move and delete is a D1 write, and sessions are anonymous,
+// so writes are limited per client IP by the GAME_WRITES rate limiter
+// (wrangler.toml). The isolate-local limiter in middleware is not enough on
+// its own: each isolate counts separately.
+async function limitWrites(ctx: Ctx): Promise<void> {
+  const limiter = ctx.env.GAME_WRITES
+  if (!limiter) return
+  const ip = ctx.req.headers.get("cf-connecting-ip") || "local"
+  const { success } = await limiter.limit({ key: ip })
+  if (!success) {
+    throw new HttpError(429, "rate-limited", "Too many game moves or new sessions from this address. Wait a minute.", {}, { "retry-after": "60" })
+  }
+}
+
 function engineOr404(id: string): Engine<unknown> {
   const e = ENGINES[id]
   if (!e) throw notFound(`No game ${id}. Games: ${Object.keys(ENGINES).join(", ")}.`)
@@ -124,6 +138,7 @@ function game(ctx: Ctx): Response {
 
 async function create(ctx: Ctx): Promise<Response> {
   const engine = engineOr404(ctx.params.game)
+  await limitWrites(ctx)
   const body = await readJson(ctx.req, { optional: true })
   const { state, events } = engine.create(Params.fromValues(body, true))
   const now = new Date()
@@ -154,6 +169,7 @@ async function get(ctx: Ctx): Promise<Response> {
 
 async function move(ctx: Ctx): Promise<Response> {
   const engine = engineOr404(ctx.params.game)
+  await limitWrites(ctx)
   const body = await readJson(ctx.req)
   const row = await load(ctx, engine)
   const ifMatch = ctx.req.headers.get("if-match")
@@ -187,6 +203,7 @@ async function move(ctx: Ctx): Promise<Response> {
 
 async function remove(ctx: Ctx): Promise<Response> {
   const engine = engineOr404(ctx.params.game)
+  await limitWrites(ctx)
   await load(ctx, engine)
   await ctx.env.DB.prepare("DELETE FROM game_sessions WHERE id = ?").bind(ctx.params.id).run()
   return new Response(null, { status: 204 })

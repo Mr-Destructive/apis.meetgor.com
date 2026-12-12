@@ -13,3 +13,11 @@ database_id = "47c71651-ab67-415b-8272-7cd7609f3570"
 
 [triggers]
 crons = ["0 4 * * *"]
+
+# Per-IP limit on game session writes (create, move, delete), counted per
+# Cloudflare location. See limitWrites in src/v1/games/index.ts.
+[[unsafe.bindings]]
+name = "GAME_WRITES"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 30, period = 60 }

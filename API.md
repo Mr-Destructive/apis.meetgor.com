@@ -19,7 +19,7 @@ Small public APIs. No keys. Start at `GET /v1`, which lists every group with its
 | Caching | Reads send a weak `ETag` and `Cache-Control` (1 hour for static data, 5 minutes for feeds, 1 minute for flights, `no-store` for sessions and errors). `If-None-Match` gives 304 on GET, HEAD and QUERY. |
 | CORS | `Access-Control-Allow-Origin: *`. Preflight allows GET, HEAD, POST, DELETE, QUERY. |
 | Request ids | Every response has `X-Request-Id`. Send your own to have it echoed. |
-| Rate limits | `RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset` on every response; 429 with `Retry-After` past the limit. The counter is per edge isolate (120/min per IP by default), so it stops one runaway client but is not a global quota. |
+| Rate limits | `RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset` on every response; 429 with `Retry-After` past the limit. The counter is per edge isolate (120/min per IP by default), so it stops one runaway client but is not a global quota. Game session writes (create, move, delete) have a second limit of 30/min per IP per Cloudflare location. |
 
 ## QUERY
 
