@@ -1,0 +1,403 @@
+openapi: "3.1.0"
+info:
+  title: My API
+  version: "1"
+  description: |
+    Meet Gor's profile, blog posts, links, newsletter archive, blogroll and socials.
+
+    Blog posts and links come from the meetgor.com RSS feeds. The newsletter is
+    mirrored into D1 daily. `books` and `thoughts` have no data source and answer 503.
+tags:
+  - name: My
+paths:
+  /v1/my:
+    get:
+      operationId: getMyIndex
+      summary: Group index
+      tags: [My]
+      responses:
+        "200":
+          description: Resources in this group.
+          content:
+            application/json:
+              schema: { $ref: "./components.yaml#/components/schemas/GroupIndex" }
+  /v1/my/profile:
+    get:
+      operationId: getProfile
+      summary: Profile
+      tags: [My]
+      responses:
+        "200":
+          description: Name, handle, website and links.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Profile" }
+  /v1/my/socials:
+    get:
+      operationId: listSocials
+      summary: Social accounts
+      tags: [My]
+      parameters:
+        - $ref: "./components.yaml#/components/parameters/limit"
+        - $ref: "./components.yaml#/components/parameters/cursor"
+      responses:
+        "200":
+          description: Social accounts.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, page]
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/Social" } }
+                  page: { $ref: "./components.yaml#/components/schemas/PageMeta" }
+  /v1/my/blogroll:
+    get:
+      operationId: listBlogroll
+      summary: Blogroll
+      tags: [My]
+      parameters:
+        - $ref: "./components.yaml#/components/parameters/q"
+        - $ref: "./components.yaml#/components/parameters/limit"
+        - $ref: "./components.yaml#/components/parameters/cursor"
+      responses:
+        "200":
+          description: Curated feeds.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, page]
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/BlogrollEntry" } }
+                  page: { $ref: "./components.yaml#/components/schemas/PageMeta" }
+  /v1/my/blogs:
+    get:
+      operationId: listBlogs
+      summary: Search blog posts
+      description: Lists omit `content` unless `fields` asks for it.
+      tags: [My]
+      parameters: &postParams
+        - $ref: "./components.yaml#/components/parameters/q"
+        - { name: match, in: query, description: "Whether every term (all) or any term must match.", schema: { type: string, enum: [all, any], default: all } }
+        - { name: in, in: query, description: "Comma-separated fields to search: title, summary, content.", schema: { type: string, default: "title,summary" } }
+        - { name: section, in: query, schema: { type: string, enum: [posts, links, thoughts, newsletter, other] } }
+        - { name: tag, in: query, description: "Comma-separated tags. Answers 503 while the feed publishes no categories.", schema: { type: string } }
+        - $ref: "./components.yaml#/components/parameters/from"
+        - $ref: "./components.yaml#/components/parameters/to"
+        - { name: sort, in: query, description: "Field, with - for descending.", schema: { type: string, enum: [published_at, -published_at, title, -title], default: -published_at } }
+        - { name: fields, in: query, description: "Comma-separated fields to return.", schema: { type: string, example: "slug,title,published_at" } }
+        - $ref: "./components.yaml#/components/parameters/limit"
+        - $ref: "./components.yaml#/components/parameters/cursor"
+      responses: &postListResponses
+        "200":
+          description: Matching posts, newest first.
+          headers:
+            ETag: { $ref: "./components.yaml#/components/headers/ETag" }
+            Link: { $ref: "./components.yaml#/components/headers/Link" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PostList" }
+        "422": { $ref: "./components.yaml#/components/responses/InvalidParameters" }
+        "502": { $ref: "./components.yaml#/components/responses/UpstreamUnavailable" }
+        "503": { $ref: "./components.yaml#/components/responses/SourceUnavailable" }
+    query:
+      operationId: queryBlogs
+      summary: Search blog posts (QUERY)
+      description: |
+        Same filters as GET, sent as a JSON body (RFC 10008). Lists may be JSON
+        arrays. Unknown members are a 422. The response carries Content-Location
+        with the equivalent GET URL.
+      tags: [My]
+      requestBody: &postQueryBody
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PostQuery" }
+            example: { q: "sqlite go", match: all, in: [title, summary], from: "2025-01-01", fields: [slug, title, published_at], limit: 5 }
+      responses: &postQueryResponses
+        "200":
+          description: Matching posts.
+          headers:
+            Content-Location: { $ref: "./components.yaml#/components/headers/ContentLocation" }
+            Accept-Query: { $ref: "./components.yaml#/components/headers/AcceptQuery" }
+            ETag: { $ref: "./components.yaml#/components/headers/ETag" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PostList" }
+        "400": { $ref: "./components.yaml#/components/responses/BadRequest" }
+        "415": { $ref: "./components.yaml#/components/responses/UnsupportedMediaType" }
+        "422": { $ref: "./components.yaml#/components/responses/InvalidParameters" }
+        "502": { $ref: "./components.yaml#/components/responses/UpstreamUnavailable" }
+        "503": { $ref: "./components.yaml#/components/responses/SourceUnavailable" }
+  /v1/my/blogs/{slug}:
+    get:
+      operationId: getBlog
+      summary: One blog post with content
+      tags: [My]
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string }, example: http-query-method }
+      responses:
+        "200":
+          description: The post.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Post"
+                  - required: [slug, title, url, section, published_at, summary, tags, content]
+        "404": { $ref: "./components.yaml#/components/responses/NotFound" }
+  /v1/my/links:
+    get:
+      operationId: listLinks
+      summary: Search link posts
+      tags: [My]
+      parameters:
+        - $ref: "./components.yaml#/components/parameters/q"
+        - { name: match, in: query, schema: { type: string, enum: [all, any], default: all } }
+        - { name: in, in: query, schema: { type: string, default: "title,summary" } }
+        - $ref: "./components.yaml#/components/parameters/from"
+        - $ref: "./components.yaml#/components/parameters/to"
+        - { name: sort, in: query, schema: { type: string, enum: [published_at, -published_at, title, -title], default: -published_at } }
+        - { name: fields, in: query, schema: { type: string } }
+        - $ref: "./components.yaml#/components/parameters/limit"
+        - $ref: "./components.yaml#/components/parameters/cursor"
+      responses: *postListResponses
+    query:
+      operationId: queryLinks
+      summary: Search link posts (QUERY)
+      description: Same filters as GET in a JSON body. `section` and `tag` do not apply to links.
+      tags: [My]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LinkQuery" }
+            example: { q: "rss", limit: 5 }
+      responses: *postQueryResponses
+  /v1/my/newsletter:
+    get:
+      operationId: listNewsletter
+      summary: Search the newsletter archive
+      tags: [My]
+      parameters:
+        - $ref: "./components.yaml#/components/parameters/q"
+        - $ref: "./components.yaml#/components/parameters/from"
+        - $ref: "./components.yaml#/components/parameters/to"
+        - { name: sort, in: query, schema: { type: string, enum: [published_at, -published_at, title, -title], default: -published_at } }
+        - $ref: "./components.yaml#/components/parameters/limit"
+        - $ref: "./components.yaml#/components/parameters/cursor"
+      responses:
+        "200":
+          description: Issues, newest first.
+          headers:
+            ETag: { $ref: "./components.yaml#/components/headers/ETag" }
+            Link: { $ref: "./components.yaml#/components/headers/Link" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/IssueList" }
+        "422": { $ref: "./components.yaml#/components/responses/InvalidParameters" }
+    query:
+      operationId: queryNewsletter
+      summary: Search the newsletter archive (QUERY)
+      tags: [My]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NewsletterQuery" }
+            example: { q: "weekly", from: "2026-01-01", limit: 5 }
+      responses:
+        "200":
+          description: Issues.
+          headers:
+            Content-Location: { $ref: "./components.yaml#/components/headers/ContentLocation" }
+            Accept-Query: { $ref: "./components.yaml#/components/headers/AcceptQuery" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/IssueList" }
+        "400": { $ref: "./components.yaml#/components/responses/BadRequest" }
+        "415": { $ref: "./components.yaml#/components/responses/UnsupportedMediaType" }
+        "422": { $ref: "./components.yaml#/components/responses/InvalidParameters" }
+  /v1/my/newsletter/stats:
+    get:
+      operationId: getNewsletterStats
+      summary: Archive size and date range
+      tags: [My]
+      responses:
+        "200":
+          description: Stats.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [total, earliest_at, latest_at]
+                properties:
+                  total: { type: integer }
+                  earliest_at: { type: [string, "null"], format: date-time }
+                  latest_at: { type: [string, "null"], format: date-time }
+  /v1/my/newsletter/refresh:
+    post:
+      operationId: refreshNewsletter
+      summary: Re-read the newsletter feed into the archive
+      description: Writes to the database, so it is POST and needs the REFRESH_TOKEN bearer token. A daily cron does the same.
+      tags: [My]
+      security: [{ bearer: [] }]
+      responses:
+        "200":
+          description: Refreshed.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [fetched, total, refreshed_at]
+                properties:
+                  fetched: { type: integer }
+                  total: { type: integer }
+                  refreshed_at: { type: string, format: date-time }
+        "401": { description: Missing or wrong token., content: { application/problem+json: { schema: { $ref: "./components.yaml#/components/schemas/Problem" } } } }
+        "403": { description: Refresh is disabled on this deployment., content: { application/problem+json: { schema: { $ref: "./components.yaml#/components/schemas/Problem" } } } }
+        "502": { $ref: "./components.yaml#/components/responses/UpstreamUnavailable" }
+  /v1/my/newsletter/{slug}:
+    get:
+      operationId: getNewsletterIssue
+      summary: One issue with content
+      tags: [My]
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string }, example: techstructive-weekly-97 }
+      responses:
+        "200":
+          description: The issue.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Issue"
+                  - required: [content]
+        "404": { $ref: "./components.yaml#/components/responses/NotFound" }
+  /v1/my/books:
+    get:
+      operationId: listBooks
+      summary: Books (unavailable)
+      deprecated: true
+      description: Goodreads no longer serves the shelf feed. Always 503 until a new source exists.
+      tags: [My]
+      responses:
+        "503": { $ref: "./components.yaml#/components/responses/SourceUnavailable" }
+  /v1/my/books/reviews:
+    get:
+      operationId: listBookReviews
+      summary: Book reviews (unavailable)
+      deprecated: true
+      tags: [My]
+      responses:
+        "503": { $ref: "./components.yaml#/components/responses/SourceUnavailable" }
+  /v1/my/thoughts:
+    get:
+      operationId: listThoughts
+      summary: Thoughts (unavailable)
+      deprecated: true
+      description: The blog publishes no thoughts feed. Always 503.
+      tags: [My]
+      responses:
+        "503": { $ref: "./components.yaml#/components/responses/SourceUnavailable" }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+  schemas:
+    Profile:
+      type: object
+      required: [name, handle, website, links]
+      properties:
+        name: { type: string }
+        handle: { type: string }
+        website: { type: string, format: uri }
+        links: { $ref: "./components.yaml#/components/schemas/Links" }
+    Social:
+      type: object
+      required: [name, handle, url]
+      properties:
+        name: { type: string }
+        handle: { type: string }
+        url: { type: string }
+    BlogrollEntry:
+      type: object
+      required: [name, site_url, feed_url, source_url, note]
+      properties:
+        name: { type: string }
+        site_url: { type: string, format: uri }
+        feed_url: { type: string, format: uri }
+        source_url: { type: string, format: uri }
+        note: { type: string }
+    Post:
+      type: object
+      description: A blog or link post. Lists return the fields named in `fields` (default all but content).
+      properties:
+        slug: { type: string }
+        title: { type: string }
+        url: { type: string, format: uri }
+        section: { type: string, enum: [posts, links, thoughts, newsletter, other] }
+        published_at: { type: [string, "null"], format: date-time }
+        summary: { type: string }
+        tags: { type: array, items: { type: string } }
+        content: { type: string, description: HTML body }
+    PostList:
+      type: object
+      required: [data, page]
+      properties:
+        data: { type: array, items: { $ref: "#/components/schemas/Post" } }
+        page: { $ref: "./components.yaml#/components/schemas/PageMeta" }
+    LinkQuery:
+      type: object
+      additionalProperties: false
+      properties:
+        q: { type: string }
+        match: { type: string, enum: [all, any] }
+        in: { type: array, items: { type: string, enum: [title, summary, content] } }
+        from: { type: string, format: date }
+        to: { type: string, format: date }
+        sort: { type: string, enum: [published_at, -published_at, title, -title] }
+        fields: { type: array, items: { type: string, enum: [slug, title, url, section, published_at, summary, tags, content] } }
+        limit: { type: integer, minimum: 1, maximum: 100 }
+        cursor: { type: string }
+    PostQuery:
+      type: object
+      additionalProperties: false
+      properties:
+        q: { type: string }
+        match: { type: string, enum: [all, any] }
+        in: { type: array, items: { type: string, enum: [title, summary, content] } }
+        section: { type: string, enum: [posts, links, thoughts, newsletter, other] }
+        tag: { type: array, items: { type: string } }
+        from: { type: string, format: date }
+        to: { type: string, format: date }
+        sort: { type: string, enum: [published_at, -published_at, title, -title] }
+        fields: { type: array, items: { type: string, enum: [slug, title, url, section, published_at, summary, tags, content] } }
+        limit: { type: integer, minimum: 1, maximum: 100 }
+        cursor: { type: string }
+    Issue:
+      type: object
+      required: [slug, title, url, published_at, summary]
+      properties:
+        slug: { type: string }
+        title: { type: string }
+        url: { type: string, format: uri }
+        published_at: { type: [string, "null"], format: date-time }
+        summary: { type: string }
+        content: { type: string, description: HTML body, only on single-issue reads }
+    IssueList:
+      type: object
+      required: [data, page]
+      properties:
+        data: { type: array, items: { $ref: "#/components/schemas/Issue" } }
+        page: { $ref: "./components.yaml#/components/schemas/PageMeta" }
+    NewsletterQuery:
+      type: object
+      additionalProperties: false
+      properties:
+        q: { type: string }
+        from: { type: string, format: date }
+        to: { type: string, format: date }
+        sort: { type: string, enum: [published_at, -published_at, title, -title] }
+        limit: { type: integer, minimum: 1, maximum: 100 }
+        cursor: { type: string }

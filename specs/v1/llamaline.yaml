@@ -1,0 +1,305 @@
+openapi: "3.1.0"
+info:
+  title: Llamaline API
+  version: "1"
+  description: A timeline of AI model providers, models and releases. Calendar dates end in `_on`.
+tags:
+  - name: Llamaline
+paths:
+  /v1/llamaline:
+    get:
+      operationId: getLlamalineIndex
+      summary: Group index
+      tags: [Llamaline]
+      responses:
+        "200":
+          description: Resources in this group.
+          content:
+            application/json:
+              schema: { $ref: "./components.yaml#/components/schemas/GroupIndex" }
+  /v1/llamaline/providers:
+    get:
+      operationId: listLlamalineProviders
+      summary: Providers
+      tags: [Llamaline]
+      parameters:
+        - $ref: "./components.yaml#/components/parameters/q"
+        - $ref: "./components.yaml#/components/parameters/limit"
+        - $ref: "./components.yaml#/components/parameters/cursor"
+      responses:
+        "200":
+          description: Providers.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, page]
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/Provider" } }
+                  page: { $ref: "./components.yaml#/components/schemas/PageMeta" }
+  /v1/llamaline/providers/{id}:
+    parameters: [{ $ref: "./components.yaml#/components/parameters/id" }]
+    get:
+      operationId: getLlamalineProvider
+      summary: One provider
+      tags: [Llamaline]
+      responses:
+        "200":
+          description: The provider.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Provider" }
+        "404": { $ref: "./components.yaml#/components/responses/NotFound" }
+  /v1/llamaline/providers/{id}/timeline:
+    parameters: [{ $ref: "./components.yaml#/components/parameters/id" }]
+    get:
+      operationId: getProviderTimeline
+      summary: Events for one provider
+      tags: [Llamaline]
+      parameters: &scopedTimelineParams
+        - { name: type, in: query, description: Comma-separated event types., schema: { type: string } }
+        - $ref: "./components.yaml#/components/parameters/from"
+        - $ref: "./components.yaml#/components/parameters/to"
+        - $ref: "./components.yaml#/components/parameters/q"
+        - { name: sort, in: query, schema: { type: string, enum: [occurred_on, -occurred_on], default: -occurred_on } }
+        - $ref: "./components.yaml#/components/parameters/limit"
+        - $ref: "./components.yaml#/components/parameters/cursor"
+      responses: &timelineResponses
+        "200":
+          description: Events.
+          headers:
+            Link: { $ref: "./components.yaml#/components/headers/Link" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/EventList" }
+        "404": { $ref: "./components.yaml#/components/responses/NotFound" }
+        "422": { $ref: "./components.yaml#/components/responses/InvalidParameters" }
+    query:
+      operationId: queryProviderTimeline
+      summary: Events for one provider (QUERY)
+      tags: [Llamaline]
+      requestBody: &scopedTimelineBody
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ScopedTimelineQuery" }
+            example: { type: [model_released], from: "2024-01-01" }
+      responses: &timelineQueryResponses
+        "200":
+          description: Events.
+          headers:
+            Content-Location: { $ref: "./components.yaml#/components/headers/ContentLocation" }
+            Accept-Query: { $ref: "./components.yaml#/components/headers/AcceptQuery" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/EventList" }
+        "400": { $ref: "./components.yaml#/components/responses/BadRequest" }
+        "404": { $ref: "./components.yaml#/components/responses/NotFound" }
+        "415": { $ref: "./components.yaml#/components/responses/UnsupportedMediaType" }
+        "422": { $ref: "./components.yaml#/components/responses/InvalidParameters" }
+  /v1/llamaline/models:
+    get:
+      operationId: listLlamalineModels
+      summary: Models
+      tags: [Llamaline]
+      parameters:
+        - { name: provider, in: query, description: Comma-separated provider ids., schema: { type: string } }
+        - { name: family, in: query, schema: { type: string } }
+        - { name: status, in: query, schema: { type: string } }
+        - { name: type, in: query, description: Comma-separated model types (llm, multimodal)., schema: { type: string } }
+        - { name: tag, in: query, description: Comma-separated tags., schema: { type: string } }
+        - $ref: "./components.yaml#/components/parameters/q"
+        - { name: sort, in: query, schema: { type: string, enum: [released_on, -released_on, name, -name], default: -released_on } }
+        - $ref: "./components.yaml#/components/parameters/limit"
+        - $ref: "./components.yaml#/components/parameters/cursor"
+      responses:
+        "200":
+          description: Models.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ModelList" }
+        "422": { $ref: "./components.yaml#/components/responses/InvalidParameters" }
+    query:
+      operationId: queryLlamalineModels
+      summary: Models (QUERY)
+      tags: [Llamaline]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ModelQuery" }
+            example: { provider: [openai, anthropic], type: [llm], sort: -released_on, limit: 5 }
+      responses:
+        "200":
+          description: Models.
+          headers:
+            Content-Location: { $ref: "./components.yaml#/components/headers/ContentLocation" }
+            Accept-Query: { $ref: "./components.yaml#/components/headers/AcceptQuery" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ModelList" }
+        "400": { $ref: "./components.yaml#/components/responses/BadRequest" }
+        "415": { $ref: "./components.yaml#/components/responses/UnsupportedMediaType" }
+        "422": { $ref: "./components.yaml#/components/responses/InvalidParameters" }
+  /v1/llamaline/models/{id}:
+    parameters: [{ $ref: "./components.yaml#/components/parameters/id" }]
+    get:
+      operationId: getLlamalineModel
+      summary: One model
+      tags: [Llamaline]
+      responses:
+        "200":
+          description: The model.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Model" }
+        "404": { $ref: "./components.yaml#/components/responses/NotFound" }
+  /v1/llamaline/models/{id}/timeline:
+    parameters: [{ $ref: "./components.yaml#/components/parameters/id" }]
+    get:
+      operationId: getModelTimeline
+      summary: Events for one model
+      tags: [Llamaline]
+      parameters: *scopedTimelineParams
+      responses: *timelineResponses
+    query:
+      operationId: queryModelTimeline
+      summary: Events for one model (QUERY)
+      tags: [Llamaline]
+      requestBody: *scopedTimelineBody
+      responses: *timelineQueryResponses
+  /v1/llamaline/timeline:
+    get:
+      operationId: listTimeline
+      summary: All events
+      tags: [Llamaline]
+      parameters:
+        - { name: type, in: query, description: Comma-separated event types., schema: { type: string } }
+        - { name: provider, in: query, description: Comma-separated provider ids., schema: { type: string } }
+        - { name: model, in: query, description: Comma-separated model ids., schema: { type: string } }
+        - $ref: "./components.yaml#/components/parameters/from"
+        - $ref: "./components.yaml#/components/parameters/to"
+        - $ref: "./components.yaml#/components/parameters/q"
+        - { name: sort, in: query, schema: { type: string, enum: [occurred_on, -occurred_on], default: -occurred_on } }
+        - $ref: "./components.yaml#/components/parameters/limit"
+        - $ref: "./components.yaml#/components/parameters/cursor"
+      responses: *timelineResponses
+    query:
+      operationId: queryTimeline
+      summary: All events (QUERY)
+      tags: [Llamaline]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TimelineQuery" }
+            example: { type: [model_released], provider: [openai, google], from: "2024-01-01", to: "2024-12-31" }
+      responses: *timelineQueryResponses
+  /v1/llamaline/timeline/{id}:
+    parameters: [{ $ref: "./components.yaml#/components/parameters/id" }]
+    get:
+      operationId: getTimelineEvent
+      summary: One event
+      tags: [Llamaline]
+      responses:
+        "200":
+          description: The event.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Event" }
+        "404": { $ref: "./components.yaml#/components/responses/NotFound" }
+components:
+  schemas:
+    Provider:
+      type: object
+      required: [id, name, description, website, country_code, founded_on, status, links]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        description: { type: string }
+        website: { type: string, format: uri }
+        country_code: { type: string }
+        founded_on: { type: string, format: date }
+        status: { type: string }
+        links: { $ref: "./components.yaml#/components/schemas/Links" }
+    Model:
+      type: object
+      required: [id, name, family, provider_id, description, type, released_on, status, predecessor_ids, successor_ids, tags, links]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        family: { type: string }
+        provider_id: { type: string }
+        description: { type: string }
+        type: { type: string }
+        released_on: { type: string, format: date }
+        status: { type: string }
+        predecessor_ids: { type: array, items: { type: string } }
+        successor_ids: { type: array, items: { type: string } }
+        tags: { type: array, items: { type: string } }
+        links: { $ref: "./components.yaml#/components/schemas/Links" }
+    ModelList:
+      type: object
+      required: [data, page]
+      properties:
+        data: { type: array, items: { $ref: "#/components/schemas/Model" } }
+        page: { $ref: "./components.yaml#/components/schemas/PageMeta" }
+    Event:
+      type: object
+      required: [id, type, occurred_on, title, description, provider_id, model_id, source_url, source_type, metadata, tags, links]
+      properties:
+        id: { type: string }
+        type: { type: string, example: model_released }
+        occurred_on: { type: string, format: date }
+        title: { type: string }
+        description: { type: string }
+        provider_id: { type: [string, "null"] }
+        model_id: { type: [string, "null"] }
+        source_url: { type: [string, "null"] }
+        source_type: { type: [string, "null"] }
+        metadata: { type: [object, "null"] }
+        tags: { type: array, items: { type: string } }
+        links: { $ref: "./components.yaml#/components/schemas/Links" }
+    EventList:
+      type: object
+      required: [data, page]
+      properties:
+        data: { type: array, items: { $ref: "#/components/schemas/Event" } }
+        page: { $ref: "./components.yaml#/components/schemas/PageMeta" }
+    ModelQuery:
+      type: object
+      additionalProperties: false
+      properties:
+        provider: { type: array, items: { type: string } }
+        family: { type: string }
+        status: { type: string }
+        type: { type: array, items: { type: string } }
+        tag: { type: array, items: { type: string } }
+        q: { type: string }
+        sort: { type: string, enum: [released_on, -released_on, name, -name] }
+        limit: { type: integer, minimum: 1, maximum: 100 }
+        cursor: { type: string }
+    ScopedTimelineQuery:
+      type: object
+      additionalProperties: false
+      properties:
+        type: { type: array, items: { type: string } }
+        from: { type: string, format: date }
+        to: { type: string, format: date }
+        q: { type: string }
+        sort: { type: string, enum: [occurred_on, -occurred_on] }
+        limit: { type: integer, minimum: 1, maximum: 100 }
+        cursor: { type: string }
+    TimelineQuery:
+      type: object
+      additionalProperties: false
+      properties:
+        type: { type: array, items: { type: string } }
+        provider: { type: array, items: { type: string } }
+        model: { type: array, items: { type: string } }
+        from: { type: string, format: date }
+        to: { type: string, format: date }
+        q: { type: string }
+        sort: { type: string, enum: [occurred_on, -occurred_on] }
+        limit: { type: integer, minimum: 1, maximum: 100 }
+        cursor: { type: string }

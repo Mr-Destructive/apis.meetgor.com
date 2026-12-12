@@ -1,0 +1,140 @@
+openapi: "3.1.0"
+info:
+  title: Quiz API
+  version: "1"
+  description: |
+    Multiple-choice quizzes on fixed topics. Scoring is a pure computation that stores
+    nothing, so it is a safe read: GET with a short answers string, or QUERY with a JSON body.
+tags:
+  - name: Quiz
+paths:
+  /v1/quiz:
+    get:
+      operationId: getQuizIndex
+      summary: Group index
+      tags: [Quiz]
+      responses:
+        "200":
+          description: Resources in this group.
+          content:
+            application/json:
+              schema: { $ref: "./components.yaml#/components/schemas/GroupIndex" }
+  /v1/quiz/topics:
+    get:
+      operationId: listQuizTopics
+      summary: Topics
+      tags: [Quiz]
+      parameters:
+        - $ref: "./components.yaml#/components/parameters/limit"
+        - $ref: "./components.yaml#/components/parameters/cursor"
+      responses:
+        "200":
+          description: Topics.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, page]
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/Topic" } }
+                  page: { $ref: "./components.yaml#/components/schemas/PageMeta" }
+  /v1/quiz/topics/{topic}:
+    parameters:
+      - { name: topic, in: path, required: true, schema: { type: string }, example: science }
+    get:
+      operationId: getQuizTopic
+      summary: Questions for a topic, without answers
+      tags: [Quiz]
+      responses:
+        "200":
+          description: The topic and its questions.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Topic"
+                  - type: object
+                    required: [questions]
+                    properties:
+                      questions:
+                        type: array
+                        items:
+                          type: object
+                          required: [id, question, options]
+                          properties:
+                            id: { type: integer }
+                            question: { type: string }
+                            options: { type: array, items: { type: string } }
+        "404": { $ref: "./components.yaml#/components/responses/NotFound" }
+  /v1/quiz/topics/{topic}/score:
+    parameters:
+      - { name: topic, in: path, required: true, schema: { type: string }, example: science }
+    get:
+      operationId: scoreQuiz
+      summary: Score answers
+      tags: [Quiz]
+      parameters:
+        - name: answers
+          in: query
+          required: true
+          description: "question-id:option-index pairs, comma-separated. Option indexes start at 0."
+          schema: { type: string, example: "1:0,2:1,3:2" }
+      responses: &scoreResponses
+        "200":
+          description: Score and per-question results.
+          headers:
+            Content-Location: { $ref: "./components.yaml#/components/headers/ContentLocation" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Score" }
+        "400": { $ref: "./components.yaml#/components/responses/BadRequest" }
+        "404": { $ref: "./components.yaml#/components/responses/NotFound" }
+        "415": { $ref: "./components.yaml#/components/responses/UnsupportedMediaType" }
+        "422": { $ref: "./components.yaml#/components/responses/InvalidParameters" }
+    query:
+      operationId: scoreQuizQuery
+      summary: Score answers (QUERY)
+      tags: [Quiz]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [answers]
+              properties:
+                answers:
+                  type: object
+                  description: Question id to option index.
+                  additionalProperties: { type: integer, minimum: 0 }
+            example: { answers: { "1": 0, "2": 1, "3": 2 } }
+      responses: *scoreResponses
+components:
+  schemas:
+    Topic:
+      type: object
+      required: [id, name, description, question_count]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        description: { type: string }
+        question_count: { type: integer }
+    Score:
+      type: object
+      required: [topic, score, total, percentage, results]
+      properties:
+        topic: { type: string }
+        score: { type: integer }
+        total: { type: integer }
+        percentage: { type: integer }
+        results:
+          type: array
+          items:
+            type: object
+            required: [id, given, correct_answer, correct]
+            properties:
+              id: { type: integer }
+              given: { type: [integer, "null"] }
+              correct_answer: { type: integer }
+              correct: { type: boolean }

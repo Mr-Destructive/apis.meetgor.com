@@ -114,6 +114,128 @@ function writeYaml(obj, outPath) {
   writeFileSync(outPath, yamlStr)
 }
 
+// ─── v1 ──────────────────────────────────────────────────────────────────────
+// specs/v1/*.yaml are per-group OpenAPI documents that share
+// specs/v1/components.yaml. Refs are kept (not inlined): shared components are
+// copied into each output, and group-local components are prefixed with the
+// group name in the combined document so names like Provider do not collide.
+
+const V1_DIR = resolve(SPECS_DIR, "v1")
+const v1Groups = [
+  { id: "my", file: "my.yaml", prefix: "My" },
+  { id: "games", file: "games.yaml", prefix: "Games" },
+  { id: "quiz", file: "quiz.yaml", prefix: "Quiz" },
+  { id: "llamaline", file: "llamaline.yaml", prefix: "Llamaline" },
+  { id: "doclet", file: "doclet.yaml", prefix: "Doclet" },
+  { id: "flights", file: "flights.yaml", prefix: "Flights" },
+  { id: "tokenomics", file: "tokenomics.yaml", prefix: "Tokenomics" },
+]
+
+const SHARED_REF = "./components.yaml#"
+
+function mapRefs(node, fn) {
+  if (Array.isArray(node)) return node.map(n => mapRefs(n, fn))
+  if (node && typeof node === "object") {
+    const out = {}
+    for (const [k, v] of Object.entries(node)) out[k] = k === "$ref" && typeof v === "string" ? fn(v) : mapRefs(v, fn)
+    return out
+  }
+  return node
+}
+
+function loadV1(file) {
+  return yaml.load(readFileSync(resolve(V1_DIR, file), "utf-8"))
+}
+
+// Prefix a document's own components and rewrite its local refs.
+function namespace(doc, prefix) {
+  const renamed = {}
+  for (const [section, entries] of Object.entries(doc.components || {})) {
+    renamed[section] = {}
+    for (const [name, value] of Object.entries(entries)) renamed[section][prefix + name] = value
+  }
+  const rewrite = ref => {
+    const m = ref.match(/^#\/components\/(\w+)\/(.+)$/)
+    return m ? `#/components/${m[1]}/${prefix}${m[2]}` : ref
+  }
+  return { ...mapRefs({ ...doc, components: undefined }, rewrite), components: mapRefs(renamed, rewrite) }
+}
+
+function localizeShared(doc) {
+  return mapRefs(doc, ref => (ref.startsWith(SHARED_REF) ? "#" + ref.slice(SHARED_REF.length) : ref))
+}
+
+function mergeComponents(target, source) {
+  for (const [section, entries] of Object.entries(source || {})) {
+    target[section] ??= {}
+    for (const [name, value] of Object.entries(entries)) {
+      if (target[section][name] && JSON.stringify(target[section][name]) !== JSON.stringify(value)) {
+        throw new Error(`v1 spec: component ${section}/${name} defined twice`)
+      }
+      target[section][name] = value
+    }
+  }
+}
+
+// "/" first so the docs "try it" calls whichever host serves the docs.
+const V1_SERVERS = [
+  { url: "/", description: "This server" },
+  { url: "https://apis.meetgor.com", description: "Production" },
+  { url: "http://localhost:8787", description: "wrangler dev" },
+]
+
+const V1_DESCRIPTION = `Small public APIs. No keys.
+
+Conventions: snake_case JSON, ISO 8601 dates (\`*_at\` timestamps, \`*_on\` calendar dates),
+cursor pagination (\`limit\`, \`cursor\`, response \`page.next_cursor\`), RFC 9457 problem+json errors
+with types under /problems/. Reads send ETag and Cache-Control. Every response has X-Request-Id
+and RateLimit-* headers; CORS is open.
+
+QUERY (RFC 10008) is offered next to GET where a read takes structured filters. It takes
+application/json, answers 415 for other formats, 422 for invalid queries, and returns
+Content-Location with the equivalent GET URL. QUERY operations appear under the \`query\`
+key, as in OpenAPI 3.2.`
+
+function buildV1() {
+  const shared = yaml.load(readFileSync(resolve(V1_DIR, "components.yaml"), "utf-8")).components
+  const combined = {
+    openapi: "3.1.0",
+    info: { title: "apis.meetgor.com", version: "1", description: V1_DESCRIPTION, contact: { name: "Meet Gor", url: "https://meetgor.com" } },
+    servers: V1_SERVERS,
+    tags: [],
+    paths: {},
+    components: structuredClone(shared),
+  }
+
+  for (const group of [{ id: null, file: "root.yaml", prefix: "Root" }, ...v1Groups]) {
+    const doc = localizeShared(loadV1(group.file))
+    combined.tags.push(...(doc.tags || []))
+    const spaced = namespace(doc, group.prefix)
+    Object.assign(combined.paths, spaced.paths)
+    mergeComponents(combined.components, spaced.components)
+
+    if (group.id) {
+      const single = {
+        openapi: "3.1.0",
+        info: { ...doc.info, description: `${doc.info.description || ""}\n\n${V1_DESCRIPTION}`.trim() },
+        servers: V1_SERVERS,
+        tags: doc.tags,
+        paths: doc.paths,
+        components: structuredClone(shared),
+      }
+      mergeComponents(single.components, doc.components)
+      const out = resolve(OUT_DIR, "v1", group.id, "openapi.json")
+      mkdirSync(dirname(out), { recursive: true })
+      writeFileSync(out, JSON.stringify(single, null, 2))
+      console.log(`  v1/${group.file} -> assets/v1/${group.id}/openapi.json`)
+    }
+  }
+
+  const out = resolve(OUT_DIR, "v1", "openapi.json")
+  writeFileSync(out, JSON.stringify(combined, null, 2))
+  console.log(`  v1 combined -> assets/v1/openapi.json (${Object.keys(combined.paths).length} paths)`)
+}
+
 function build() {
   console.log("Building self-contained OpenAPI specs...\n")
 
@@ -194,6 +316,8 @@ function build() {
     writeYaml(spec, resolve(OUT_DIR, out))
     console.log(`  ${file} -> assets/${out}`)
   }
+
+  buildV1()
 
   console.log(`\nDone.`)
   console.log(`Written ${1 + perApiSpecs.length} spec files to assets/`)

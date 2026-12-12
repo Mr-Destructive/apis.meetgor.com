@@ -1,0 +1,75 @@
+openapi: "3.1.0"
+info:
+  title: apis.meetgor.com
+  version: "1"
+tags:
+  - name: Index
+    description: Discovery and problem types.
+paths:
+  /v1:
+    get:
+      operationId: getIndex
+      summary: List API groups
+      tags: [Index]
+      responses:
+        "200":
+          description: Groups with their docs and OpenAPI links.
+          headers:
+            ETag: { $ref: "./components.yaml#/components/headers/ETag" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Index" }
+  /problems:
+    get:
+      operationId: listProblemTypes
+      summary: List problem types
+      tags: [Index]
+      responses:
+        "200":
+          description: Every problem type this API returns.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "./components.yaml#/components/schemas/ProblemType" }
+  /problems/{slug}:
+    get:
+      operationId: getProblemType
+      summary: Describe a problem type
+      description: The target of every problem `type` URI.
+      tags: [Index]
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string }, example: not-found }
+      responses:
+        "200":
+          description: The problem type.
+          content:
+            application/json:
+              schema: { $ref: "./components.yaml#/components/schemas/ProblemType" }
+        "404": { $ref: "./components.yaml#/components/responses/NotFound" }
+components:
+  schemas:
+    Index:
+      type: object
+      required: [name, version, description, groups, links]
+      properties:
+        name: { type: string }
+        version: { type: string }
+        description: { type: string }
+        groups:
+          type: array
+          items:
+            type: object
+            required: [id, name, description, href, docs, openapi]
+            properties:
+              id: { type: string }
+              name: { type: string }
+              description: { type: string }
+              href: { type: string }
+              docs: { type: string }
+              openapi: { type: string }
+        links: { $ref: "./components.yaml#/components/schemas/Links" }

@@ -1,0 +1,172 @@
+openapi: "3.1.0"
+info:
+  title: Shared components for apis.meetgor.com v1
+  version: "1"
+paths: {}
+components:
+  parameters:
+    limit:
+      name: limit
+      in: query
+      description: Page size.
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+    cursor:
+      name: cursor
+      in: query
+      description: Opaque cursor from page.next_cursor of the previous response.
+      schema: { type: string }
+    q:
+      name: q
+      in: query
+      description: Case-insensitive text search.
+      schema: { type: string }
+    from:
+      name: from
+      in: query
+      description: Earliest date, ISO 8601 (2026-01-31 or a full date-time).
+      schema: { type: string, format: date }
+    to:
+      name: to
+      in: query
+      description: Latest date, ISO 8601.
+      schema: { type: string, format: date }
+    id:
+      name: id
+      in: path
+      required: true
+      schema: { type: string }
+
+  headers:
+    ETag:
+      description: Weak validator for conditional requests (If-None-Match gives 304).
+      schema: { type: string }
+    CacheControl:
+      description: Caching policy for this resource.
+      schema: { type: string }
+    Link:
+      description: RFC 8288 link to the next page (rel="next").
+      schema: { type: string }
+    ContentLocation:
+      description: For QUERY, a GET URL that returns the same result.
+      schema: { type: string }
+    AcceptQuery:
+      description: Query formats accepted by QUERY on this resource (RFC 10008).
+      schema: { type: string, example: application/json }
+    Location:
+      description: URL of the created resource.
+      schema: { type: string }
+    Allow:
+      description: Methods the resource supports.
+      schema: { type: string }
+
+  responses:
+    BadRequest:
+      description: Unreadable request (malformed JSON, missing Content-Type).
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    NotFound:
+      description: No such resource.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    MethodNotAllowed:
+      description: Method not supported. See the Allow header.
+      headers:
+        Allow: { $ref: "#/components/headers/Allow" }
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    UnsupportedMediaType:
+      description: Body format not accepted. For QUERY, see Accept-Query.
+      headers:
+        Accept-Query: { $ref: "#/components/headers/AcceptQuery" }
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    InvalidParameters:
+      description: One or more parameters failed validation.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    RateLimited:
+      description: Too many requests. See Retry-After.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    UpstreamUnavailable:
+      description: An upstream source failed.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    SourceUnavailable:
+      description: The endpoint has no working data source.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+
+  schemas:
+    Problem:
+      type: object
+      description: RFC 9457 problem details. type resolves to a description under /problems/.
+      required: [type, title, status, detail]
+      properties:
+        type: { type: string, format: uri, example: "https://apis.meetgor.com/problems/not-found" }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string }
+        request_id: { type: string }
+        errors:
+          type: array
+          items: { $ref: "#/components/schemas/FieldError" }
+        current_version: { type: integer }
+    FieldError:
+      type: object
+      required: [name, reason]
+      properties:
+        name: { type: string }
+        reason: { type: string }
+    ProblemType:
+      type: object
+      required: [type, slug, title, status, description]
+      properties:
+        type: { type: string, format: uri }
+        slug: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        description: { type: string }
+    PageMeta:
+      type: object
+      required: [limit, total, next_cursor]
+      properties:
+        limit: { type: integer }
+        total: { type: integer, description: Items matching the filters, across all pages. }
+        next_cursor: { type: [string, "null"], description: Pass as cursor for the next page. null on the last page. }
+    GroupIndex:
+      type: object
+      required: [id, name, description, resources, links]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        description: { type: string }
+        resources:
+          type: array
+          items:
+            type: object
+            required: [href, methods, description]
+            properties:
+              href: { type: string, description: "URL template; {params} are placeholders" }
+              methods: { type: array, items: { type: string } }
+              description: { type: string }
+        links:
+          type: object
+          required: [self, docs, openapi]
+          properties:
+            self: { type: string }
+            docs: { type: string }
+            openapi: { type: string }
+    Links:
+      type: object
+      description: Related resources.
+      additionalProperties: { type: string }

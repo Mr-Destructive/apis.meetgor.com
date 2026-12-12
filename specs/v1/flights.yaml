@@ -1,0 +1,209 @@
+openapi: "3.1.0"
+info:
+  title: Flight Observatory API
+  version: "1"
+  description: |
+    Aircraft positions from the latest OpenSky snapshot (refreshed every few minutes).
+
+    `GET /v1/flights/positions` covers the common cases with query-string filters.
+    `QUERY /v1/flights/positions` takes the same filters as JSON, and also accepts nested
+    forms (altitude/speed/heading ranges, a bbox object, a near object). Every QUERY
+    response carries Content-Location with the equivalent GET URL.
+tags:
+  - name: Flights
+paths:
+  /v1/flights:
+    get:
+      operationId: getFlightsIndex
+      summary: Group index
+      tags: [Flights]
+      responses:
+        "200":
+          description: Resources in this group.
+          content:
+            application/json:
+              schema: { $ref: "./components.yaml#/components/schemas/GroupIndex" }
+  /v1/flights/positions:
+    get:
+      operationId: listPositions
+      summary: Aircraft positions
+      tags: [Flights]
+      parameters:
+        - { name: near, in: query, description: "Airport code (IATA or ICAO, see /v1/flights/airports) or lat,lon.", schema: { type: string }, example: BOM }
+        - { name: radius_km, in: query, description: Radius around near., schema: { type: number, minimum: 1, maximum: 1000, default: 50 } }
+        - { name: bbox, in: query, description: "south,west,north,east in degrees.", schema: { type: string }, example: "18.5,72.5,19.5,73.5" }
+        - { name: airline, in: query, description: Substring match., schema: { type: string } }
+        - { name: callsign, in: query, description: Substring match., schema: { type: string } }
+        - { name: country, in: query, description: Origin country, substring match., schema: { type: string } }
+        - { name: airport, in: query, description: Exact ICAO airport code from the snapshot., schema: { type: string } }
+        - { name: on_ground, in: query, schema: { type: boolean } }
+        - { name: min_altitude, in: query, description: Metres., schema: { type: number } }
+        - { name: max_altitude, in: query, description: Metres., schema: { type: number } }
+        - { name: min_speed, in: query, description: Metres per second., schema: { type: number, minimum: 0 } }
+        - { name: max_speed, in: query, description: Metres per second., schema: { type: number, minimum: 0 } }
+        - { name: min_heading, in: query, description: Degrees., schema: { type: number, minimum: 0, maximum: 360 } }
+        - { name: max_heading, in: query, description: Degrees., schema: { type: number, minimum: 0, maximum: 360 } }
+        - $ref: "./components.yaml#/components/parameters/q"
+        - { name: sort, in: query, description: "Field with - for descending. Defaults to distance_km with near, else callsign.", schema: { type: string, enum: [altitude_m, -altitude_m, velocity_ms, -velocity_ms, heading_deg, -heading_deg, callsign, -callsign, airline, -airline, observed_at, -observed_at, distance_km, -distance_km] } }
+        - { name: fields, in: query, description: Comma-separated fields to return., schema: { type: string } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 500, default: 50 } }
+        - $ref: "./components.yaml#/components/parameters/cursor"
+      responses:
+        "200":
+          description: Matching positions.
+          headers:
+            ETag: { $ref: "./components.yaml#/components/headers/ETag" }
+            Link: { $ref: "./components.yaml#/components/headers/Link" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PositionList" }
+        "422": { $ref: "./components.yaml#/components/responses/InvalidParameters" }
+        "502": { $ref: "./components.yaml#/components/responses/UpstreamUnavailable" }
+    query:
+      operationId: queryPositions
+      summary: Aircraft positions (QUERY)
+      tags: [Flights]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PositionQuery" }
+            example:
+              airline: IndiGo
+              bbox: { south: 18.5, west: 72.5, north: 19.5, east: 73.5 }
+              altitude: { min: 3000 }
+              on_ground: false
+              sort: -altitude_m
+              fields: [callsign, altitude_m, velocity_ms, lat, lon]
+              limit: 10
+      responses:
+        "200":
+          description: Matching positions.
+          headers:
+            Content-Location: { $ref: "./components.yaml#/components/headers/ContentLocation" }
+            Accept-Query: { $ref: "./components.yaml#/components/headers/AcceptQuery" }
+            ETag: { $ref: "./components.yaml#/components/headers/ETag" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PositionList" }
+        "400": { $ref: "./components.yaml#/components/responses/BadRequest" }
+        "415": { $ref: "./components.yaml#/components/responses/UnsupportedMediaType" }
+        "422": { $ref: "./components.yaml#/components/responses/InvalidParameters" }
+        "502": { $ref: "./components.yaml#/components/responses/UpstreamUnavailable" }
+  /v1/flights/airports:
+    get:
+      operationId: listAirports
+      summary: Airports that near understands
+      tags: [Flights]
+      parameters:
+        - $ref: "./components.yaml#/components/parameters/q"
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+        - $ref: "./components.yaml#/components/parameters/cursor"
+      responses:
+        "200":
+          description: Airports.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, page]
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/Airport" } }
+                  page: { $ref: "./components.yaml#/components/schemas/PageMeta" }
+components:
+  schemas:
+    Position:
+      type: object
+      description: One aircraft. Lists return the fields named in `fields` (default all).
+      properties:
+        icao24: { type: string }
+        callsign: { type: string }
+        airline: { type: [string, "null"] }
+        origin_country: { type: string }
+        lat: { type: [number, "null"] }
+        lon: { type: [number, "null"] }
+        altitude_m: { type: [number, "null"] }
+        velocity_ms: { type: [number, "null"] }
+        heading_deg: { type: [number, "null"] }
+        on_ground: { type: boolean }
+        airport: { type: [string, "null"], description: ICAO code of the nearest airport in the snapshot. }
+        observed_at: { type: [string, "null"], format: date-time }
+        distance_km: { type: number, description: Only with near. }
+    Snapshot:
+      type: object
+      required: [generated_at, total_flights, airborne, on_ground, unique_airlines, unique_airports]
+      properties:
+        generated_at: { type: [string, "null"], format: date-time }
+        total_flights: { type: [integer, "null"] }
+        airborne: { type: [integer, "null"] }
+        on_ground: { type: [integer, "null"] }
+        unique_airlines: { type: [integer, "null"] }
+        unique_airports: { type: [integer, "null"] }
+    PositionList:
+      type: object
+      required: [data, page, snapshot]
+      properties:
+        data: { type: array, items: { $ref: "#/components/schemas/Position" } }
+        page: { $ref: "./components.yaml#/components/schemas/PageMeta" }
+        snapshot: { $ref: "#/components/schemas/Snapshot" }
+    Range:
+      type: object
+      additionalProperties: false
+      properties:
+        min: { type: number }
+        max: { type: number }
+    PositionQuery:
+      type: object
+      additionalProperties: false
+      description: GET parameter names, plus the nested forms below.
+      properties:
+        near:
+          oneOf:
+            - { type: string, description: Airport code or lat,lon }
+            - type: object
+              properties:
+                airport: { type: string }
+                lat: { type: number }
+                lon: { type: number }
+                radius_km: { type: number }
+        radius_km: { type: number }
+        bbox:
+          oneOf:
+            - { type: string, description: "south,west,north,east" }
+            - type: object
+              required: [south, west, north, east]
+              properties:
+                south: { type: number }
+                west: { type: number }
+                north: { type: number }
+                east: { type: number }
+        airline: { type: string }
+        callsign: { type: string }
+        country: { type: string }
+        airport: { type: string }
+        on_ground: { type: boolean }
+        altitude: { $ref: "#/components/schemas/Range" }
+        speed: { $ref: "#/components/schemas/Range" }
+        heading: { $ref: "#/components/schemas/Range" }
+        min_altitude: { type: number }
+        max_altitude: { type: number }
+        min_speed: { type: number }
+        max_speed: { type: number }
+        min_heading: { type: number }
+        max_heading: { type: number }
+        q: { type: string }
+        sort: { type: string }
+        fields: { type: array, items: { type: string } }
+        limit: { type: integer, minimum: 1, maximum: 500 }
+        cursor: { type: string }
+    Airport:
+      type: object
+      required: [iata, icao, name, city, country, lat, lon]
+      properties:
+        iata: { type: string }
+        icao: { type: string }
+        name: { type: string }
+        city: { type: string }
+        country: { type: string }
+        lat: { type: number }
+        lon: { type: number }
