@@ -129,7 +129,9 @@ export async function fetchText(url: string): Promise<string> {
     headers: { "user-agent": "apis.meetgor.com (+https://apis.meetgor.com)" },
     cf: { cacheTtl: 300, cacheEverything: true },
   } as RequestInit)
-  if (!res.ok) throw new Error(`${url} returned ${res.status}`)
+  // The URL stays out of the message: it ends up in problem details, and an
+  // upstream URL set through env may carry a token.
+  if (!res.ok) throw new Error(`upstream returned ${res.status}`)
   return res.text()
 }
 

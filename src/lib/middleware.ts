@@ -39,9 +39,22 @@ interface Window {
 const windows = new Map<string, Window>()
 const WINDOW_MS = 60_000
 
+// One IPv6 client usually holds a whole /64, so count per /64; otherwise
+// rotating the low 64 bits gives a fresh budget (and a fresh map entry) per
+// request.
+export function clientKey(ip: string): string {
+  if (!ip.includes(":")) return ip
+  const [head] = ip.split("%")
+  const parts = head.split("::")
+  const left = parts[0] ? parts[0].split(":") : []
+  const right = parts.length > 1 && parts[1] ? parts[1].split(":") : []
+  const groups = parts.length > 1 ? [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right] : left
+  return groups.slice(0, 4).map(g => (parseInt(g, 16) || 0).toString(16)).join(":") + "::/64"
+}
+
 function rateLimit(req: Request, env: Env): { limit: number; remaining: number; reset: number; ok: boolean } {
   const limit = parseInt(env.RATE_LIMIT_PER_MINUTE || "120", 10) || 120
-  const ip = req.headers.get("cf-connecting-ip") || "local"
+  const ip = clientKey(req.headers.get("cf-connecting-ip") || "local")
   const now = Date.now()
   let w = windows.get(ip)
   if (!w || now - w.start >= WINDOW_MS) {

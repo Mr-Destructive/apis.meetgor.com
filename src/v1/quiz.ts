@@ -3,7 +3,7 @@ import { TOPICS } from "../quiz"
 import { groupIndex, type GroupInfo } from "./common"
 
 function topicOr404(id: string) {
-  const topic = TOPICS[id]
+  const topic = Object.hasOwn(TOPICS, id) ? TOPICS[id] : undefined
   if (!topic) throw notFound(`No quiz topic ${id}. Topics: ${Object.keys(TOPICS).join(", ")}.`)
   return topic
 }

@@ -16,7 +16,7 @@ import { requireRefreshToken } from "../lib/auth"
 import { upstreams, type Env } from "../lib/env"
 import { problemResponse } from "../lib/http"
 import { loadFeed, toBlogItem, type BlogItem } from "../sources/feeds"
-import { refreshNewsletter } from "../sources/newsletter"
+import { likeLiteral, refreshNewsletter } from "../sources/newsletter"
 import { booksUnavailable, getBlogrollLinks, getSocialLinks, thoughtsUnavailable } from "../sources/profile"
 
 interface ApiEntry {
@@ -419,8 +419,8 @@ async function handleNewsletterList(url: URL, db: D1Database, env: Env): Promise
   const bindParams: (string | number)[] = []
 
   if (search) {
-    conditions.push("(title LIKE ? OR description LIKE ?)")
-    const pattern = `%${search}%`
+    conditions.push("(title LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\')")
+    const pattern = `%${likeLiteral(search)}%`
     bindParams.push(pattern, pattern)
   }
 
@@ -462,9 +462,9 @@ async function handleNewsletterList(url: URL, db: D1Database, env: Env): Promise
 async function handleNewsletterSingle(pathSegments: string[], db: D1Database): Promise<Response> {
   const slug = pathSegments.join("/")
 
-  const linkPattern = `%/${slug}`
+  const linkPattern = `%/${likeLiteral(slug)}`
   const { results } = await db.prepare(
-    `SELECT * FROM newsletter_items WHERE link LIKE ? LIMIT 1`
+    `SELECT * FROM newsletter_items WHERE link LIKE ? ESCAPE '\\' LIMIT 1`
   ).bind(linkPattern).all<NewsletterItem>()
 
   if (results.length === 0) {

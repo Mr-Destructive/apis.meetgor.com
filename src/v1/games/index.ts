@@ -1,4 +1,5 @@
 import { HttpError, Params, json, list, notFound, paginate, readJson, type Ctx, type Router } from "../../lib/http"
+import { clientKey } from "../../lib/middleware"
 import { groupIndex, type GroupInfo } from "../common"
 import { ENGINES, type Engine } from "./engines"
 
@@ -52,7 +53,7 @@ interface Row {
 async function limitWrites(ctx: Ctx): Promise<void> {
   const limiter = ctx.env.GAME_WRITES
   if (!limiter) return
-  const ip = ctx.req.headers.get("cf-connecting-ip") || "local"
+  const ip = clientKey(ctx.req.headers.get("cf-connecting-ip") || "local")
   const { success } = await limiter.limit({ key: ip })
   if (!success) {
     throw new HttpError(429, "rate-limited", "Too many game moves or new sessions from this address. Wait a minute.", {}, { "retry-after": "60" })
@@ -60,7 +61,7 @@ async function limitWrites(ctx: Ctx): Promise<void> {
 }
 
 function engineOr404(id: string): Engine<unknown> {
-  const e = ENGINES[id]
+  const e = Object.hasOwn(ENGINES, id) ? ENGINES[id] : undefined
   if (!e) throw notFound(`No game ${id}. Games: ${Object.keys(ENGINES).join(", ")}.`)
   return e
 }

@@ -41,14 +41,20 @@ export interface NewsletterFilter {
   offset: number
 }
 
+// Treat user text literally in LIKE: % and _ are wildcards otherwise.
+export function likeLiteral(s: string): string {
+  return s.replace(/[\\%_]/g, c => `\\${c}`)
+}
+
 const SORT_COLUMN = { published_at: "pub_date", title: "title" } as const
 
 export async function listNewsletter(db: D1Database, f: NewsletterFilter): Promise<{ total: number; rows: NewsletterRow[] }> {
   const where: string[] = []
   const binds: (string | number)[] = []
   if (f.q) {
-    where.push("(title LIKE ? OR description LIKE ?)")
-    binds.push(`%${f.q}%`, `%${f.q}%`)
+    where.push("(title LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\')")
+    const pattern = `%${likeLiteral(f.q)}%`
+    binds.push(pattern, pattern)
   }
   if (f.from !== undefined) {
     where.push("pub_date >= ?")
@@ -75,8 +81,8 @@ export async function countNewsletter(db: D1Database): Promise<number> {
 export async function getNewsletter(db: D1Database, slug: string): Promise<NewsletterRow | null> {
   // Match the last path segment exactly, not as a suffix of a longer slug.
   return db
-    .prepare("SELECT * FROM newsletter_items WHERE link = ? OR link LIKE ? OR link LIKE ? LIMIT 1")
-    .bind(slug, `%/${slug}`, `%/${slug}/`)
+    .prepare("SELECT * FROM newsletter_items WHERE link = ? OR link LIKE ? ESCAPE '\\' OR link LIKE ? ESCAPE '\\' LIMIT 1")
+    .bind(slug, `%/${likeLiteral(slug)}`, `%/${likeLiteral(slug)}/`)
     .first<NewsletterRow>()
 }
 

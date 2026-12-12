@@ -133,7 +133,7 @@ export async function handleQuiz(request: Request): Promise<Response> {
     }
 
     const topicId = segments[0]
-    const topic = TOPICS[topicId]
+    const topic = Object.hasOwn(TOPICS, topicId) ? TOPICS[topicId] : undefined
     if (!topic) {
       const available = Object.keys(TOPICS).join(", ")
       return Response.json({ error: `Topic not found. Available: ${available}` }, { status: 404 })
@@ -150,7 +150,7 @@ export async function handleQuiz(request: Request): Promise<Response> {
   if (request.method === "POST") {
     if (segments.length >= 2 && segments[1] === "submit") {
       const topicId = segments[0]
-      const topic = TOPICS[topicId]
+      const topic = Object.hasOwn(TOPICS, topicId) ? TOPICS[topicId] : undefined
       if (!topic) {
         return Response.json({ error: `Topic not found. Available: ${Object.keys(TOPICS).join(", ")}` }, { status: 404 })
       }

@@ -35,7 +35,7 @@ export function problemResponse(
   detail: string,
   opts: { instance?: string; requestId?: string; extra?: Record<string, unknown>; headers?: Record<string, string> } = {},
 ): Response {
-  const known = PROBLEM_TYPES[type]
+  const known = Object.hasOwn(PROBLEM_TYPES, type) ? PROBLEM_TYPES[type] : undefined
   const body = {
     type: problemUri(type),
     title: known?.title ?? type,
@@ -256,7 +256,9 @@ export function encodeCursor(offset: number): string {
 export function decodeCursor(cursor: string): number | null {
   try {
     const raw = atob(cursor.replace(/-/g, "+").replace(/_/g, "/"))
-    const m = raw.match(/^o:(\d+)$/)
+    // At most 9 digits: a forged cursor cannot overflow into Infinity or a
+    // value D1 refuses to bind as OFFSET.
+    const m = raw.match(/^o:(\d{1,9})$/)
     return m ? parseInt(m[1], 10) : null
   } catch {
     return null
@@ -342,7 +344,11 @@ export class Router {
       const m = r.pattern.exec(pathname)
       if (!m) continue
       const params: Record<string, string> = {}
-      r.keys.forEach((k, i) => (params[k] = decodeURIComponent(m[i + 1])))
+      try {
+        r.keys.forEach((k, i) => (params[k] = decodeURIComponent(m[i + 1])))
+      } catch {
+        continue // malformed percent-encoding: not a match, so a 404 rather than a 500
+      }
       if (r.method === method) return { route: r, params, allowed: [] }
       allowed.push(r.method)
     }

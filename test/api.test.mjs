@@ -510,6 +510,39 @@ describe("security", () => {
     const ok = await call({ method: "POST", path: "/my/newsletter/refresh", headers: { authorization: "Bearer test-token" } })
     assert.equal(ok.res.status, 200)
   })
+
+  test("forged cursors are rejected, not a 500", async () => {
+    const b64 = s => Buffer.from(s).toString("base64url")
+    for (const c of [b64("o:99999999999999999999"), b64("o:" + "9".repeat(400)), b64("o:-1"), "%%%"]) {
+      const { res, json } = await call({ path: "/v1/my/newsletter", query: { cursor: c } })
+      assert.equal(res.status, 422, c)
+      assert.equal(json.errors[0].name, "cursor")
+    }
+  })
+
+  test("prototype names are not resources", async () => {
+    for (const p of ["/v1/quiz/topics/constructor", "/v1/quiz/topics/__proto__/score?answers=1:0", "/v1/games/constructor", "/v1/games/toString/sessions/x", "/problems/constructor", "/quiz/constructor"]) {
+      const { res } = await call({ path: p })
+      assert.equal(res.status, 404, p)
+    }
+  })
+
+  test("malformed percent-encoding in a path is a 404, not a 500", async () => {
+    const { res } = await call({ path: "/v1/my/blogs/%E0%A4%A" })
+    assert.equal(res.status, 404)
+  })
+
+  test("LIKE wildcards in search and slugs are literal", async () => {
+    for (const p of ["/v1/my/newsletter/%25", "/v1/my/newsletter/_", "/my/newsletter/%25"]) {
+      assert.equal((await call({ path: p })).res.status, 404, p)
+    }
+    const all = await call({ path: "/v1/my/newsletter" })
+    const pct = await call({ path: "/v1/my/newsletter", query: { q: "%" } })
+    assert.ok(all.json.page.total > 0)
+    assert.equal(pct.json.page.total, 0)
+    const legacyPct = await call({ path: "/my/newsletter", query: { search: "_" } })
+    assert.equal(legacyPct.json.total, 0)
+  })
 })
 
 // Sends a body with Transfer-Encoding: chunked and no Content-Length, on its

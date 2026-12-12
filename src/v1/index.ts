@@ -66,7 +66,7 @@ export function buildRouter(): Router {
     json({ data: Object.values(PROBLEM_TYPES).map(p => ({ type: problemUri(p.slug), ...p })) }, { cache: "static" }),
   )
   r.get("/problems/:slug", ctx => {
-    const p = PROBLEM_TYPES[ctx.params.slug]
+    const p = Object.hasOwn(PROBLEM_TYPES, ctx.params.slug) ? PROBLEM_TYPES[ctx.params.slug] : undefined
     if (!p) throw notFound(`No problem type ${ctx.params.slug}.`)
     return json({ type: problemUri(p.slug), ...p }, { cache: "static" })
   })
