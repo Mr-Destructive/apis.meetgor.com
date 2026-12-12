@@ -252,6 +252,36 @@ async function readFileBytes(file: File): Promise<Uint8Array> {
   return new Uint8Array(await file.arrayBuffer())
 }
 
+const FETCH_TIMEOUT_MS = 10_000
+
+// Doclet fetches a document by URL for the caller. Only plain https URLs on
+// public host names: no IP literals, no credentials or custom ports, no
+// single-label or internal names, and not this API or other workers.dev
+// Workers (which would loop the Worker into itself or its neighbours).
+export function checkFetchUrl(raw: unknown): URL {
+  if (typeof raw !== "string") throw new Error("url must be a string")
+  let u: URL
+  try {
+    u = new URL(raw)
+  } catch {
+    throw new Error("url is not a valid URL")
+  }
+  if (u.protocol !== "https:") throw new Error("url must be an https URL")
+  if (u.username || u.password) throw new Error("url must not contain credentials")
+  if (u.port && u.port !== "443") throw new Error("url must use the default https port")
+  const host = u.hostname.toLowerCase().replace(/\.$/, "")
+  const blocked =
+    host.startsWith("[") || // IPv6 literal
+    /^[\d.]+$/.test(host) || // IPv4 literal, including short forms like 2130706433
+    /^0x/i.test(host) ||
+    !host.includes(".") ||
+    /(^|\.)(localhost|local|internal|intranet|home|lan|corp|test|invalid|example|onion)$/.test(host) ||
+    host === "apis.meetgor.com" ||
+    host.endsWith(".workers.dev")
+  if (blocked) throw new Error("url must point at a public host name")
+  return u
+}
+
 async function loadInputFromJson(request: Request): Promise<FormInput> {
   const raw = await readLimited(request.body, request.headers.get("content-length"))
   let body: { url?: string; intent?: DocletIntent }
@@ -262,13 +292,25 @@ async function loadInputFromJson(request: Request): Promise<FormInput> {
   }
   if (!body || typeof body !== "object") throw new Error("The body must be a JSON object.")
   if (!body.url) return { intent: body.intent }
-  if (!/^https:\/\//i.test(body.url)) throw new Error("url must be an https URL")
-  const response = await fetch(body.url)
+  const target = checkFetchUrl(body.url)
+  // redirect: "manual" so a public https URL cannot bounce the fetch to
+  // http://, an IP literal or another host that checkFetchUrl would refuse.
+  let response: Response
+  try {
+    response = await fetch(target.toString(), { redirect: "manual", signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
+  } catch {
+    throw new Error("Unable to fetch input URL.")
+  }
+  if (response.status >= 300 && response.status < 400) {
+    await response.body?.cancel().catch(() => undefined)
+    throw new Error("The input URL redirects. Pass the final URL.")
+  }
   if (!response.ok) {
+    await response.body?.cancel().catch(() => undefined)
     throw new Error(`Unable to fetch input URL: ${response.status}`)
   }
-  const name = new URL(body.url).pathname.split("/").filter(Boolean).pop() || "document"
-  const bytes = new Uint8Array(await response.arrayBuffer())
+  const name = target.pathname.split("/").filter(Boolean).pop() || "document"
+  const bytes = await readLimited(response.body, response.headers.get("content-length"))
   const mimeType = response.headers.get("content-type") || "application/octet-stream"
   const file = new File([bytes], name, { type: mimeType })
   return { file, intent: body.intent, url: body.url }
