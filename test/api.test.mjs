@@ -494,3 +494,19 @@ describe("legacy paths", () => {
     })
   }
 })
+
+// ─── Security regressions ────────────────────────────────────────────────────
+
+describe("security", () => {
+  test("legacy newsletter refresh needs the bearer token", async () => {
+    const hits = upstreamHits.length
+    for (const headers of [{}, { authorization: "Bearer wrong" }, { authorization: "Bearer test-token-and-more" }]) {
+      const { res, json } = await call({ method: "POST", path: "/my/newsletter/refresh", headers })
+      assert.equal(res.status, 401)
+      assert.equal(json.type, "https://apis.meetgor.com/problems/unauthorized")
+    }
+    assert.equal(upstreamHits.length, hits, "a rejected refresh must not fetch upstream")
+    const ok = await call({ method: "POST", path: "/my/newsletter/refresh", headers: { authorization: "Bearer test-token" } })
+    assert.equal(ok.res.status, 200)
+  })
+})

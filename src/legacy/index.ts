@@ -12,6 +12,7 @@ import { handleDoclet } from "../doclet"
 import { handleQuiz } from "../quiz"
 import { handleFlights } from "../flights"
 import { scalarHtml } from "../openapi/docs"
+import { requireRefreshToken } from "../lib/auth"
 import { upstreams, type Env } from "../lib/env"
 import { problemResponse } from "../lib/http"
 import { loadFeed, toBlogItem, type BlogItem } from "../sources/feeds"
@@ -474,7 +475,10 @@ async function handleNewsletterSingle(pathSegments: string[], db: D1Database): P
   return Response.json({ item: { ...item, slug: getSlugFromLink(item.link) } })
 }
 
-async function handleNewsletterRefresh(db: D1Database, env: Env): Promise<Response> {
+// Each refresh is an upstream fetch plus one D1 write per feed item, so it
+// needs the same bearer token as POST /v1/my/newsletter/refresh.
+async function handleNewsletterRefresh(request: Request, db: D1Database, env: Env): Promise<Response> {
+  await requireRefreshToken(request, env.REFRESH_TOKEN)
   const items = await refreshNewsletter(db, upstreams(env).newsletterRss)
   return Response.json({ message: "Newsletter refreshed", count: items.length })
 }
@@ -506,7 +510,7 @@ async function handleNewsletter(request: Request, url: URL, db: D1Database, env:
     if (request.method !== "POST") {
       return Response.json({ error: "Method not allowed. Use POST." }, { status: 405 })
     }
-    return handleNewsletterRefresh(db, env)
+    return handleNewsletterRefresh(request, db, env)
   }
 
   if (rest === "stats") {

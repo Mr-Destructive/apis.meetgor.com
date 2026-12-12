@@ -140,7 +140,8 @@ paths:
       description: |
         Triggers an immediate re-fetch of the RSS feed from
         meetgor.com. Every item found in the feed is inserted into
-        the database.
+        the database. Needs `Authorization: Bearer <REFRESH_TOKEN>`;
+        answers 401 without it and 403 when the deployment has no token.
 
       operationId: refreshNewsletters
       tags:

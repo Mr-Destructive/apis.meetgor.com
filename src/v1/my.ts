@@ -1,3 +1,4 @@
+import { requireRefreshToken } from "../lib/auth"
 import { upstreams } from "../lib/env"
 import { HttpError, Params, encodeCursor, json, list, notFound, paginate, readJson, type Ctx, type Router } from "../lib/http"
 import { loadFeedOr502, toBlogItem, type BlogItem } from "../sources/feeds"
@@ -192,11 +193,7 @@ async function stats(ctx: Ctx): Promise<Response> {
 // Refresh writes to D1, so it is a POST and needs a token. The daily cron
 // already refreshes; this is for forcing it after publishing an issue.
 async function refresh(ctx: Ctx): Promise<Response> {
-  const token = ctx.env.REFRESH_TOKEN
-  if (!token) throw new HttpError(403, "forbidden", "Refresh is disabled on this deployment. The archive refreshes daily at 04:00 UTC.")
-  if (ctx.req.headers.get("authorization") !== `Bearer ${token}`) {
-    throw new HttpError(401, "unauthorized", "Send Authorization: Bearer <token>.", {}, { "www-authenticate": "Bearer" })
-  }
+  await requireRefreshToken(ctx.req, ctx.env.REFRESH_TOKEN)
   await readJson(ctx.req, { optional: true })
   let items
   try {
