@@ -9,3 +9,6 @@ directory = "./assets"
 binding = "DB"
 database_name = "apis-meetgor-db"
 database_id = "47c71651-ab67-415b-8272-7cd7609f3570"
+
+[triggers]
+crons = ["0 4 * * *"]

@@ -9,9 +9,11 @@ import { handleDoclet } from "./doclet"
 import { handleQuiz } from "./quiz"
 import { handleFlights } from "./flights"
 import { scalarHtml } from "./openapi/docs"
+import { renderLanding } from "./landing"
 
 const RSS_URL = "https://www.meetgor.com/type/newsletter/rss.xml"
 const MEETGOR_RSS_URL = "https://www.meetgor.com/rss.xml"
+const MEETGOR_LINKS_RSS_URL = "https://www.meetgor.com/type/links/rss.xml"
 const GOODREADS_RSS_URL = "https://www.goodreads.com/review/list_rss/82596574"
 
 interface ApiEntry {
@@ -485,10 +487,22 @@ async function fetchGoodreadsBooks(): Promise<GoodreadsItem[]> {
   return allItems
 }
 
+async function loadGoodreadsBooks(): Promise<GoodreadsItem[] | Response> {
+  try {
+    return await fetchGoodreadsBooks()
+  } catch (err) {
+    return Response.json(
+      { error: "Goodreads feed unavailable", detail: err instanceof Error ? err.message : String(err) },
+      { status: 502 },
+    )
+  }
+}
+
 async function handleGoodreadsBooks(url: URL): Promise<Response> {
   const { limit, offset, search } = parseListQuery(url)
   const shelf = normalizeShelfName(url.searchParams.get("shelf"))
-  const books = await fetchGoodreadsBooks()
+  const books = await loadGoodreadsBooks()
+  if (books instanceof Response) return books
 
   const filtered = books.filter(item => matchesShelf(item, shelf) && matchesText([item.title, item.author_name, item.user_review], search))
   const items = paginate(filtered, limit, offset).map(getGoodreadsBookSummary)
@@ -505,7 +519,8 @@ async function handleGoodreadsBooks(url: URL): Promise<Response> {
 async function handleGoodreadsReviews(url: URL): Promise<Response> {
   const { limit, offset, search } = parseListQuery(url)
   const shelf = normalizeShelfName(url.searchParams.get("shelf"))
-  const books = await fetchGoodreadsBooks()
+  const books = await loadGoodreadsBooks()
+  if (books instanceof Response) return books
 
   const reviewed = books.filter(item => {
     const hasReview = item.user_review.trim().length > 0
@@ -527,7 +542,9 @@ async function handleGoodreadsReviews(url: URL): Promise<Response> {
 
 async function handleMeetGorSection(url: URL, section: "thoughts" | "links"): Promise<Response> {
   const { limit, offset, search } = parseListQuery(url)
-  const posts = await fetchMeetGorPosts()
+  const posts = section === "links"
+    ? parseMeetGorItems(await fetchXml(MEETGOR_LINKS_RSS_URL))
+    : await fetchMeetGorPosts()
   const filtered = posts.filter(item => item.section === section && matchesText([item.title, item.description, item.content], search))
   const items = paginate(filtered, limit, offset)
 
@@ -782,18 +799,31 @@ async function handleBlogroll(url: URL): Promise<Response> {
   })
 }
 
+// RSS dates look like "Fri, 04 Dec 2026 00:00:00 GMT", which sort by weekday as text.
+function toIsoDate(value: string): string {
+  const parsed = Date.parse(value)
+  return Number.isNaN(parsed) ? value : new Date(parsed).toISOString()
+}
+
 async function fetchAndStoreRss(db: D1Database): Promise<NewsletterItem[]> {
   const response = await fetch(RSS_URL)
+  if (!response.ok) throw new Error(`Failed to fetch ${RSS_URL}: ${response.status}`)
   const xml = await response.text()
   const items = parseRssItems(xml)
 
   const stmt = db.prepare(
-    `INSERT OR IGNORE INTO newsletter_items (title, link, description, content, type, pub_date)
-     VALUES (?, ?, ?, ?, ?, ?)`
+    `INSERT INTO newsletter_items (title, link, description, content, type, pub_date)
+     VALUES (?, ?, ?, ?, ?, ?)
+     ON CONFLICT(link) DO UPDATE SET
+       title = excluded.title,
+       description = excluded.description,
+       content = excluded.content,
+       type = excluded.type,
+       pub_date = excluded.pub_date`
   )
 
   const batch = items.map(item =>
-    stmt.bind(item.title, item.link, item.description, item.content, item.type, item.pub_date)
+    stmt.bind(item.title, item.link, item.description, item.content, item.type, toIsoDate(item.pub_date))
   )
 
   if (batch.length > 0) {
@@ -924,6 +954,12 @@ async function handleNewsletter(request: Request, url: URL, db: D1Database): Pro
   return handleNewsletterSingle(segments, db)
 }
 
+function handleRootHtml(): Response {
+  return new Response(renderLanding(apis), {
+    headers: { "content-type": "text/html; charset=utf-8" },
+  })
+}
+
 function handleRoot(): Response {
   return Response.json({
     name: "apis.meetgor.com",
@@ -995,11 +1031,18 @@ function serveDocs(title: string, specUrl: string): Response {
 }
 
 export default {
+  async scheduled(_event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {
+    ctx.waitUntil(fetchAndStoreRss(env.DB).then(() => undefined))
+  },
+
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
     const pathname = url.pathname
 
-    if (pathname === "/") return handleRoot()
+    if (pathname === "/") {
+      const accept = request.headers.get("accept") || ""
+      return accept.includes("text/html") ? handleRootHtml() : handleRoot()
+    }
     if (pathname === "/docs") return serveDocs("apis.meetgor.com", "/docs/openapi.yaml")
 
     if (pathname === "/my") return handleMy()
