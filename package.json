@@ -5,16 +5,17 @@
   "scripts": {
     "build:specs": "node scripts/build-specs.mjs",
     "dev": "npm run build:specs && wrangler dev",
-    "deploy": "npm run build:specs && wrangler deploy",
+    "deploy": "npm run build:specs && wrangler deploy && node scripts/verify-deploy.mjs",
     "typecheck": "tsc --noEmit",
     "lint:specs": "npx @stoplight/spectral-cli lint specs/*.yaml --fail-severity=warn",
-    "test": "npm run build:specs && node --test --test-reporter=dot test/"
+    "test": "npm run build:specs && node --test --test-reporter=dot test/",
+    "verify:deploy": "node scripts/verify-deploy.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250214.0",
     "js-yaml": "^4.2.0",
     "typescript": "^5.7.0",
-    "wrangler": "^3.107.0"
+    "wrangler": "^4.173.1"
   },
   "dependencies": {
     "jszip": "^3.10.1",
