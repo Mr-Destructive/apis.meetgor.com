@@ -77,7 +77,7 @@ export async function readLimited(body: ReadableStream<Uint8Array> | null, decla
 
 // Legacy handlers turn input errors into problems; oversize is a 413.
 function inputProblem(error: unknown, fallback: string): Response {
-  if (error instanceof UploadTooLargeError) return problem(413, "Payload Too Large", error.message)
+  if (error instanceof UploadTooLargeError || error instanceof DocumentTooLargeError) return problem(413, "Payload Too Large", error.message)
   return problem(400, "Bad Request", error instanceof Error ? error.message : fallback)
 }
 
@@ -153,9 +153,8 @@ function parsePageList(value: unknown, pageCount: number): number[] {
       const start = Math.max(parseInt(range[1], 10), 1)
       const end = Math.max(parseInt(range[2], 10), 1)
       const [from, to] = start <= end ? [start, end] : [end, start]
-      for (let n = from; n <= to; n++) {
-        if (n <= pageCount) indices.add(n - 1)
-      }
+      // Clamp first: "1-4000000000" must not loop four billion times.
+      for (let n = from; n <= Math.min(to, pageCount); n++) indices.add(n - 1)
       continue
     }
     const single = parseInt(trimmed, 10)
@@ -243,7 +242,9 @@ function decodeXmlEntities(text: string): string {
 }
 
 function stripTags(text: string): string {
-  return decodeXmlEntities(text.replace(/<[^>]+>/g, " "))
+  // [^<>] keeps this linear: /<[^>]+>/ rescans to the end of the text from
+  // every "<" that has no ">", which is quadratic on input like "<<<<...".
+  return decodeXmlEntities(text.replace(/<[^<>]+>/g, " "))
     .replace(/\s+/g, " ")
     .trim()
 }
@@ -349,23 +350,86 @@ export async function loadInput(request: Request): Promise<FormInput> {
   throw new Error("Unsupported content type. Use multipart/form-data or application/json.")
 }
 
+// A DOCX is a zip, so a small upload can inflate to gigabytes. Entries are
+// inflated as a stream and abandoned past this many characters; the size in
+// the zip header is not trusted.
+export const MAX_DOCX_XML_CHARS = 10 * 1024 * 1024
+
+export class DocumentTooLargeError extends Error {
+  constructor() {
+    super(`The document's XML is larger than ${MAX_DOCX_XML_CHARS / 1024 / 1024} MB uncompressed.`)
+  }
+}
+
+interface StreamingEntry {
+  internalStream(type: "string"): JSZip.JSZipStreamHelper<string>
+}
+
+async function readZipEntry(zip: JSZip, path: string): Promise<string> {
+  const entry = zip.file(path)
+  if (!entry) return ""
+  return new Promise((resolve, reject) => {
+    const parts: string[] = []
+    let total = 0
+    let done = false
+    const stream = (entry as unknown as StreamingEntry).internalStream("string")
+    stream
+      .on("data", chunk => {
+        if (done) return
+        total += chunk.length
+        if (total > MAX_DOCX_XML_CHARS) {
+          done = true
+          stream.pause()
+          reject(new DocumentTooLargeError())
+          return
+        }
+        parts.push(chunk)
+      })
+      .on("error", err => {
+        if (!done) reject(err)
+        done = true
+      })
+      .on("end", () => {
+        if (!done) resolve(parts.join(""))
+        done = true
+      })
+      .resume()
+  })
+}
+
+// Every open...close span, scanning left to right like /open[\s\S]*?close/g
+// but in linear time: the lazy regex rescans to the end of the text from each
+// opening tag that has no closing tag.
+function spans(text: string, open: string, close: string): string[] {
+  const out: string[] = []
+  let at = 0
+  for (;;) {
+    const start = text.indexOf(open, at)
+    if (start < 0) break
+    const end = text.indexOf(close, start + open.length)
+    if (end < 0) break
+    out.push(text.slice(start, end + close.length))
+    at = end + close.length
+  }
+  return out
+}
+
+function docxLines(xml: string): { paragraphs: number; lines: string[] } {
+  const paragraphs = spans(xml, "<w:p", "</w:p>")
+  const lines = paragraphs
+    .map(paragraph => spans(paragraph, "<w:t", "</w:t>").map(run => stripTags(run)).join(" ").trim())
+    .filter(Boolean)
+  return { paragraphs: paragraphs.length, lines }
+}
+
 async function inspectDocx(bytes: Uint8Array): Promise<Record<string, unknown>> {
   const zip = await JSZip.loadAsync(bytes)
-  const documentXml = zip.file("word/document.xml")
-  const coreXml = zip.file("docProps/core.xml")
-  const text = documentXml ? await documentXml.async("string") : ""
-  const paragraphs = text.match(/<w:p[\s\S]*?<\/w:p>/g) || []
-  const lines = paragraphs
-    .map(paragraph => {
-      const runs = paragraph.match(/<w:t[^>]*>([\s\S]*?)<\/w:t>/g) || []
-      return runs.map(run => stripTags(run)).join(" ").trim()
-    })
-    .filter(Boolean)
-  const core = coreXml ? await coreXml.async("string") : ""
-  const title = (core.match(/<dc:title>([\s\S]*?)<\/dc:title>/)?.[1] || "").trim()
+  const { paragraphs, lines } = docxLines(await readZipEntry(zip, "word/document.xml"))
+  const core = await readZipEntry(zip, "docProps/core.xml")
+  const title = (spans(core, "<dc:title>", "</dc:title>")[0]?.slice(10, -11) || "").trim()
   return {
     pageCount: undefined,
-    paragraphCount: paragraphs.length,
+    paragraphCount: paragraphs,
     title: title || undefined,
     preview: lines.slice(0, 3),
   }
@@ -581,9 +645,16 @@ async function trimPdf(file: File, params: Record<string, unknown>, outputName?:
   return makePdfResponse(bytes, outputName || pdfOutputName(file.name, "-trimmed"))
 }
 
+// Inserting pages gets slower as the document grows; 50000 blank pages from
+// a 400-byte request took 85 s of CPU.
+const MAX_ADDED_PAGES = 500
+
 async function addBlankPages(file: File, params: Record<string, unknown>, outputName?: string): Promise<Response> {
+  const count = Number(params.count ?? 1)
+  if (!Number.isInteger(count) || count < 1 || count > MAX_ADDED_PAGES) {
+    return problem(400, "Bad Request", `count must be a whole number from 1 to ${MAX_ADDED_PAGES}.`)
+  }
   const { pdf } = await loadPdf(file)
-  const count = Math.max(Number(params.count ?? 1), 1)
   const positionRaw = params.position
   const firstPageSize = pdf.getPageCount() > 0 ? pdf.getPage(0).getSize() : null
   const pageSize = parsePageSize(params.pageSize) || (firstPageSize ? [firstPageSize.width, firstPageSize.height] : PAGE_SIZES.a4)
@@ -641,12 +712,7 @@ async function extractText(file: File): Promise<Response> {
 
   if (kind === "docx") {
     const zip = await JSZip.loadAsync(bytes)
-    const xml = await zip.file("word/document.xml")?.async("string") || ""
-    const paragraphs = xml.match(/<w:p[\s\S]*?<\/w:p>/g) || []
-    const lines = paragraphs.map(paragraph => {
-      const runs = paragraph.match(/<w:t[^>]*>([\s\S]*?)<\/w:t>/g) || []
-      return runs.map(run => stripTags(run)).join(" ").trim()
-    }).filter(Boolean)
+    const { lines } = docxLines(await readZipEntry(zip, "word/document.xml"))
     const text = lines.join("\n")
     return ok({ kind, text, length: text.length, paragraphs: lines.length })
   }
@@ -755,7 +821,7 @@ export async function handleDoclet(request: Request): Promise<Response> {
     try {
       const input = await loadInput(request)
       if (!input.file) return problem(400, "Bad Request", "Provide a file upload or a JSON body with a URL.")
-      return inspectInput(input.file)
+      return await inspectInput(input.file)
     } catch (error) {
       return inputProblem(error, "Unable to inspect input.")
     }
@@ -768,7 +834,7 @@ export async function handleDoclet(request: Request): Promise<Response> {
     try {
       const input = await loadInput(request)
       const files = input.files && input.files.length > 0 ? input.files : input.file ? [input.file] : []
-      return mergePdfs(files, input.intent?.outputName)
+      return await mergePdfs(files, input.intent?.outputName)
     } catch (error) {
       return inputProblem(error, "Unable to merge files.")
     }
@@ -784,10 +850,10 @@ export async function handleDoclet(request: Request): Promise<Response> {
       if (!intent?.action) return problem(400, "Bad Request", "Provide an intent with action and params.")
       if (normalizeAction(intent.action) === "merge") {
         const files = input.files && input.files.length > 0 ? input.files : input.file ? [input.file] : []
-        return mergePdfs(files, intent.outputName)
+        return await mergePdfs(files, intent.outputName)
       }
       if (!input.file) return problem(400, "Bad Request", "Provide a file upload or a JSON URL input.")
-      return operateSingle(input.file, intent)
+      return await operateSingle(input.file, intent)
     } catch (error) {
       return inputProblem(error, "Unable to process the document.")
     }

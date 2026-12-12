@@ -1,6 +1,7 @@
 import { HttpError, json, type Ctx, type Router } from "../lib/http"
 import {
   CAPABILITIES,
+  DocumentTooLargeError,
   MAX_UPLOAD_BYTES,
   PAGE_SIZES,
   UploadTooLargeError,
@@ -94,10 +95,22 @@ export const docletGroup: GroupInfo = {
   ],
 }
 
+// A DOCX that inflates past the XML cap is too large, not a server error.
+function guard(h: (ctx: Ctx) => Promise<Response>) {
+  return async (ctx: Ctx): Promise<Response> => {
+    try {
+      return await h(ctx)
+    } catch (err) {
+      if (err instanceof DocumentTooLargeError) throw new HttpError(413, "payload-too-large", err.message)
+      throw err
+    }
+  }
+}
+
 export function mountDoclet(r: Router): void {
   r.get(BASE, ctx => groupIndex(ctx, docletGroup))
   r.get(`${BASE}/capabilities`, capabilities)
-  r.post(`${BASE}/inspect`, inspect)
-  r.post(`${BASE}/operate`, operate)
-  r.post(`${BASE}/merge`, merge)
+  r.post(`${BASE}/inspect`, guard(inspect))
+  r.post(`${BASE}/operate`, guard(operate))
+  r.post(`${BASE}/merge`, guard(merge))
 }

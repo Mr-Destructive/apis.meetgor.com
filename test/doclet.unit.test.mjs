@@ -84,3 +84,70 @@ describe("doclet url input", () => {
     assert.equal(await input.file.text(), "hello")
   })
 })
+
+describe("doclet work limits", async () => {
+  const { default: JSZip } = await import("jszip")
+  const { PDFDocument } = await import("pdf-lib")
+  const { DocumentTooLargeError, inspectDocument, operateSingle } = await import("../src/doclet/index.ts")
+
+  async function docx(documentXml) {
+    const zip = new JSZip()
+    zip.file("word/document.xml", documentXml)
+    zip.file("docProps/core.xml", "<cp:coreProperties><dc:title>Plan</dc:title></cp:coreProperties>")
+    const bytes = await zip.generateAsync({ type: "uint8array", compression: "DEFLATE" })
+    return new File([bytes], "a.docx")
+  }
+
+  async function onePagePdf() {
+    const pdf = await PDFDocument.create()
+    pdf.addPage([200, 200])
+    return new File([await pdf.save()], "one.pdf", { type: "application/pdf" })
+  }
+
+  test("docx text is still extracted", async () => {
+    const f = await docx('<w:body><w:p><w:r><w:t>Hello</w:t></w:r><w:r><w:t xml:space="preserve">world</w:t></w:r></w:p><w:p><w:r><w:t>Second &amp; last</w:t></w:r></w:p></w:body>')
+    const res = await operateSingle(f, { action: "extract-text" })
+    const body = await res.json()
+    assert.equal(body.text, "Hello world\nSecond & last")
+    assert.equal(body.paragraphs, 2)
+    const meta = (await inspectDocument(f)).metadata
+    assert.equal(meta.title, "Plan")
+    assert.equal(meta.paragraphCount, 2)
+  })
+
+  test("a docx that inflates past the cap is refused, not inflated", async () => {
+    const f = await docx("a".repeat(12 * 1024 * 1024))
+    assert.ok(f.size < 100 * 1024, `bomb is ${f.size} bytes`)
+    await assert.rejects(inspectDocument(f), DocumentTooLargeError)
+    await assert.rejects(operateSingle(f, { action: "extract-text" }), DocumentTooLargeError)
+  })
+
+  test("unclosed tags do not make text extraction quadratic", async () => {
+    for (const [name, body] of [["lt.html", "<".repeat(2_000_000)], ["open.html", "<a".repeat(1_000_000)]]) {
+      const t = Date.now()
+      const res = await operateSingle(new File([body], name, { type: "text/html" }), { action: "extract-text" })
+      assert.equal(res.status, 200)
+      assert.ok(Date.now() - t < 2000, `${name} took ${Date.now() - t} ms`)
+    }
+    const t = Date.now()
+    await operateSingle(await docx("<w:p><w:t>".repeat(300_000)), { action: "extract-text" })
+    assert.ok(Date.now() - t < 2000, `docx took ${Date.now() - t} ms`)
+  })
+
+  test("page ranges are clamped before looping", async () => {
+    const t = Date.now()
+    const res = await operateSingle(await onePagePdf(), { action: "rotate", params: { pages: "1-4000000000" } })
+    assert.equal(res.status, 200)
+    assert.ok(Date.now() - t < 1000, `took ${Date.now() - t} ms`)
+  })
+
+  test("add caps the number of pages", async () => {
+    for (const count of [50000, 0, -1, 1.5, "lots"]) {
+      const res = await operateSingle(await onePagePdf(), { action: "add", params: { count } })
+      assert.equal(res.status, 400, String(count))
+    }
+    const ok = await operateSingle(await onePagePdf(), { action: "add", params: { count: 3 } })
+    assert.equal(ok.status, 200)
+    assert.equal((await PDFDocument.load(await ok.arrayBuffer())).getPageCount(), 4)
+  })
+})
