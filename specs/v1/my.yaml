@@ -3,10 +3,11 @@ info:
   title: My API
   version: "1"
   description: |
-    Meet Gor's profile, blog posts, links, newsletter archive, blogroll and socials.
+    Meet Gor's profile, blog posts, links, newsletter archive, books, blogroll and socials.
 
     Blog posts and links come from the meetgor.com RSS feeds. The newsletter is
-    mirrored into D1 daily. `books` and `thoughts` have no data source and answer 503.
+    mirrored into D1 daily. Books come from the public Goodreads profile.
+    `thoughts` has no data source and answers 503.
 tags:
   - name: My
 paths:
@@ -278,20 +279,83 @@ paths:
   /v1/my/books:
     get:
       operationId: listBooks
-      summary: Books (unavailable)
-      deprecated: true
-      description: Goodreads no longer serves the shelf feed. Always 503 until a new source exists.
+      summary: Books
+      description: |
+        Favorite books and books from recent Goodreads activity, one entry per
+        book. Goodreads retired its shelf feeds and shelf pages need a sign-in,
+        so this reads the public profile: it covers the favorites shelf and
+        roughly the last ten updates, not the whole library. `source.coverage`
+        says the same in every response. Shelf sizes are in /v1/my/books/shelves.
       tags: [My]
+      parameters:
+        - { name: shelf, in: query, description: "Comma-separated shelf names, like to-read or read.", schema: { type: string }, example: to-read }
+        - { name: favorite, in: query, description: Only favorites (true) or only non-favorites (false)., schema: { type: boolean } }
+        - $ref: "./components.yaml#/components/parameters/q"
+        - { name: sort, in: query, description: "Nulls sort last either way.", schema: { type: string, enum: [updated_on, -updated_on, title, -title, rating, -rating], default: -updated_on } }
+        - $ref: "./components.yaml#/components/parameters/limit"
+        - $ref: "./components.yaml#/components/parameters/cursor"
       responses:
-        "503": { $ref: "./components.yaml#/components/responses/SourceUnavailable" }
+        "200":
+          description: Books.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, page, source]
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/BookEntry" } }
+                  page: { $ref: "./components.yaml#/components/schemas/PageMeta" }
+                  source: { $ref: "#/components/schemas/BooksSource" }
+        "422": { $ref: "./components.yaml#/components/responses/InvalidParameters" }
+        "502": { $ref: "./components.yaml#/components/responses/UpstreamUnavailable" }
+  /v1/my/books/shelves:
+    get:
+      operationId: listBookShelves
+      summary: Bookshelves
+      description: Every Goodreads shelf with its full book count.
+      tags: [My]
+      parameters:
+        - $ref: "./components.yaml#/components/parameters/limit"
+        - $ref: "./components.yaml#/components/parameters/cursor"
+      responses:
+        "200":
+          description: Shelves.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, page, source]
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/Shelf" } }
+                  page: { $ref: "./components.yaml#/components/schemas/PageMeta" }
+                  source: { $ref: "#/components/schemas/BooksSource" }
+        "502": { $ref: "./components.yaml#/components/responses/UpstreamUnavailable" }
   /v1/my/books/reviews:
     get:
       operationId: listBookReviews
-      summary: Book reviews (unavailable)
-      deprecated: true
+      summary: Book ratings and reviews
+      description: Ratings and reviews from recent Goodreads activity.
       tags: [My]
+      parameters:
+        - { name: min_rating, in: query, schema: { type: integer, minimum: 1, maximum: 5 } }
+        - $ref: "./components.yaml#/components/parameters/q"
+        - { name: sort, in: query, schema: { type: string, enum: [reviewed_on, -reviewed_on, rating, -rating], default: -reviewed_on } }
+        - $ref: "./components.yaml#/components/parameters/limit"
+        - $ref: "./components.yaml#/components/parameters/cursor"
       responses:
-        "503": { $ref: "./components.yaml#/components/responses/SourceUnavailable" }
+        "200":
+          description: Reviews, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, page, source]
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/BookReview" } }
+                  page: { $ref: "./components.yaml#/components/schemas/PageMeta" }
+                  source: { $ref: "#/components/schemas/BooksSource" }
+        "422": { $ref: "./components.yaml#/components/responses/InvalidParameters" }
+        "502": { $ref: "./components.yaml#/components/responses/UpstreamUnavailable" }
   /v1/my/thoughts:
     get:
       operationId: listThoughts
@@ -305,6 +369,50 @@ components:
   securitySchemes:
     bearer: { type: http, scheme: bearer }
   schemas:
+    Book:
+      type: object
+      required: [id, title, author, url, cover_url]
+      properties:
+        id: { type: string, description: Goodreads book id. }
+        title: { type: string }
+        author: { type: [string, "null"] }
+        url: { type: string, format: uri }
+        cover_url: { type: [string, "null"], format: uri }
+    BookEntry:
+      allOf:
+        - $ref: "#/components/schemas/Book"
+        - type: object
+          required: [shelf, favorite, rating, updated_on]
+          properties:
+            shelf: { type: [string, "null"], description: "Shelf from the latest activity; favorites are on read." }
+            favorite: { type: boolean }
+            rating: { type: [integer, "null"], minimum: 1, maximum: 5 }
+            updated_on: { type: [string, "null"], format: date, description: "Date of the latest activity. Goodreads gives no time zone, so only the date." }
+    BookReview:
+      type: object
+      required: [id, book, rating, review, reviewed_on, url]
+      properties:
+        id: { type: string }
+        book: { $ref: "#/components/schemas/Book" }
+        rating: { type: [integer, "null"], minimum: 1, maximum: 5 }
+        review: { type: [string, "null"] }
+        reviewed_on: { type: [string, "null"], format: date }
+        url: { type: [string, "null"], format: uri }
+    Shelf:
+      type: object
+      required: [name, book_count, links]
+      properties:
+        name: { type: string }
+        book_count: { type: integer }
+        links: { $ref: "./components.yaml#/components/schemas/Links" }
+    BooksSource:
+      type: object
+      description: Where book data comes from and what it covers.
+      required: [name, url, coverage]
+      properties:
+        name: { type: string }
+        url: { type: string, format: uri }
+        coverage: { type: string }
     Profile:
       type: object
       required: [name, handle, website, links]

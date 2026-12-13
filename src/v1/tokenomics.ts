@@ -1,6 +1,7 @@
 import { HttpError, Params, json, list, notFound, paginate, type Ctx, type Router } from "../lib/http"
 import { computeEstimate, getAllModels } from "../tokenomics"
-import { providers, type PricingTier, type TokenomicsModel } from "../tokenomics/seed"
+import { canonicalModelId, canonicalProvider, catalogProviders, isCuratedProvider } from "../tokenomics/catalog"
+import { type PricingTier, type TokenomicsModel, type TokenomicsProvider } from "../tokenomics/seed"
 import { groupIndex, type GroupInfo } from "./common"
 
 const BASE = "/v1/tokenomics"
@@ -37,15 +38,17 @@ function toPricing(t: PricingTier) {
   }
 }
 
-function toProvider(p: (typeof providers)[number], all: TokenomicsModel[]) {
+function toProvider(p: TokenomicsProvider, all: TokenomicsModel[]) {
   return {
     id: p.id,
     name: p.name,
     description: p.description,
-    website: p.website,
-    pricing_url: p.pricingUrl,
-    country_code: p.countryCode,
+    website: p.website || null,
+    pricing_url: p.pricingUrl || null,
+    country_code: p.countryCode || null,
     status: p.status,
+    // false: known only from the OpenRouter catalogue, without curated details.
+    curated: isCuratedProvider(p.id),
     model_count: all.filter(m => m.providerId === p.id).length,
     links: { self: `${BASE}/providers/${p.id}`, models: `${BASE}/models?provider=${p.id}` },
   }
@@ -62,8 +65,9 @@ function toModelSummary(m: TokenomicsModel) {
     provider_id: m.providerId,
     family: m.family,
     status: m.status,
-    context_window: m.contextWindow,
-    max_output_tokens: m.maxOutputTokens,
+    // 0 in the sources means "not published".
+    context_window: m.contextWindow || null,
+    max_output_tokens: m.maxOutputTokens || null,
     modalities: m.modalities,
     tags: m.tags,
     pricing: toPricing(m.pricing[0]),
@@ -84,8 +88,8 @@ function toModel(m: TokenomicsModel) {
 }
 
 async function findModel(ctx: Ctx, id: string): Promise<TokenomicsModel> {
-  const m = (await getAllModels(ctx.env)).find(x => x.id === id)
-  if (!m) throw notFound(`No model ${id}.`)
+  const m = (await getAllModels(ctx.env)).find(x => x.id === canonicalModelId(id))
+  if (!m) throw notFound(`No model ${id}. List models at ${BASE}/models?q=${encodeURIComponent(id.replace(/^or-/, "").split(/[-/]/).slice(0, 2).join(" "))}.`)
   return m
 }
 
@@ -95,14 +99,14 @@ async function listProviders(ctx: Ctx): Promise<Response> {
   const page = p.page()
   p.done()
   const all = await getAllModels(ctx.env)
-  let items = providers.map(x => toProvider(x, all))
-  if (q) items = items.filter(x => `${x.name} ${x.description}`.toLowerCase().includes(q.toLowerCase()))
+  let items = catalogProviders().map(x => toProvider(x, all))
+  if (q) items = items.filter(x => `${x.id} ${x.name} ${x.description}`.toLowerCase().includes(q.toLowerCase()))
   return list(ctx, paginate(items, page), { cache: "static" })
 }
 
 async function getProvider(ctx: Ctx): Promise<Response> {
-  const p = providers.find(x => x.id === ctx.params.id)
-  if (!p) throw notFound(`No provider ${ctx.params.id}.`)
+  const p = catalogProviders().find(x => x.id === canonicalProvider(ctx.params.id))
+  if (!p) throw notFound(`No provider ${ctx.params.id}. See ${BASE}/providers.`)
   return json(toProvider(p, await getAllModels(ctx.env)), { cache: "static" })
 }
 
@@ -110,13 +114,13 @@ const MODEL_SORTS = ["name", "provider", "input_price", "output_price", "context
 
 async function listModels(ctx: Ctx): Promise<Response> {
   const p = Params.from(ctx)
-  const provider = p.list("provider")
+  const provider = p.list("provider")?.map(canonicalProvider)
   const family = p.string("family")
-  const status = p.string("status")
+  const status = p.string("status")?.toLowerCase()
   const modality = p.oneOf("modality", MODALITIES)
   const maxInput = p.number("max_input_price", { min: 0 })
   const maxOutput = p.number("max_output_price", { min: 0 })
-  const tag = p.list("tag")
+  const tag = p.list("tag")?.map(t => t.toLowerCase())
   const q = p.string("q")
   const sort = p.sort("sort", MODEL_SORTS, "provider")
   const page = p.page()
@@ -129,23 +133,27 @@ async function listModels(ctx: Ctx): Promise<Response> {
   if (modality) items = items.filter(m => (m.modalities.input as string[]).includes(modality) || (m.modalities.output as string[]).includes(modality))
   if (maxInput !== undefined) items = items.filter(m => m.pricing.input_per_1m !== null && m.pricing.input_per_1m <= maxInput)
   if (maxOutput !== undefined) items = items.filter(m => m.pricing.output_per_1m !== null && m.pricing.output_per_1m <= maxOutput)
-  if (tag) items = items.filter(m => tag.some(t => m.tags.includes(t)))
+  if (tag) items = items.filter(m => m.tags.some(t => tag.includes(t.toLowerCase())))
   if (q) {
     const needle = q.toLowerCase()
     items = items.filter(m => [m.id, m.name, m.family, m.provider_id].some(v => v.toLowerCase().includes(needle)))
   }
 
-  const key: Record<(typeof MODEL_SORTS)[number], (m: (typeof items)[number]) => string | number> = {
+  // Unknown values (no fixed price, unpublished context window) sort last in
+  // both directions, so sort=-input_price starts with real prices.
+  const key: Record<(typeof MODEL_SORTS)[number], (m: (typeof items)[number]) => string | number | null> = {
     name: m => m.name.toLowerCase(),
     provider: m => `${m.provider_id}\u0000${m.name.toLowerCase()}`,
-    input_price: m => m.pricing.input_per_1m ?? Infinity,
-    output_price: m => m.pricing.output_per_1m ?? Infinity,
+    input_price: m => m.pricing.input_per_1m,
+    output_price: m => m.pricing.output_per_1m,
     context_window: m => m.context_window,
   }
   const k = key[sort.field]
   const dir = sort.desc ? -1 : 1
   items.sort((a, b) => {
     const x = k(a), y = k(b)
+    if (x === null) return y === null ? 0 : 1
+    if (y === null) return -1
     return dir * (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y)))
   })
 
@@ -283,7 +291,7 @@ async function compare(ctx: Ctx): Promise<Response> {
   const unpriced: string[] = []
   const estimates = []
   for (const id of ids!) {
-    const m = all.find(x => x.id === id)
+    const m = all.find(x => x.id === canonicalModelId(id))
     if (!m) notFoundIds.push(id)
     else if (!hasFixedPrice(m)) unpriced.push(id)
     else estimates.push(estimateFor(m, usage))
@@ -310,9 +318,9 @@ async function compare(ctx: Ctx): Promise<Response> {
 async function cheapest(ctx: Ctx): Promise<Response> {
   const p = Params.from(ctx)
   const usage = readUsage(p, { input: 1_000_000, output: 100_000 })
-  const provider = p.list("provider")
+  const provider = p.list("provider")?.map(canonicalProvider)
   const modality = p.oneOf("modality", MODALITIES)
-  const status = p.string("status") ?? "active"
+  const status = p.string("status")?.toLowerCase() ?? "active"
   const minContext = p.integer("min_context", { min: 0 })
   const page = p.page({ defaultLimit: 10, maxLimit: 100 })
   p.done()
@@ -324,7 +332,7 @@ async function cheapest(ctx: Ctx): Promise<Response> {
   if (minContext !== undefined) candidates = candidates.filter(m => m.contextWindow >= minContext)
 
   const ranked = candidates
-    .map(m => ({ ...estimateFor(m, usage), context_window: m.contextWindow, links: modelLinks(m) }))
+    .map(m => ({ ...estimateFor(m, usage), context_window: m.contextWindow || null, links: modelLinks(m) }))
     .sort((a, b) => a.total_cost - b.total_cost || a.model_id.localeCompare(b.model_id))
 
   return list(ctx, paginate(ranked, page), {

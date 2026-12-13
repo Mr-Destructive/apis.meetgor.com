@@ -40,8 +40,10 @@ async function main() {
   }
 
   const mappedModels = orModels.map((m) => {
-    const input = parseFloat(m.pricing?.prompt || "0") * 1000000
-    const output = parseFloat(m.pricing?.completion || "0") * 1000000
+    // Per-token strings times a million leave float noise (0.19999999999999998).
+    const perMillion = v => Number((parseFloat(v || "0") * 1000000).toPrecision(12))
+    const input = perMillion(m.pricing?.prompt)
+    const output = perMillion(m.pricing?.completion)
     
     const parts = m.id.split("/")
     const providerId = parts[0]

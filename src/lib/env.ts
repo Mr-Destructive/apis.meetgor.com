@@ -6,6 +6,8 @@ export interface Env {
   LINKS_RSS_URL?: string
   NEWSLETTER_RSS_URL?: string
   FLIGHTS_DATA_URL?: string
+  GOODREADS_PROFILE_URL?: string
+  GOODREADS_UPDATES_URL?: string
   // Bearer token for POST /v1/my/newsletter/refresh. Unset disables the endpoint.
   REFRESH_TOKEN?: string
   // Requests per minute per client IP, per isolate. Defaults to 120.
@@ -20,6 +22,8 @@ export function upstreams(env: Partial<Env>) {
     blogRss: env.BLOG_RSS_URL || "https://www.meetgor.com/rss.xml",
     linksRss: env.LINKS_RSS_URL || "https://www.meetgor.com/type/links/rss.xml",
     newsletterRss: env.NEWSLETTER_RSS_URL || "https://www.meetgor.com/type/newsletter/rss.xml",
+    goodreadsProfile: env.GOODREADS_PROFILE_URL || "https://www.goodreads.com/user/show/82596574-meet",
+    goodreadsUpdates: env.GOODREADS_UPDATES_URL || "https://www.goodreads.com/user/delayable_user_show/82596574",
     flights: env.FLIGHTS_DATA_URL || "https://raw.githubusercontent.com/mr-destructive/flight-observatory/main/dashboard/data/latest.json",
   }
 }

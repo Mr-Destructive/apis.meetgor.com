@@ -1,16 +1,17 @@
-import { providers, models, type TokenomicsModel, type PricingTier } from "./seed"
-import { orModels } from "./or-models"
-import { newsModels } from "./news-models"
+import { type TokenomicsModel, type PricingTier } from "./seed"
+import { canonicalModelId, canonicalProvider, catalogModels, catalogProviders } from "./catalog"
+
+const providers = catalogProviders()
 
 interface Env {
   DB?: D1Database
   OPENROUTER_API_KEY?: string
 }
 
-export async function getAllModels(env: Env): Promise<TokenomicsModel[]> {
-  // Merge curated models with the statically scraped OpenRouter catalogue and
-  // any pricing facts mined from recent news/feeds by scripts/scrape-news.mjs.
-  return [...models, ...orModels, ...newsModels]
+// Curated models, the OpenRouter scrape and the news scrape, normalized into
+// one catalogue (see catalog.ts).
+export async function getAllModels(_env: Env): Promise<TokenomicsModel[]> {
+  return catalogModels()
 }
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
@@ -59,7 +60,7 @@ function paginate<T>(items: T[], limit: number, offset: number) {
 // ─── Serializers ─────────────────────────────────────────────────────────────
 
 function serializeProvider(p: typeof providers[0]) {
-  const modelCount = models.filter(m => m.providerId === p.id).length
+  const modelCount = catalogModels().filter(m => m.providerId === p.id).length
   return {
     id: p.id,
     name: p.name,
@@ -150,7 +151,7 @@ async function handleListProviders(url: URL): Promise<Response> {
 }
 
 async function handleGetProvider(providerId: string): Promise<Response> {
-  const p = providers.find(x => x.id === providerId)
+  const p = providers.find(x => x.id === canonicalProvider(providerId))
   if (!p) return problem(404, "Resource Not Found", "The requested provider does not exist.", urlFor(`/providers/${providerId}`))
   return ok(serializeProvider(p))
 }
@@ -192,7 +193,7 @@ async function handleListModels(request: Request, url: URL, env: Env): Promise<R
   let tags = url.searchParams.get("tags")?.split(",").map(t => t.trim())
   if (isQuery && body.tags && Array.isArray(body.tags)) tags = body.tags
 
-  if (providerId) items = items.filter(m => m.providerId === providerId)
+  if (providerId) items = items.filter(m => m.providerId === canonicalProvider(providerId))
   if (family) items = items.filter(m => m.family.toLowerCase() === family.toLowerCase())
   if (status) items = items.filter(m => m.status === status)
   if (modality) {
@@ -236,13 +237,13 @@ async function handleListModels(request: Request, url: URL, env: Env): Promise<R
 }
 
 async function handleGetModel(modelId: string, env: Env): Promise<Response> {
-  const m = (await getAllModels(env)).find(x => x.id === modelId)
+  const m = (await getAllModels(env)).find(x => x.id === canonicalModelId(modelId))
   if (!m) return problem(404, "Resource Not Found", "The requested model does not exist.", urlFor(`/models/${modelId}`))
   return ok(serializeModelFull(m))
 }
 
 async function handleGetModelPricing(modelId: string, env: Env): Promise<Response> {
-  const m = (await getAllModels(env)).find(x => x.id === modelId)
+  const m = (await getAllModels(env)).find(x => x.id === canonicalModelId(modelId))
   if (!m) return problem(404, "Resource Not Found", "The requested model does not exist.", urlFor(`/models/${modelId}`))
   const current = m.pricing[0]
   return ok({
@@ -346,7 +347,7 @@ async function handleEstimate(request: Request, env: Env): Promise<Response> {
   if (typeof body.outputTokens !== "number" || body.outputTokens < 0)
     return problem(400, "Bad Request", "Field 'outputTokens' must be a non-negative number.")
 
-  const m = (await getAllModels(env)).find(x => x.id === body.modelId)
+  const m = (await getAllModels(env)).find(x => x.id === canonicalModelId(String(body.modelId ?? "")))
   if (!m) return problem(404, "Resource Not Found", `Model '${body.modelId}' not found.`, urlFor(`/models/${body.modelId}`))
 
   const { breakdown, totalCost, pricing } = computeEstimate(m, body)
@@ -407,7 +408,7 @@ async function handleCompare(request: Request, env: Env): Promise<Response> {
 
   const allModels = await getAllModels(env);
   for (const modelId of body.modelIds) {
-    const m = allModels.find(x => x.id === modelId)
+    const m = allModels.find(x => x.id === canonicalModelId(String(modelId)))
     if (!m) { notFound.push(modelId); continue }
     const { breakdown, totalCost, pricing } = computeEstimate(m, { ...body, modelId })
     estimates.push({
@@ -462,7 +463,7 @@ async function handleCheapest(request: Request, url: URL, env: Env): Promise<Res
     return problem(400, "Bad Request", "Query param 'outputTokens' must be a non-negative integer.")
 
   let filtered = await getAllModels(env)
-  if (providerId) filtered = filtered.filter(m => m.providerId === providerId)
+  if (providerId) filtered = filtered.filter(m => m.providerId === canonicalProvider(providerId))
   if (status) filtered = filtered.filter(m => m.status === status)
   if (modality) filtered = filtered.filter(m =>
     m.modalities.input.includes(modality as any) ||

@@ -14,7 +14,9 @@ Small public APIs. No keys. Start at `GET /v1`, which lists every group with its
 | Fields | snake_case. Units in names where they matter (`altitude_m`, `input_per_1m`). |
 | Dates | ISO 8601. Timestamps end in `_at`, calendar dates in `_on`. Inputs (`from`, `to`) take `2026-01-31` or a full date-time. |
 | Collections | `{"data": [...], "page": {"limit", "total", "next_cursor"}}`. Pass `cursor=<next_cursor>` for the next page. `limit` defaults to 20 (max 100) unless a group says otherwise. A `Link: rel="next"` header is sent on GET. |
-| Search and sort | `q` for text search, `sort=field` or `sort=-field` for descending, comma-separated lists (`provider=openai,google`). |
+| Search and sort | `q` for text search, `sort=field` or `sort=-field` for descending, comma-separated lists (`provider=openai,google`). Unknown values (no price, no date) sort last in both directions. |
+| Parameters | Unknown query parameters are a 422, never silently ignored: `?offset=20` or `?providers=openai` would otherwise answer 200 with the wrong page or an unfiltered list. The error names the parameter and what to send instead (`offset` → use `cursor`, `per_page` → `limit`, `search` → `q`, `limt` → did you mean `limit`?). Parameters starting with `_` (cache busters) and `utm_*` pass. |
+| Case | Enum values, ids in filters and sort fields match case-insensitively (`provider=OpenAI`, `sort=-Title`). Responses always use the lowercase canonical form. |
 | Errors | RFC 9457 `application/problem+json` with `type`, `title`, `status`, `detail`, `instance`, `request_id`, and `errors` for validation failures. Each `type` resolves under `/problems/{slug}`. |
 | Caching | Reads send a weak `ETag` and `Cache-Control` (1 hour for static data, 5 minutes for feeds, 1 minute for flights, `no-store` for sessions and errors). `If-None-Match` gives 304 on GET, HEAD and QUERY. |
 | CORS | `Access-Control-Allow-Origin: *`. Preflight allows GET, HEAD, POST, DELETE, QUERY. |
@@ -48,7 +50,9 @@ Where it is not: game sessions and moves change state (POST, DELETE). Newsletter
 | | `GET, QUERY /v1/my/newsletter` | `q`, `from`, `to`, `sort` |
 | | `GET /v1/my/newsletter/{slug}`, `GET /v1/my/newsletter/stats` | |
 | | `POST /v1/my/newsletter/refresh` | Bearer `REFRESH_TOKEN`; off when unset |
-| | `GET /v1/my/books`, `/books/reviews`, `/thoughts` | Always 503, see below |
+| | `GET /v1/my/books` | `shelf`, `favorite`, `q`, `sort`. Favorites and recent activity from Goodreads |
+| | `GET /v1/my/books/shelves`, `GET /v1/my/books/reviews` | Shelf counts; ratings with `min_rating`, `q` |
+| | `GET /v1/my/thoughts` | Always 503, see below |
 | games | `GET /v1/games/catalog`, `GET /v1/games/{game}` | Rules, session options, move fields |
 | | `POST /v1/games/{game}/sessions` | 201 with Location |
 | | `GET, DELETE /v1/games/{game}/sessions/{id}` | |
@@ -82,9 +86,13 @@ The server holds the state in D1. Each response has an ETag for the session vers
 
 ## Unavailable sources
 
-- `/v1/my/books` and `/v1/my/books/reviews`: the Goodreads shelf RSS returns 404. 503 until there is another source.
 - `/v1/my/thoughts`: the blog has no thoughts feed. 503.
 - `tag` on `/v1/my/blogs`: the blog RSS has no `<category>` elements. 503 until it does; then the filter works with no API change.
+- Legacy `/my/books` and `/my/books/reviews`: they returned Goodreads shelf RSS items, and Goodreads retired that feed (`list_rss` is 404 for every user). The old shape cannot be rebuilt, so they stay 503 and point at `/v1/my/books`.
+
+## Books
+
+Goodreads no longer offers shelf feeds, and shelf pages need a sign-in. `/v1/my/books*` reads the two pages a signed-out visitor can see: the profile (favorites shelf, shelf counts) and its recent-updates panel (about the last ten ratings and shelvings). So `/v1/my/books` is a window, not the library: every response carries `source.coverage` saying so, and `/v1/my/books/shelves` has the real shelf sizes. Dates are `_on` calendar dates because Goodreads gives no time zone.
 
 ## Legacy paths
 
@@ -113,4 +121,4 @@ npx wrangler dev --local
 npm test        # contract tests, fixtures only
 ```
 
-Upstream URLs come from `BLOG_RSS_URL`, `LINKS_RSS_URL`, `NEWSLETTER_RSS_URL` and `FLIGHTS_DATA_URL`, with production defaults.
+Upstream URLs come from `BLOG_RSS_URL`, `LINKS_RSS_URL`, `NEWSLETTER_RSS_URL`, `FLIGHTS_DATA_URL`, `GOODREADS_PROFILE_URL` and `GOODREADS_UPDATES_URL`, with production defaults.

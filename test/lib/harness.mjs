@@ -11,7 +11,7 @@ const FIXTURES = resolve(ROOT, "test/fixtures")
 const STATE = resolve(ROOT, ".wrangler/test-state")
 const WRANGLER = resolve(ROOT, "node_modules/.bin/wrangler")
 
-const TYPES = { ".xml": "application/rss+xml", ".json": "application/json" }
+const TYPES = { ".xml": "application/rss+xml", ".json": "application/json", ".html": "text/html; charset=utf-8" }
 
 export const upstreamHits = []
 
@@ -62,6 +62,8 @@ export async function start({ port = 8799 } = {}) {
     LINKS_RSS_URL: `${up}/links.xml`,
     NEWSLETTER_RSS_URL: `${up}/newsletter.xml`,
     FLIGHTS_DATA_URL: `${up}/flights.json`,
+    GOODREADS_PROFILE_URL: `${up}/goodreads-profile.html`,
+    GOODREADS_UPDATES_URL: `${up}/goodreads-updates.html`,
     REFRESH_TOKEN: "test-token",
     RATE_LIMIT_PER_MINUTE: "100000",
   }

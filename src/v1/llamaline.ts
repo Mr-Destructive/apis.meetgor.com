@@ -66,6 +66,10 @@ function toEvent(e: EventSeed) {
   }
 }
 
+function lower(list: string[] | undefined): string[] | undefined {
+  return list?.map(s => s.toLowerCase())
+}
+
 function contains(hay: string[], needle: string): boolean {
   return hay.some(h => h.toLowerCase().includes(needle.toLowerCase()))
 }
@@ -93,11 +97,12 @@ function getProvider(ctx: Ctx): Response {
 
 function listModels(ctx: Ctx): Response {
   const p = Params.from(ctx)
-  const provider = p.list("provider")
+  // Ids are lowercase; accept any case so provider=OpenAI still matches.
+  const provider = lower(p.list("provider"))
   const family = p.string("family")
-  const status = p.string("status")
-  const type = p.list("type")
-  const tag = p.list("tag")
+  const status = p.string("status")?.toLowerCase()
+  const type = lower(p.list("type"))
+  const tag = lower(p.list("tag"))
   const q = p.string("q")
   const sort = p.sort("sort", ["released_on", "name"] as const, "-released_on")
   const page = p.page()
@@ -108,7 +113,7 @@ function listModels(ctx: Ctx): Response {
   if (family) items = items.filter(m => m.family.toLowerCase() === family.toLowerCase())
   if (status) items = items.filter(m => m.status === status)
   if (type) items = items.filter(m => type.includes(m.type))
-  if (tag) items = items.filter(m => tag.some(t => m.tags.includes(t)))
+  if (tag) items = items.filter(m => m.tags.some(t => tag.includes(t.toLowerCase())))
   if (q) items = items.filter(m => contains([m.id, m.name, m.description], q))
   items = sortBy(items, sort.field, sort.desc)
 
@@ -141,9 +146,9 @@ function timeline(scope?: "provider" | "model") {
     if (scope === "model" && !models.some(x => x.id === ctx.params.id)) throw notFound(`No model ${ctx.params.id}.`)
 
     const p = Params.from(ctx)
-    const type = p.list("type")
-    const provider = scope ? undefined : p.list("provider")
-    const model = scope ? undefined : p.list("model")
+    const type = lower(p.list("type"))
+    const provider = scope ? undefined : lower(p.list("provider"))
+    const model = scope ? undefined : lower(p.list("model"))
     const from = p.date("from")
     const to = p.date("to")
     const q = p.string("q")

@@ -128,8 +128,34 @@ const cases = [
   { op: "getNewsletterIssue", path: "/v1/my/newsletter/nope", status: 404 },
   { op: "refreshNewsletter", method: "POST", path: "/v1/my/newsletter/refresh", status: 401 },
   { op: "refreshNewsletter", method: "POST", path: "/v1/my/newsletter/refresh", headers: { authorization: "Bearer test-token" }, status: 200 },
-  { op: "listBooks", path: "/v1/my/books", status: 503 },
-  { op: "listBookReviews", path: "/v1/my/books/reviews", status: 503 },
+  { op: "listBooks", path: "/v1/my/books", status: 200, check: ({ json }) => {
+    // 11 favorites + 3 updates; one rated book, two to-read.
+    assert.equal(json.page.total, 14)
+    assert.equal(json.data[0].title, "Ramcharitmanas 1")
+    assert.equal(json.data[0].rating, 5)
+    assert.equal(json.data[0].updated_on, "2026-12-12")
+    assert.ok(!json.data[0].cover_url.includes("_SY75_"), "full-size cover")
+    assert.match(json.source.coverage, /recent activity/)
+  } },
+  { op: "listBooks", path: "/v1/my/books", query: { shelf: "To-Read" }, status: 200, check: ({ json }) => {
+    assert.equal(json.page.total, 2)
+    assert.ok(json.data.every(b => b.shelf === "to-read"))
+  } },
+  { op: "listBooks", path: "/v1/my/books", query: { favorite: "true", sort: "title", limit: 2 }, status: 200, check: ({ json }) => {
+    assert.equal(json.page.total, 11)
+    assert.deepEqual(json.data.map(b => b.title), ["A Fine Balance", "Bird by Bird"])
+    assert.equal(json.data[1].author, "Anne Lamott")
+  } },
+  { op: "listBooks", path: "/v1/my/books", query: { shelf: "read", page: 2 }, status: 422 },
+  { op: "listBookShelves", path: "/v1/my/books/shelves", status: 200, check: ({ json }) => {
+    assert.deepEqual(json.data.find(s => s.name === "read"), { name: "read", book_count: 60, links: { books: "/v1/my/books?shelf=read" } })
+  } },
+  { op: "listBookReviews", path: "/v1/my/books/reviews", status: 200, check: ({ json }) => {
+    assert.equal(json.page.total, 1)
+    assert.equal(json.data[0].book.author, "Tulsidas")
+    assert.equal(json.data[0].rating, 5)
+  } },
+  { op: "listBookReviews", path: "/v1/my/books/reviews", query: { min_rating: 6 }, status: 422 },
   { op: "listThoughts", path: "/v1/my/thoughts", status: 503 },
 
   // Games
@@ -413,6 +439,69 @@ describe("http behaviour", () => {
     } while (cursor)
     assert.equal(seen.length, 8)
     assert.equal(new Set(seen).size, 8)
+  })
+
+  // An ignored parameter answers 200 with the wrong page or an unfiltered
+  // list. Unknown names are a 422 that says what to send instead.
+  test("unknown query parameters are rejected with a hint", async () => {
+    const hints = {
+      offset: /cursor/,
+      page: /cursor/,
+      per_page: /use limit/,
+      search: /use q/,
+      order: /use sort/,
+      limt: /did you mean limit/,
+      providers: /did you mean provider/,
+      bogus: /Known: .*limit/,
+    }
+    for (const [name, re] of Object.entries(hints)) {
+      const path = name === "providers" ? "/v1/tokenomics/models" : "/v1/my/blogs"
+      const { res, json } = await call({ path, query: { [name]: "2" } })
+      assert.equal(res.status, 422, name)
+      assert.equal(json.errors[0].name, name)
+      assert.match(json.errors[0].reason, re, name)
+    }
+    // Cache busters and tracking tags pass.
+    assert.equal((await call({ path: "/v1/my/blogs", query: { _: "123", utm_source: "x" } })).res.status, 200)
+    // section exists on blogs, not on links.
+    assert.equal((await call({ path: "/v1/my/links", query: { section: "posts" } })).res.status, 422)
+  })
+
+  test("enum and id filters ignore case", async () => {
+    const a = await call({ path: "/v1/tokenomics/models", query: { provider: "OpenAI", limit: 1 } })
+    const b = await call({ path: "/v1/tokenomics/models", query: { provider: "openai", limit: 1 } })
+    assert.ok(a.json.page.total > 0)
+    assert.equal(a.json.page.total, b.json.page.total)
+    assert.equal((await call({ path: "/v1/llamaline/models", query: { provider: "OpenAI" } })).json.page.total > 0, true)
+    assert.equal((await call({ path: "/v1/my/blogs", query: { sort: "-Title", in: "TITLE", q: "go" } })).res.status, 200)
+  })
+
+  test("tokenomics catalogue is normalized", async () => {
+    const models = []
+    let cursor
+    do {
+      const { json } = await call({ path: "/v1/tokenomics/models", query: { limit: 100, ...(cursor ? { cursor } : {}) } })
+      models.push(...json.data)
+      cursor = json.page.next_cursor
+    } while (cursor)
+    const { json: provs } = await call({ path: "/v1/tokenomics/providers", query: { limit: 100 } })
+    const ids = new Set(provs.data.map(p => p.id))
+    assert.deepEqual([...new Set(models.map(m => m.provider_id))].filter(id => !ids.has(id)), [], "every provider_id resolves")
+    for (const p of provs.data) {
+      const { json } = await call({ path: "/v1/tokenomics/models", query: { provider: p.id, limit: 1 } })
+      assert.equal(json.page.total, p.model_count, p.id)
+    }
+    assert.ok(!models.some(m => m.id.includes("~") || m.provider_id.includes("~")), "no ~ ids")
+    assert.ok(!models.some(m => m.name.startsWith("[OR]")), "no [OR] prefix")
+    assert.ok(!["x-ai", "mistralai", "meta-llama"].some(id => ids.has(id)), "OpenRouter slugs mapped")
+    const noisy = models.filter(m => /\d{10,}/.test(JSON.stringify(m.pricing)))
+    assert.deepEqual(noisy.map(m => m.id), [], "no float noise")
+    // Old ids with ~ still resolve.
+    const alias = models.find(m => m.id === "or-anthropic-claude-sonnet-latest")
+    if (alias) assert.equal((await call({ path: "/v1/tokenomics/models/or-~anthropic-claude-sonnet-latest" })).res.status, 200)
+    // Unpriced models sort last both ways.
+    const { json: desc } = await call({ path: "/v1/tokenomics/models", query: { sort: "-input_price", limit: 1 } })
+    assert.notEqual(desc.data[0].pricing.input_per_1m, null)
   })
 
   test("browsers get the landing page at /", async () => {

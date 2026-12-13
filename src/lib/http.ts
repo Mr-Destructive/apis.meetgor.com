@@ -157,11 +157,14 @@ export class Params {
     return this.fail(name, "must be true or false")
   }
 
+  // Enum values match case-insensitively and come back in their canonical
+  // spelling: modality=Image is as clear as modality=image.
   oneOf<T extends string>(name: string, allowed: readonly T[]): T | undefined {
     const v = this.string(name)
     if (v === undefined) return undefined
-    if (!allowed.includes(v as T)) return this.fail(name, `must be one of: ${allowed.join(", ")}`)
-    return v as T
+    const hit = allowed.find(a => a.toLowerCase() === v.toLowerCase())
+    if (!hit) return this.fail(name, `must be one of: ${allowed.join(", ")}`)
+    return hit
   }
 
   // Comma-separated in a URL, array (or comma string) in a JSON body.
@@ -180,8 +183,10 @@ export class Params {
     items = items.map(s => s.trim()).filter(Boolean)
     if (opts.max && items.length > opts.max) return this.fail(name, `must have at most ${opts.max} items`)
     if (opts.allowed) {
-      const bad = items.filter(i => !opts.allowed!.includes(i))
+      const canon = (i: string) => opts.allowed!.find(a => a.toLowerCase() === i.toLowerCase())
+      const bad = items.filter(i => !canon(i))
       if (bad.length) return this.fail(name, `unknown values ${bad.join(", ")}; allowed: ${opts.allowed.join(", ")}`)
+      items = items.map(i => canon(i)!)
     }
     return items.length ? items : undefined
   }
@@ -197,7 +202,7 @@ export class Params {
 
   // Sort spec: "field" ascending or "-field" descending.
   sort<T extends string>(name: string, fields: readonly T[], fallback: string): { field: T; desc: boolean; raw: string } {
-    const v = this.string(name) ?? fallback
+    const v = (this.string(name) ?? fallback).toLowerCase()
     const desc = v.startsWith("-")
     const field = (desc ? v.slice(1) : v) as T
     if (!fields.includes(field)) {
@@ -220,17 +225,70 @@ export class Params {
     return { limit, offset }
   }
 
-  // Reject body members this endpoint does not know about. Query strings are
-  // lenient (cache busters and tracking params are common); bodies are strict.
-  // Call after every value has been read.
+  // Reject parameters this endpoint does not know about, in query strings
+  // and bodies alike. Ignoring them is worse than failing: ?offset=20 or
+  // ?providers=openai would answer 200 with the wrong page or an unfiltered
+  // list, and nothing would tell the caller. Cache busters (_, _=123) and
+  // utm_* tags are let through. Call after every value has been read.
   done(): void {
-    if (this.fromBody) {
-      for (const key of Object.keys(this.values)) {
-        if (!this.used.has(key)) this.errors.push({ name: key, reason: "is not a known query member" })
-      }
+    const known = [...this.used]
+    for (const key of Object.keys(this.values)) {
+      if (this.used.has(key)) continue
+      if (!this.fromBody && (key.startsWith("_") || key.startsWith("utm_"))) continue
+      this.errors.push({ name: key, reason: unknownReason(key, known, this.fromBody) })
     }
     if (this.errors.length) throw invalid(this.errors)
   }
+}
+
+// Common names from other APIs, mapped to what this API calls them.
+const PARAM_HINTS: Record<string, string> = {
+  offset: "pagination uses cursors: pass page.next_cursor from the previous response as cursor",
+  page: "pagination uses cursors: pass page.next_cursor from the previous response as cursor",
+  skip: "pagination uses cursors: pass page.next_cursor from the previous response as cursor",
+  start: "pagination uses cursors: pass page.next_cursor from the previous response as cursor",
+  per_page: "use limit",
+  page_size: "use limit",
+  pagesize: "use limit",
+  size: "use limit",
+  count: "use limit",
+  top: "use limit",
+  max: "use limit",
+  search: "use q",
+  query: "use q",
+  keyword: "use q",
+  order: "use sort, with a leading - for descending (sort=-field)",
+  order_by: "use sort, with a leading - for descending (sort=-field)",
+  orderby: "use sort, with a leading - for descending (sort=-field)",
+  sort_by: "use sort, with a leading - for descending (sort=-field)",
+  dir: "use sort, with a leading - for descending (sort=-field)",
+  direction: "use sort, with a leading - for descending (sort=-field)",
+}
+
+function editDistance(a: string, b: string): number {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)])
+  for (let j = 1; j <= b.length; j++) d[0][j] = j
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+  return d[a.length][b.length]
+}
+
+function unknownReason(key: string, known: string[], fromBody: boolean): string {
+  const what = fromBody ? "query member" : "parameter"
+  const lower = key.slice(0, 64).toLowerCase()
+  const exact = known.find(k => k === lower)
+  const plural = known.find(k => k === lower.replace(/s$/, "") || `${k}s` === lower)
+  const close = known
+    .filter(k => k.length > 2)
+    .map(k => ({ k, d: editDistance(lower, k) }))
+    .filter(x => x.d <= Math.max(1, Math.floor(x.k.length / 4)))
+    .sort((a, b) => a.d - b.d)[0]?.k
+  const mapped = Object.hasOwn(PARAM_HINTS, lower) ? PARAM_HINTS[lower] : undefined
+  if (exact ?? plural) return `is not a known ${what}; did you mean ${exact ?? plural}?`
+  if (mapped) return `is not a known ${what}; ${mapped}`
+  if (close) return `is not a known ${what}; did you mean ${close}?`
+  return `is not a known ${what}. Known: ${known.sort().join(", ")}`
 }
 
 // ─── Pagination ──────────────────────────────────────────────────────────────

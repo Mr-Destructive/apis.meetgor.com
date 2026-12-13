@@ -20,9 +20,9 @@ export const PROFILE = {
   website: "https://meetgor.com",
 }
 
-// Endpoints kept in the API with no working data source.
+// Legacy endpoints whose old source is gone.
 export const booksUnavailable =
-  "Goodreads no longer serves the shelf RSS feed this endpoint read from (it returns 404). There is no other book source yet."
+  "Goodreads retired the shelf RSS feed this legacy endpoint returned, so its response shape cannot be rebuilt. Use /v1/my/books, /v1/my/books/shelves and /v1/my/books/reviews, which read the public Goodreads profile."
 export const thoughtsUnavailable =
   "The blog does not publish a thoughts feed, so there is nothing to list. Use /v1/my/blogs for posts and /v1/my/links for links."
 

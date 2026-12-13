@@ -11,7 +11,8 @@ import {
   refreshNewsletter,
   type NewsletterRow,
 } from "../sources/newsletter"
-import { PROFILE, booksUnavailable, getBlogrollLinks, getSocialLinks, thoughtsUnavailable } from "../sources/profile"
+import { loadLibrary, type Book, type Library } from "../sources/goodreads"
+import { PROFILE, getBlogrollLinks, getSocialLinks, thoughtsUnavailable } from "../sources/profile"
 import { groupIndex, iso, pick, type GroupInfo } from "./common"
 
 // ─── Blog posts and links ────────────────────────────────────────────────────
@@ -216,6 +217,7 @@ function profile(): Response {
         links: "/v1/my/links",
         newsletter: "/v1/my/newsletter",
         blogroll: "/v1/my/blogroll",
+        books: "/v1/my/books",
       },
     },
     { cache: "static" },
@@ -242,6 +244,137 @@ function blogroll(ctx: Ctx): Response {
   return list(ctx, paginate(items, page), { cache: "static" })
 }
 
+// ─── Books (public Goodreads profile) ────────────────────────────────────────
+
+// Goodreads shows a window of the library to signed-out visitors: the
+// favorites shelf, shelf counts and recent activity. Every books response
+// says so, so nobody mistakes it for the whole library.
+const BOOKS_SOURCE = {
+  name: "Goodreads public profile",
+  url: "https://www.goodreads.com/user/show/82596574-meet",
+  coverage: "Favorite books and recent activity only. Goodreads no longer offers shelf feeds, and full shelves need a sign-in.",
+}
+
+async function library(ctx: Ctx): Promise<Library> {
+  const up = upstreams(ctx.env)
+  try {
+    return await loadLibrary(up.goodreadsProfile, up.goodreadsUpdates)
+  } catch (err) {
+    throw new HttpError(502, "upstream-unavailable", `Goodreads could not be read: ${err instanceof Error ? err.message : String(err)}`)
+  }
+}
+
+interface BookEntry extends Book {
+  shelf: string | null
+  favorite: boolean
+  rating: number | null
+  updated_on: string | null
+}
+
+// Favorites plus every book in recent activity, one entry per book. The
+// newest activity decides the shelf; a rating sticks once given.
+function books(lib: Library): BookEntry[] {
+  const byId = new Map<string, BookEntry>()
+  for (const u of lib.updates) {
+    const prev = byId.get(u.book.id)
+    if (prev) {
+      prev.rating ??= u.rating
+      continue
+    }
+    byId.set(u.book.id, { ...u.book, shelf: u.shelf, favorite: false, rating: u.rating, updated_on: u.occurred_on })
+  }
+  for (const f of lib.favorites) {
+    const prev = byId.get(f.id)
+    if (prev) prev.favorite = true
+    else byId.set(f.id, { ...f, shelf: "read", favorite: true, rating: null, updated_on: null })
+  }
+  return [...byId.values()]
+}
+
+const BOOK_SORTS = ["updated_on", "title", "rating"] as const
+
+function compareNullsLast<T>(dir: number, key: (x: T) => string | number | null) {
+  return (a: T, b: T) => {
+    const x = key(a), y = key(b)
+    if (x === null) return y === null ? 0 : 1
+    if (y === null) return -1
+    return dir * (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y)))
+  }
+}
+
+async function listBooks(ctx: Ctx): Promise<Response> {
+  const p = Params.from(ctx)
+  const shelf = p.list("shelf")?.map(s => s.toLowerCase())
+  const favorite = p.boolean("favorite")
+  const q = p.string("q", { max: 200 })
+  const sort = p.sort("sort", BOOK_SORTS, "-updated_on")
+  const page = p.page()
+  p.done()
+
+  let items = books(await library(ctx))
+  if (shelf) items = items.filter(b => b.shelf !== null && shelf.includes(b.shelf))
+  if (favorite !== undefined) items = items.filter(b => b.favorite === favorite)
+  if (q) {
+    const needle = norm(q)
+    items = items.filter(b => norm(`${b.title} ${b.author ?? ""}`).includes(needle))
+  }
+  items.sort(compareNullsLast(sort.desc ? -1 : 1, b => (sort.field === "title" ? b.title.toLowerCase() : b[sort.field])))
+
+  return list(ctx, paginate(items, page), {
+    cache: "feed",
+    extra: { source: BOOKS_SOURCE },
+    equivalent: {
+      shelf: shelf?.join(","),
+      favorite,
+      q,
+      sort: sort.raw !== "-updated_on" ? sort.raw : undefined,
+      limit: page.limit !== 20 ? page.limit : undefined,
+      cursor: p.string("cursor"),
+    },
+  })
+}
+
+async function listShelves(ctx: Ctx): Promise<Response> {
+  const p = Params.from(ctx)
+  const page = p.page()
+  p.done()
+  const lib = await library(ctx)
+  const items = lib.shelves.map(s => ({ name: s.name, book_count: s.count, links: { books: `/v1/my/books?shelf=${encodeURIComponent(s.name)}` } }))
+  return list(ctx, paginate(items, page), { cache: "feed", extra: { source: BOOKS_SOURCE } })
+}
+
+async function listReviews(ctx: Ctx): Promise<Response> {
+  const p = Params.from(ctx)
+  const minRating = p.integer("min_rating", { min: 1, max: 5 })
+  const q = p.string("q", { max: 200 })
+  const sort = p.sort("sort", ["reviewed_on", "rating"] as const, "-reviewed_on")
+  const page = p.page()
+  p.done()
+
+  const lib = await library(ctx)
+  let items = lib.updates
+    .filter(u => u.rating !== null || u.review !== null)
+    .map(u => ({ id: u.id, book: u.book, rating: u.rating, review: u.review, reviewed_on: u.occurred_on, url: u.url }))
+  if (minRating !== undefined) items = items.filter(r => r.rating !== null && r.rating >= minRating)
+  if (q) {
+    const needle = norm(q)
+    items = items.filter(r => norm(`${r.book.title} ${r.book.author ?? ""} ${r.review ?? ""}`).includes(needle))
+  }
+  items.sort(compareNullsLast(sort.desc ? -1 : 1, r => r[sort.field]))
+
+  return list(ctx, paginate(items, page), {
+    cache: "feed",
+    extra: { source: BOOKS_SOURCE },
+    equivalent: {
+      min_rating: minRating,
+      q,
+      sort: sort.raw !== "-reviewed_on" ? sort.raw : undefined,
+      limit: page.limit !== 20 ? page.limit : undefined,
+      cursor: p.string("cursor"),
+    },
+  })
+}
+
 function unavailable(detail: string) {
   return () => {
     throw new HttpError(503, "source-unavailable", detail)
@@ -251,7 +384,7 @@ function unavailable(detail: string) {
 export const myGroup: GroupInfo = {
   id: "my",
   name: "My",
-  description: "Meet Gor's profile, blog posts, links, newsletter, blogroll and socials.",
+  description: "Meet Gor's profile, blog posts, links, newsletter, books, blogroll and socials.",
   resources: [
     { href: "/v1/my/profile", methods: ["GET"], description: "Name, handle and website" },
     { href: "/v1/my/socials", methods: ["GET"], description: "Social accounts" },
@@ -262,7 +395,9 @@ export const myGroup: GroupInfo = {
     { href: "/v1/my/newsletter/{slug}", methods: ["GET"], description: "One newsletter issue with content" },
     { href: "/v1/my/newsletter/stats", methods: ["GET"], description: "Archive size and date range" },
     { href: "/v1/my/blogroll", methods: ["GET"], description: "Curated feeds" },
-    { href: "/v1/my/books", methods: ["GET"], description: "Unavailable: Goodreads feed is gone" },
+    { href: "/v1/my/books", methods: ["GET"], description: "Favorite and recently shelved books from Goodreads" },
+    { href: "/v1/my/books/shelves", methods: ["GET"], description: "Goodreads shelves with book counts" },
+    { href: "/v1/my/books/reviews", methods: ["GET"], description: "Recent ratings and reviews" },
     { href: "/v1/my/thoughts", methods: ["GET"], description: "Unavailable: no thoughts feed" },
   ],
 }
@@ -279,7 +414,8 @@ export function mountMy(r: Router): void {
   r.get("/v1/my/newsletter/stats", stats)
   r.post("/v1/my/newsletter/refresh", refresh)
   r.get("/v1/my/newsletter/:slug", getIssue)
-  r.get("/v1/my/books", unavailable(booksUnavailable))
-  r.get("/v1/my/books/reviews", unavailable(booksUnavailable))
+  r.get("/v1/my/books", listBooks)
+  r.get("/v1/my/books/shelves", listShelves)
+  r.get("/v1/my/books/reviews", listReviews)
   r.get("/v1/my/thoughts", unavailable(thoughtsUnavailable))
 }

@@ -263,7 +263,7 @@ paths:
                         - type: object
                           required: [context_window, links]
                           properties:
-                            context_window: { type: integer }
+                            context_window: { type: [integer, "null"] }
                             links: { $ref: "./components.yaml#/components/schemas/Links" }
                   page: { $ref: "./components.yaml#/components/schemas/PageMeta" }
                   usage: { $ref: "#/components/schemas/Usage" }
@@ -301,15 +301,20 @@ components:
   schemas:
     Provider:
       type: object
-      required: [id, name, description, website, pricing_url, country_code, status, model_count, links]
+      description: |
+        Every provider_id on a model resolves here. Providers with curated false
+        are known only from the OpenRouter catalogue, so website and
+        country_code are null.
+      required: [id, name, description, website, pricing_url, country_code, status, curated, model_count, links]
       properties:
-        id: { type: string }
+        id: { type: string, description: "Lowercase. OpenRouter slugs are mapped to one id: x-ai is xai, mistralai is mistral, meta-llama is meta." }
         name: { type: string }
         description: { type: string }
-        website: { type: string }
-        pricing_url: { type: string }
-        country_code: { type: string }
+        website: { type: [string, "null"], format: uri }
+        pricing_url: { type: [string, "null"], format: uri }
+        country_code: { type: [string, "null"] }
         status: { type: string }
+        curated: { type: boolean }
         model_count: { type: integer }
         links: { $ref: "./components.yaml#/components/schemas/Links" }
     Pricing:
@@ -350,8 +355,8 @@ components:
         provider_id: { type: string }
         family: { type: string }
         status: { type: string }
-        context_window: { type: integer }
-        max_output_tokens: { type: integer }
+        context_window: { type: [integer, "null"], description: Input context in tokens. null when the source does not publish it. }
+        max_output_tokens: { type: [integer, "null"], description: null when the source does not publish it. }
         modalities: { $ref: "#/components/schemas/Modalities" }
         tags: { type: array, items: { type: string } }
         pricing: { $ref: "#/components/schemas/Pricing" }
