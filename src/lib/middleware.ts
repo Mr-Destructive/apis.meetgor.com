@@ -12,8 +12,8 @@ const CORS_HEADERS: Record<string, string> = {
 }
 
 const PREFLIGHT_HEADERS: Record<string, string> = {
-  // QUERY is not CORS-safelisted, so browsers preflight it; list it explicitly.
-  "access-control-allow-methods": "GET, HEAD, POST, DELETE, QUERY, OPTIONS",
+  // Allowed methods are not listed here: a preflight answers with the route's own
+  // Allow header, so each route advertises only what it supports.
   "access-control-allow-headers": "Content-Type, Authorization, If-None-Match, If-Match, X-Request-Id",
   "access-control-max-age": "86400",
 }
@@ -120,8 +120,16 @@ export async function serve(req: Request, env: Env, exec: ExecutionContext | und
 
   res.headers.set("x-request-id", requestId)
   for (const [k, v] of Object.entries(CORS_HEADERS)) res.headers.set(k, v)
+  res.headers.set("x-content-type-options", "nosniff")
+  // The root answers HTML or JSON depending on Accept, so shared caches must key on it.
+  if (ctx.url.pathname === "/") {
+    const vary = res.headers.get("vary")
+    if (!vary || !/accept/i.test(vary)) res.headers.set("vary", vary ? `${vary}, Accept` : "Accept")
+  }
   if (req.method === "OPTIONS") {
     for (const [k, v] of Object.entries(PREFLIGHT_HEADERS)) res.headers.set(k, v)
+    const allow = res.headers.get("allow")
+    if (allow) res.headers.set("access-control-allow-methods", allow)
   }
   res.headers.set("ratelimit-limit", String(rl.limit))
   res.headers.set("ratelimit-remaining", String(rl.remaining))

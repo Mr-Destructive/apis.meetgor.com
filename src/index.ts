@@ -18,7 +18,7 @@ function landing(): Response {
     endpoints: g.resources.map(r => ({ methods: r.methods, href: r.href })),
   }))
   return new Response(renderLanding(apis), {
-    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600" },
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600", vary: "Accept" },
   })
 }
 

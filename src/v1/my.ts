@@ -258,7 +258,7 @@ const PROFILE_SOURCE = {
 const SNAPSHOT_SOURCE = {
   name: "Goodreads library export",
   url: "https://www.goodreads.com/user/show/82596574-meet",
-  coverage: `Full library as of ${(librarySnapshot as { exported_at: string | null }).exported_at ?? "the last import"}. Refreshed by re-running scripts/import-goodreads.mjs.`,
+  coverage: `Full library as of ${(librarySnapshot as { exported_at: string | null }).exported_at ?? "the last import"}. Refreshed by the site owner from a Goodreads export.`,
 }
 const BOOKS_SOURCE = (librarySnapshot as { exported_at: string | null }).exported_at ? SNAPSHOT_SOURCE : PROFILE_SOURCE
 
@@ -273,7 +273,7 @@ async function library(ctx: Ctx): Promise<Library> {
   try {
     return await loadLibrary(up.goodreadsProfile, up.goodreadsUpdates)
   } catch (err) {
-    throw new HttpError(502, "upstream-unavailable", `Goodreads could not be read: ${err instanceof Error ? err.message : String(err)}. Goodreads blocks scripted reads, so import a library export with scripts/import-goodreads.mjs instead.`)
+    throw new HttpError(502, "upstream-unavailable", `Goodreads could not be read: ${err instanceof Error ? err.message : String(err)}. Goodreads blocks scripted reads, and the site owner has not yet imported a library export.`)
   }
 }
 

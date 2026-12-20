@@ -587,6 +587,34 @@ describe("legacy paths", () => {
 
 // ─── Security regressions ────────────────────────────────────────────────────
 
+describe("audit fixes", () => {
+  test("preflight advertises the route's own methods, not a global list", async () => {
+    const { res } = await call({ method: "OPTIONS", path: "/v1/my/blogroll", headers: { origin: "https://example.com", "access-control-request-method": "GET" } })
+    assert.equal(res.headers.get("allow"), "GET, HEAD, OPTIONS")
+    assert.equal(res.headers.get("access-control-allow-methods"), "GET, HEAD, OPTIONS")
+  })
+
+  test("every response is marked nosniff", async () => {
+    for (const path of ["/v1", "/v1/my/blogroll", "/v1/nope", "/problems"]) {
+      const { res } = await call({ path })
+      assert.equal(res.headers.get("x-content-type-options"), "nosniff", path)
+    }
+  })
+
+  test("the root varies on Accept so a shared cache cannot serve HTML to JSON clients", async () => {
+    const json = await call({ path: "/", headers: { accept: "application/json" } })
+    assert.match(json.res.headers.get("vary") || "", /accept/i)
+    const html = await call({ path: "/", headers: { accept: "text/html" } })
+    assert.match(html.res.headers.get("vary") || "", /accept/i)
+    assert.match(html.res.headers.get("content-type") || "", /text\/html/)
+  })
+
+  test("the books error does not name an internal script path", async () => {
+    const { res, json } = await call({ path: "/v1/my/books" })
+    if (res.status === 502) assert.doesNotMatch(json.detail, /scripts\//)
+  })
+})
+
 describe("security", () => {
   test("legacy newsletter refresh needs the bearer token", async () => {
     const hits = upstreamHits.length
