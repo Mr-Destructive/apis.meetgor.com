@@ -121,16 +121,25 @@ function writeYaml(obj, outPath) {
 // group name in the combined document so names like Provider do not collide.
 
 const V1_DIR = resolve(SPECS_DIR, "v1")
+// category must match the group's category in src/v1 (a contract test checks it).
 const v1Groups = [
-  { id: "my", file: "my.yaml", prefix: "My" },
-  { id: "games", file: "games.yaml", prefix: "Games" },
-  { id: "quiz", file: "quiz.yaml", prefix: "Quiz" },
-  { id: "llamaline", file: "llamaline.yaml", prefix: "Llamaline" },
-  { id: "doclet", file: "doclet.yaml", prefix: "Doclet" },
-  { id: "flights", file: "flights.yaml", prefix: "Flights" },
-  { id: "tokenomics", file: "tokenomics.yaml", prefix: "Tokenomics" },
-  { id: "projects", file: "projects.yaml", prefix: "Projects" },
+  { id: "my", file: "my.yaml", prefix: "My", category: "me" },
+  { id: "games", file: "games.yaml", prefix: "Games", category: "play" },
+  { id: "quiz", file: "quiz.yaml", prefix: "Quiz", category: "play" },
+  { id: "llamaline", file: "llamaline.yaml", prefix: "Llamaline", category: "data" },
+  { id: "doclet", file: "doclet.yaml", prefix: "Doclet", category: "tools" },
+  { id: "flights", file: "flights.yaml", prefix: "Flights", category: "data" },
+  { id: "tokenomics", file: "tokenomics.yaml", prefix: "Tokenomics", category: "data" },
+  { id: "projects", file: "projects.yaml", prefix: "Projects", category: "projects" },
 ]
+
+// Docs group operations by category. Categories with no groups yet are left out.
+const V1_CATEGORY_LABELS = { me: "About me", blog: "Blog", products: "Products", data: "Data", play: "Play", tools: "Tools", projects: "Projects" }
+function v1TagGroups() {
+  return Object.entries(V1_CATEGORY_LABELS)
+    .map(([cat, name]) => ({ name, tags: v1Groups.filter(g => g.category === cat).map(g => g.prefix) }))
+    .filter(g => g.tags.length)
+}
 
 const SHARED_REF = "./components.yaml#"
 
@@ -233,6 +242,7 @@ function buildV1() {
     }
   }
 
+  combined["x-tagGroups"] = v1TagGroups()
   const out = resolve(OUT_DIR, "v1", "openapi.json")
   writeFileSync(out, JSON.stringify(combined, null, 2))
   console.log(`  v1 combined -> assets/v1/openapi.json (${Object.keys(combined.paths).length} paths)`)

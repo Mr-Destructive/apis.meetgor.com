@@ -603,6 +603,30 @@ describe("legacy paths", () => {
 
 // ─── Security regressions ────────────────────────────────────────────────────
 
+describe("docs grouping", () => {
+  test("the docs group operations by the same categories the index uses", async () => {
+    const { json: index } = await call({ path: "/v1" })
+    const labels = { me: "About me", blog: "Blog", products: "Products", data: "Data", play: "Play", tools: "Tools", projects: "Projects" }
+    const groups = spec["x-tagGroups"] || []
+    for (const [category, label] of Object.entries(labels)) {
+      const expected = index.groups.filter(g => g.category === category).map(g => g.id[0].toUpperCase() + g.id.slice(1)).sort()
+      const group = groups.find(g => g.name === label)
+      if (expected.length === 0) {
+        assert.equal(group, undefined, `${label} has no groups, so it should not be listed`)
+      } else {
+        assert.ok(group, `${label} should be a tag group`)
+        assert.deepEqual([...group.tags].sort(), expected)
+      }
+    }
+  })
+
+  test("every operation tag is in some docs group", async () => {
+    const used = new Set(Object.values(spec.paths).flatMap(p => Object.values(p).flatMap(o => o.tags || [])))
+    const grouped = new Set((spec["x-tagGroups"] || []).flatMap(g => g.tags))
+    for (const tag of used) if (tag !== "Index") assert.ok(grouped.has(tag), `${tag} is not in a docs group`)
+  })
+})
+
 describe("audit fixes", () => {
   test("preflight advertises the route's own methods, not a global list", async () => {
     const { res } = await call({ method: "OPTIONS", path: "/v1/my/blogroll", headers: { origin: "https://example.com", "access-control-request-method": "GET" } })
