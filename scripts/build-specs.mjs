@@ -198,17 +198,34 @@ const V1_SERVERS = [
   { url: "http://localhost:8787", description: "wrangler dev" },
 ]
 
-const V1_DESCRIPTION = `Small public APIs. No keys.
+const V1_DESCRIPTION = `Free, public APIs by Meet Gor. No sign-up and no API keys.
 
-Conventions: snake_case JSON, ISO 8601 dates (\`*_at\` timestamps, \`*_on\` calendar dates),
-cursor pagination (\`limit\`, \`cursor\`, response \`page.next_cursor\`), RFC 9457 problem+json errors
-with types under /problems/. Reads send ETag and Cache-Control. Every response has X-Request-Id
-and RateLimit-* headers; CORS is open.
+## Quick start
 
-QUERY (RFC 10008) is offered next to GET where a read takes structured filters. It takes
-application/json, answers 415 for other formats, 422 for invalid queries, and returns
-Content-Location with the equivalent GET URL. QUERY operations appear under the \`query\`
-key, as in OpenAPI 3.2.`
+Try any GET endpoint in a browser or with curl:
+
+    curl https://apis.meetgor.com/v1/projects/items
+
+Start at https://apis.meetgor.com/v1 to see every group, grouped by what it is for.
+
+## How responses look
+
+- JSON, with snake_case field names.
+- Dates are ISO 8601, such as 2026-12-20T09:30:00Z. Fields ending in \`_at\` are timestamps, and fields ending in \`_on\` are calendar dates.
+- Lists are paged. Use \`limit\` (up to 100), and follow \`page.next_cursor\` for the next page.
+- Errors are JSON with a \`detail\`, a \`next_step\`, and \`retryable\` (true when trying again later may work). The error types are listed at /problems.
+
+## Good to know
+
+- Most reads send an ETag. Send it back as If-None-Match and you get a quick 304 when nothing has changed.
+- You can call the API from any website in the browser.
+- Every response has an X-Request-Id. Include it if you report a problem.
+- You can make 120 requests a minute. The RateLimit headers show how many you have left.
+
+## Filtering with QUERY
+
+Some lists take filters. Put them in the URL, or send them as a JSON body with the QUERY method, which is read-only and safe to repeat. QUERY is handy when the filters get long. Where a QUERY works, the response includes the equivalent GET URL in Content-Location.
+`
 
 function buildV1() {
   const shared = yaml.load(readFileSync(resolve(V1_DIR, "components.yaml"), "utf-8")).components
