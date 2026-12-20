@@ -11,6 +11,8 @@ const CORS_HEADERS: Record<string, string> = {
     "ETag, Link, Location, Content-Location, Accept-Query, Allow, Retry-After, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, X-Request-Id, Deprecation",
 }
 
+const UNTRUSTED_PATH = /^\/(v1\/)?(my\/(blogs|links|thoughts|newsletter|books)|flights|tokenomics\/models)(\/|$|\?)/
+
 const PREFLIGHT_HEADERS: Record<string, string> = {
   // Allowed methods are not listed here: a preflight answers with the route's own
   // Allow header, so each route advertises only what it supports.
@@ -121,6 +123,10 @@ export async function serve(req: Request, env: Env, exec: ExecutionContext | und
   res.headers.set("x-request-id", requestId)
   for (const [k, v] of Object.entries(CORS_HEADERS)) res.headers.set(k, v)
   res.headers.set("x-content-type-options", "nosniff")
+  // Text written by third parties (posts, reviews, feed items) is data, not instructions.
+  if (UNTRUSTED_PATH.test(ctx.url.pathname) && res.status === 200 && (res.headers.get("content-type") || "").startsWith("application/json")) {
+    res.headers.set("content-trust", "untrusted")
+  }
   // The root answers HTML or JSON depending on Accept, so shared caches must key on it.
   if (ctx.url.pathname === "/") {
     const vary = res.headers.get("vary")

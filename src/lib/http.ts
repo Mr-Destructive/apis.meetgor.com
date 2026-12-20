@@ -1,5 +1,5 @@
 import type { Env } from "./env"
-import { PROBLEM_TYPES, problemUri } from "./problems"
+import { PROBLEM_TYPES, problemUri, recoveryFor } from "./problems"
 
 // ─── Errors ──────────────────────────────────────────────────────────────────
 
@@ -41,6 +41,7 @@ export function problemResponse(
     title: known?.title ?? type,
     status,
     detail,
+    ...recoveryFor(type),
     instance: opts.instance,
     request_id: opts.requestId,
     ...opts.extra,

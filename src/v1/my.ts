@@ -273,7 +273,12 @@ async function library(ctx: Ctx): Promise<Library> {
   try {
     return await loadLibrary(up.goodreadsProfile, up.goodreadsUpdates)
   } catch (err) {
-    throw new HttpError(502, "upstream-unavailable", `Goodreads could not be read: ${err instanceof Error ? err.message : String(err)}. Goodreads blocks scripted reads, and the site owner has not yet imported a library export.`)
+    throw new HttpError(
+      502,
+      "upstream-unavailable",
+      `Goodreads could not be read: ${err instanceof Error ? err.message : String(err)}. Goodreads blocks scripted reads, and the site owner has not yet imported a library export.`,
+      { next_step: "Books need the site owner\u2019s Goodreads library export. Retry later, or use /v1/my/blogs and /v1/my/newsletter, which are live." },
+    )
   }
 }
 

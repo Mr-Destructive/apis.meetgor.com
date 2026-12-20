@@ -33,3 +33,35 @@ export const PROBLEM_TYPES: Record<string, ProblemType> = Object.fromEntries(lis
 export function problemUri(slug: string): string {
   return PROBLEM_BASE + slug
 }
+
+// What a client should do next, by problem type. Handlers can override it per error.
+const NEXT_STEP: Record<string, string> = {
+  "bad-request": "Fix the request body (valid JSON, correct Content-Type) and send it again.",
+  "unauthorized": "Send a valid bearer token in the Authorization header.",
+  "forbidden": "This endpoint is disabled on this deployment. Use another endpoint.",
+  "not-found": "Check the URL against GET /v1 or the group index, then try again.",
+  "method-not-allowed": "Use one of the methods listed in the Allow header.",
+  "conflict": "Fetch the resource again and retry with its new version.",
+  "game-finished": "Start a new game session instead of sending more moves.",
+  "precondition-failed": "Fetch the resource again, then retry with its current ETag.",
+  "payload-too-large": "Send a smaller body, or split the upload.",
+  "unsupported-media-type": "Send the format listed in the Accept-Query header, or application/json.",
+  "invalid-parameters": "Correct each parameter named in errors and send the request again.",
+  "invalid-move": "Choose a legal move for the current position. The response shows the state.",
+  "rate-limited": "Wait for the number of seconds in Retry-After, then retry.",
+  "internal-error": "Retry later. If it keeps failing, report the request_id.",
+  "not-implemented": "This operation is not available yet. Use another endpoint.",
+  "upstream-unavailable": "Retry later. The upstream source is temporarily unavailable.",
+  "source-unavailable": "This endpoint has no data source on this deployment. Do not retry; use the alternative named in detail.",
+}
+
+const RETRYABLE = new Set(["rate-limited", "internal-error", "upstream-unavailable"])
+
+/** Machine-readable recovery hints for every problem response. */
+export function recoveryFor(slug: string): { code: string; retryable: boolean; next_step: string } {
+  return {
+    code: slug,
+    retryable: RETRYABLE.has(slug),
+    next_step: NEXT_STEP[slug] ?? "Check the detail member and correct the request.",
+  }
+}

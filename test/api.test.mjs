@@ -615,6 +615,41 @@ describe("audit fixes", () => {
   })
 })
 
+describe("agent readiness", () => {
+  test("problems carry code, retryable and next_step", async () => {
+    const { res, json } = await call({ path: "/v1/nope" })
+    assert.equal(res.status, 404)
+    assert.equal(json.code, "not-found")
+    assert.equal(json.retryable, false)
+    assert.match(json.next_step, /GET \/v1/)
+    const limited = await call({ path: "/v1/my/blogs", query: { limit: 0 } })
+    assert.equal(limited.json.code, "invalid-parameters")
+  })
+
+  test("a source with no data is not retryable, and says what to use instead", async () => {
+    const { res, json } = await call({ path: "/v1/my/thoughts" })
+    assert.equal(res.status, 503)
+    assert.equal(json.code, "source-unavailable")
+    assert.equal(json.retryable, false)
+    assert.match(json.next_step, /do not retry/i)
+  })
+
+  test("llms.txt is served as plain text and lists the groups", async () => {
+    const { res, text } = await call({ path: "/llms.txt" })
+    assert.equal(res.status, 200)
+    assert.match(res.headers.get("content-type") || "", /text\/plain/)
+    assert.match(text, /content-trust: untrusted/)
+    assert.match(text, /\/v1\/my/)
+  })
+
+  test("third-party text is marked untrusted, our own catalogues are not", async () => {
+    const blogs = await call({ path: "/v1/my/blogs", query: { limit: 1 } })
+    assert.equal(blogs.res.headers.get("content-trust"), "untrusted")
+    const blogroll = await call({ path: "/v1/my/blogroll" })
+    assert.equal(blogroll.res.headers.get("content-trust"), null)
+  })
+})
+
 describe("security", () => {
   test("legacy newsletter refresh needs the bearer token", async () => {
     const hits = upstreamHits.length
