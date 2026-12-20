@@ -280,10 +280,12 @@ function build() {
 
   // Copy Scalar standalone with QUERY method support (built from forked repo)
   const scalarBundleSource = resolve(SPECS_DIR, "../scalar/packages/api-reference/dist/browser/standalone.js")
-  const scalarBundleDest = resolve(OUT_DIR, "scalar-standalone.js")
+  // Outside assets/: a static file there is served before the Worker runs, so a stale copy would win.
+  const scalarBundleDest = resolve(SPECS_DIR, "../build/scalar-standalone.js")
+  mkdirSync(dirname(scalarBundleDest), { recursive: true })
   if (existsSync(scalarBundleSource)) {
     copyFileSync(scalarBundleSource, scalarBundleDest)
-    console.log(`  scalar-standalone.js -> assets/scalar-standalone.js`)
+    console.log(`  scalar-standalone.js -> build/scalar-standalone.js`)
   } else {
     // The bundle is embedded in the Worker, so the build must always produce the file.
     // Without the Scalar checkout (CI, fresh clones) a placeholder keeps the build working.
