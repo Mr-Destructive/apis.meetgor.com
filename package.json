@@ -13,6 +13,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250214.0",
+    "@scalar/api-reference": "^1.89.0",
     "@stoplight/spectral-cli": "^6.17.1",
     "js-yaml": "^4.2.0",
     "typescript": "^5.7.0",

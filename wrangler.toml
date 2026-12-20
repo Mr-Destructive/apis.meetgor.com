@@ -5,6 +5,8 @@ compatibility_date = "2026-06-06"
 [assets]
 directory = "./assets"
 binding = "ASSETS"
+# The Worker answers first, so static spec files get the same CORS and security headers.
+run_worker_first = true
 
 # Embed the Scalar docs bundle in the Worker as text, so it never depends on the asset store.
 [[rules]]

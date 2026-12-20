@@ -172,7 +172,23 @@ function namespace(doc, prefix) {
     const m = ref.match(/^#\/components\/(\w+)\/(.+)$/)
     return m && doc.components?.[m[1]]?.[m[2]] ? `#/components/${m[1]}/${prefix}${m[2]}` : ref
   }
-  return { ...mapRefs({ ...doc, components: undefined }, rewrite), components: mapRefs(renamed, rewrite) }
+  // Security requirements name a scheme, so they must follow the scheme's new name.
+  const schemes = Object.keys(doc.components?.securitySchemes || {})
+  const renameRequirements = node => {
+    if (Array.isArray(node)) return node.map(renameRequirements)
+    if (node && typeof node === "object") {
+      const out = {}
+      for (const [k, v] of Object.entries(node)) {
+        if (k === "security" && Array.isArray(v)) {
+          out[k] = v.map(req => Object.fromEntries(Object.entries(req).map(([name, scopes]) => [schemes.includes(name) ? prefix + name : name, scopes])))
+        } else out[k] = renameRequirements(v)
+      }
+      return out
+    }
+    return node
+  }
+  const base = renameRequirements(mapRefs({ ...doc, components: undefined }, rewrite))
+  return { ...base, components: mapRefs(renamed, rewrite) }
 }
 
 function localizeShared(doc) {
@@ -279,13 +295,14 @@ function build() {
   mkdirSync(OUT_DIR, { recursive: true })
 
   // Copy Scalar standalone with QUERY method support (built from forked repo)
-  const scalarBundleSource = resolve(SPECS_DIR, "../scalar/packages/api-reference/dist/browser/standalone.js")
+  // The official Scalar release (pinned in package.json). It reads OpenAPI 3.2 and QUERY.
+  const scalarBundleSource = resolve(SPECS_DIR, "../node_modules/@scalar/api-reference/dist/browser/standalone.js")
   // Outside assets/: a static file there is served before the Worker runs, so a stale copy would win.
   const scalarBundleDest = resolve(SPECS_DIR, "../build/scalar-standalone.js")
   mkdirSync(dirname(scalarBundleDest), { recursive: true })
   if (existsSync(scalarBundleSource)) {
     copyFileSync(scalarBundleSource, scalarBundleDest)
-    console.log(`  scalar-standalone.js -> build/scalar-standalone.js`)
+    console.log(`  scalar-standalone.js -> build/scalar-standalone.js (from @scalar/api-reference)`)
   } else {
     // The bundle is embedded in the Worker, so the build must always produce the file.
     // Without the Scalar checkout (CI, fresh clones) a placeholder keeps the build working.
