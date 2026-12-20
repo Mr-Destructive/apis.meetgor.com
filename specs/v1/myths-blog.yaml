@@ -1,31 +1,31 @@
 openapi: "3.2.0"
 info:
-  title: Essays API
+  title: Myths Blog API
   version: "1"
   description: |
     Essays from the Myths to Meaning blog, read from its feed. Each essay has a path that
     identifies it; use that path to fetch one.
 tags:
-  - name: Essays
+  - name: MythsBlog
 paths:
-  /v1/essays:
+  /v1/myths-blog:
     get:
       operationId: getEssaysIndex
       summary: Group index
       description: The resources in the essays group, with the link to each.
-      tags: [Essays]
+      tags: [MythsBlog]
       responses:
         "200":
           description: Resources in this group.
           content:
             application/json:
               schema: { $ref: "./components.yaml#/components/schemas/GroupIndex" }
-  /v1/essays/items:
+  /v1/myths-blog/essays:
     get:
       operationId: listEssays
       summary: Essays
       description: Newest first, as the feed orders them. Filter by section, the first part of the path.
-      tags: [Essays]
+      tags: [MythsBlog]
       parameters:
         - { name: section, in: query, required: false, schema: { type: string }, example: navratri }
         - $ref: "./components.yaml#/components/parameters/limit"
@@ -51,12 +51,12 @@ paths:
           content:
             application/problem+json:
               schema: { $ref: "./components.yaml#/components/schemas/Problem" }
-  /v1/essays/item:
+  /v1/myths-blog/essay:
     get:
       operationId: getEssay
       summary: One essay
       description: One essay, found by its path (the part of its URL after the site name).
-      tags: [Essays]
+      tags: [MythsBlog]
       parameters:
         - { name: path, in: query, required: true, schema: { type: string }, example: "/navratri/2026/day-9/" }
       responses:

@@ -1,0 +1,295 @@
+openapi: 3.2.0
+info:
+  title: Tech Blog API
+  version: '1'
+  description: >-
+    Posts from the tech blog at meetgor.com, read from its feed. Search with GET (simple) or QUERY (structured filters,
+    in a JSON body).
+tags:
+  - name: TechBlog
+paths:
+  /v1/tech-blog:
+    get:
+      operationId: getTechBlogIndex
+      summary: Group index
+      description: The resources in the tech blog group, with the link to each.
+      tags:
+        - TechBlog
+      responses:
+        '200':
+          description: Resources in this group.
+          content:
+            application/json:
+              schema:
+                $ref: ./components.yaml#/components/schemas/GroupIndex
+  /v1/tech-blog/posts:
+    get:
+      operationId: listBlogs
+      summary: Search blog posts
+      description: Lists omit `content` unless `fields` asks for it.
+      tags:
+        - TechBlog
+      parameters:
+        - $ref: ./components.yaml#/components/parameters/q
+        - name: match
+          in: query
+          description: Whether every term (all) or any term must match.
+          schema:
+            type: string
+            enum:
+              - all
+              - any
+            default: all
+        - name: in
+          in: query
+          description: 'Comma-separated fields to search: title, summary, content.'
+          schema:
+            type: string
+            default: title,summary
+        - name: section
+          in: query
+          schema:
+            type: string
+            enum:
+              - posts
+              - links
+              - thoughts
+              - newsletter
+              - other
+        - name: tag
+          in: query
+          description: Comma-separated tags. Answers 503 while the feed publishes no categories.
+          schema:
+            type: string
+        - $ref: ./components.yaml#/components/parameters/from
+        - $ref: ./components.yaml#/components/parameters/to
+        - name: sort
+          in: query
+          description: Field, with - for descending.
+          schema:
+            type: string
+            enum:
+              - published_at
+              - '-published_at'
+              - title
+              - '-title'
+            default: '-published_at'
+        - name: fields
+          in: query
+          description: Comma-separated fields to return.
+          schema:
+            type: string
+            example: slug,title,published_at
+        - $ref: ./components.yaml#/components/parameters/limit
+        - $ref: ./components.yaml#/components/parameters/cursor
+      responses:
+        '200':
+          description: Matching posts, newest first.
+          headers:
+            ETag:
+              $ref: ./components.yaml#/components/headers/ETag
+            Link:
+              $ref: ./components.yaml#/components/headers/Link
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostList'
+        '422':
+          $ref: ./components.yaml#/components/responses/InvalidParameters
+        '502':
+          $ref: ./components.yaml#/components/responses/UpstreamUnavailable
+        '503':
+          $ref: ./components.yaml#/components/responses/SourceUnavailable
+    query:
+      operationId: queryBlogs
+      summary: Search blog posts (QUERY)
+      description: |
+        Same filters as GET, sent as a JSON body (RFC 10008). Lists may be JSON
+        arrays. Unknown members are a 422. The response carries Content-Location
+        with the equivalent GET URL.
+      tags:
+        - TechBlog
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostQuery'
+            example:
+              q: sqlite go
+              match: all
+              in:
+                - title
+                - summary
+              from: '2025-01-01'
+              fields:
+                - slug
+                - title
+                - published_at
+              limit: 5
+      responses:
+        '200':
+          description: Matching posts.
+          headers:
+            Content-Location:
+              $ref: ./components.yaml#/components/headers/ContentLocation
+            Accept-Query:
+              $ref: ./components.yaml#/components/headers/AcceptQuery
+            ETag:
+              $ref: ./components.yaml#/components/headers/ETag
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostList'
+        '400':
+          $ref: ./components.yaml#/components/responses/BadRequest
+        '415':
+          $ref: ./components.yaml#/components/responses/UnsupportedMediaType
+        '422':
+          $ref: ./components.yaml#/components/responses/InvalidParameters
+        '502':
+          $ref: ./components.yaml#/components/responses/UpstreamUnavailable
+        '503':
+          $ref: ./components.yaml#/components/responses/SourceUnavailable
+  /v1/tech-blog/posts/{slug}:
+    get:
+      operationId: getBlog
+      summary: One blog post with content
+      tags:
+        - TechBlog
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+          example: http-query-method
+      responses:
+        '200':
+          description: The post.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Post'
+                  - required:
+                      - slug
+                      - title
+                      - url
+                      - section
+                      - published_at
+                      - summary
+                      - tags
+                      - content
+        '404':
+          $ref: ./components.yaml#/components/responses/NotFound
+components:
+  schemas:
+    Post:
+      type: object
+      description: A blog or link post. Lists return the fields named in `fields` (default all but content).
+      properties:
+        slug:
+          type: string
+        title:
+          type: string
+        url:
+          type: string
+          format: uri
+        section:
+          type: string
+          enum:
+            - posts
+            - links
+            - thoughts
+            - newsletter
+            - other
+        published_at:
+          type:
+            - string
+            - 'null'
+          format: date-time
+        summary:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        content:
+          type: string
+          description: HTML body
+    PostList:
+      type: object
+      required:
+        - data
+        - page
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Post'
+        page:
+          $ref: ./components.yaml#/components/schemas/PageMeta
+    PostQuery:
+      type: object
+      additionalProperties: false
+      properties:
+        q:
+          type: string
+        match:
+          type: string
+          enum:
+            - all
+            - any
+        in:
+          type: array
+          items:
+            type: string
+            enum:
+              - title
+              - summary
+              - content
+        section:
+          type: string
+          enum:
+            - posts
+            - links
+            - thoughts
+            - newsletter
+            - other
+        tag:
+          type: array
+          items:
+            type: string
+        from:
+          type: string
+          format: date
+        to:
+          type: string
+          format: date
+        sort:
+          type: string
+          enum:
+            - published_at
+            - '-published_at'
+            - title
+            - '-title'
+        fields:
+          type: array
+          items:
+            type: string
+            enum:
+              - slug
+              - title
+              - url
+              - section
+              - published_at
+              - summary
+              - tags
+              - content
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 100
+        cursor:
+          type: string

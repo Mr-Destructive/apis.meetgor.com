@@ -127,22 +127,25 @@ const cases = [
   { op: "listEditions", path: "/v1/daily-token/editions", query: { from: "2026-01-01", to: "2026-12-31" }, status: 422 },
   { op: "listEditions", path: "/v1/daily-token/editions", query: { from: "2026-12-20", to: "2026-12-01" }, status: 422 },
 
+  // Tech blog
+  { op: "getTechBlogIndex", path: "/v1/tech-blog", status: 200 },
+
   // Essays
-  { op: "getEssaysIndex", path: "/v1/essays", status: 200 },
-  { op: "listEssays", path: "/v1/essays/items", status: 200, check: ({ json }) => {
+  { op: "getEssaysIndex", path: "/v1/myths-blog", status: 200 },
+  { op: "listEssays", path: "/v1/myths-blog/essays", status: 200, check: ({ json }) => {
     assert.equal(json.data.length, 4)
     assert.ok(json.data.every(e => e.url.startsWith("https://mythstomeaning")))
   } },
-  { op: "listEssays", path: "/v1/essays/items", query: { section: "navratri", limit: 2 }, status: 200, check: ({ json }) => {
+  { op: "listEssays", path: "/v1/myths-blog/essays", query: { section: "navratri", limit: 2 }, status: 200, check: ({ json }) => {
     assert.equal(json.data.length, 2)
     assert.ok(json.data.every(e => e.section === "navratri"))
   } },
-  { op: "getEssay", path: "/v1/essays/item", query: { path: "/navratri/2026/day-9/" }, status: 200, check: ({ json }) => {
+  { op: "getEssay", path: "/v1/myths-blog/essay", query: { path: "/navratri/2026/day-9/" }, status: 200, check: ({ json }) => {
     assert.equal(json.section, "navratri")
     assert.ok(!json.excerpt.includes("<"), "excerpt is plain text")
   } },
-  { op: "getEssay", path: "/v1/essays/item", query: { path: "/nope/" }, status: 404 },
-  { op: "getEssay", path: "/v1/essays/item", status: 422 },
+  { op: "getEssay", path: "/v1/myths-blog/essay", query: { path: "/nope/" }, status: 404 },
+  { op: "getEssay", path: "/v1/myths-blog/essay", status: 422 },
 
   // JSON Patch
   { op: "getJsonPatchIndex", path: "/v1/json-patch", status: 200 },
@@ -179,25 +182,25 @@ const cases = [
   { op: "getProfile", path: "/v1/my/profile", status: 200 },
   { op: "listSocials", path: "/v1/my/socials", query: { limit: 3 }, status: 200, check: ({ json }) => assert.ok(json.page.next_cursor) },
   { op: "listBlogroll", path: "/v1/my/blogroll", query: { q: "rss" }, status: 200 },
-  { op: "listBlogs", path: "/v1/my/blogs", query: { limit: 3 }, status: 200, check: ({ json, res }) => {
+  { op: "listBlogs", path: "/v1/tech-blog/posts", query: { limit: 3 }, status: 200, check: ({ json, res }) => {
     assert.equal(json.data.length, 3)
     assert.ok(!("content" in json.data[0]), "lists omit content by default")
     assert.match(res.headers.get("link"), /rel="next"/)
   } },
-  { op: "listBlogs", path: "/v1/my/blogs", query: { q: "query", fields: "slug,published_at", sort: "title" }, status: 200, check: ({ json }) => {
+  { op: "listBlogs", path: "/v1/tech-blog/posts", query: { q: "query", fields: "slug,published_at", sort: "title" }, status: 200, check: ({ json }) => {
     assert.ok(json.data.length >= 1)
     assert.deepEqual(Object.keys(json.data[0]), ["slug", "published_at"])
   } },
-  { op: "listBlogs", path: "/v1/my/blogs", query: { limit: 0 }, status: 422 },
-  { op: "listBlogs", path: "/v1/my/blogs", query: { tag: "go" }, status: 503 },
-  { op: "queryBlogs", method: "QUERY", path: "/v1/my/blogs", body: { q: "flight", in: ["title", "summary"], limit: 2 }, status: 200, check: ({ res }) => {
-    assert.equal(res.headers.get("content-location"), "/v1/my/blogs?q=flight&limit=2")
+  { op: "listBlogs", path: "/v1/tech-blog/posts", query: { limit: 0 }, status: 422 },
+  { op: "listBlogs", path: "/v1/tech-blog/posts", query: { tag: "go" }, status: 503 },
+  { op: "queryBlogs", method: "QUERY", path: "/v1/tech-blog/posts", body: { q: "flight", in: ["title", "summary"], limit: 2 }, status: 200, check: ({ res }) => {
+    assert.equal(res.headers.get("content-location"), "/v1/tech-blog/posts?q=flight&limit=2")
   } },
-  { op: "queryBlogs", method: "QUERY", path: "/v1/my/blogs", body: "{nope", status: 400 },
-  { op: "queryBlogs", method: "QUERY", path: "/v1/my/blogs", body: "q=x", headers: { "content-type": "application/x-www-form-urlencoded" }, status: 415 },
-  { op: "queryBlogs", method: "QUERY", path: "/v1/my/blogs", body: { search: "old shape" }, status: 422 },
-  { op: "getBlog", path: "/v1/my/blogs/http-query-method", status: 200 },
-  { op: "getBlog", path: "/v1/my/blogs/does-not-exist", status: 404 },
+  { op: "queryBlogs", method: "QUERY", path: "/v1/tech-blog/posts", body: "{nope", status: 400 },
+  { op: "queryBlogs", method: "QUERY", path: "/v1/tech-blog/posts", body: "q=x", headers: { "content-type": "application/x-www-form-urlencoded" }, status: 415 },
+  { op: "queryBlogs", method: "QUERY", path: "/v1/tech-blog/posts", body: { search: "old shape" }, status: 422 },
+  { op: "getBlog", path: "/v1/tech-blog/posts/http-query-method", status: 200 },
+  { op: "getBlog", path: "/v1/tech-blog/posts/does-not-exist", status: 404 },
   { op: "listLinks", path: "/v1/my/links", query: { limit: 2 }, status: 200 },
   { op: "queryLinks", method: "QUERY", path: "/v1/my/links", body: { limit: 1, sort: "title" }, status: 200 },
   { op: "listNewsletter", path: "/v1/my/newsletter", query: { limit: 2 }, status: 200, check: ({ json }) => {

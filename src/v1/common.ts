@@ -10,8 +10,8 @@ export interface ResourceLink {
 // the docs group operations under them. A group belongs to exactly one.
 export const CATEGORIES = {
   me: "About me: profile, links, newsletter, books",
-  blog: "Writing: essays and long-form posts",
   products: "Standalone products with their own data",
+  blog: "Writing: the tech blog and the Myths to Meaning blog",
   data: "Live data feeds and calculators",
   play: "Games, quizzes and drills",
   tools: "Stateless utilities that transform what you send",

@@ -11,7 +11,7 @@ const CORS_HEADERS: Record<string, string> = {
     "ETag, Link, Location, Content-Location, Accept-Query, Allow, Retry-After, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, X-Request-Id, Deprecation",
 }
 
-const UNTRUSTED_PATH = /^\/(v1\/)?(my\/(blogs|links|thoughts|newsletter|books)|flights|tokenomics\/models|daily-token)(\/|$|\?)/
+const UNTRUSTED_PATH = /^\/(v1\/)?(my\/(blogs|links|thoughts|newsletter|books)|tech-blog\/posts|myths-blog\/essays|flights|tokenomics\/models|daily-token)(\/|$|\?)/
 
 const PREFLIGHT_HEADERS: Record<string, string> = {
   // Allowed methods are not listed here: a preflight answers with the route's own

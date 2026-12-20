@@ -57,7 +57,7 @@ async function loadPosts(ctx: Ctx, which: "blog" | "links"): Promise<Post[]> {
   return items.map(toBlogItem).map(toPost)
 }
 
-function searchPosts(which: "blog" | "links") {
+export function searchPosts(which: "blog" | "links") {
   return async (ctx: Ctx): Promise<Response> => {
     const p = Params.from(ctx)
     const q = p.string("q", { max: 500 })
@@ -124,7 +124,7 @@ function searchPosts(which: "blog" | "links") {
   }
 }
 
-async function getPost(ctx: Ctx): Promise<Response> {
+export async function getPost(ctx: Ctx): Promise<Response> {
   const posts = await loadPosts(ctx, "blog")
   const post = posts.find(x => x.slug === ctx.params.slug)
   if (!post) throw notFound(`No blog post with slug ${ctx.params.slug}.`)
@@ -214,7 +214,7 @@ function profile(): Response {
       ...PROFILE,
       links: {
         socials: "/v1/my/socials",
-        blogs: "/v1/my/blogs",
+        blogs: "/v1/tech-blog/posts",
         links: "/v1/my/links",
         newsletter: "/v1/my/newsletter",
         blogroll: "/v1/my/blogroll",
@@ -277,7 +277,7 @@ async function library(ctx: Ctx): Promise<Library> {
       502,
       "upstream-unavailable",
       `Goodreads could not be read: ${err instanceof Error ? err.message : String(err)}. Goodreads blocks scripted reads, and the site owner has not yet imported a library export.`,
-      { next_step: "Books need the site owner\u2019s Goodreads library export. Retry later, or use /v1/my/blogs and /v1/my/newsletter, which are live." },
+      { next_step: "Books need the site owner\u2019s Goodreads library export. Retry later, or use /v1/tech-blog/posts and /v1/my/newsletter, which are live." },
     )
   }
 }
@@ -407,8 +407,6 @@ export const myGroup: GroupInfo = {
   resources: [
     { href: "/v1/my/profile", methods: ["GET"], description: "Name, handle and website" },
     { href: "/v1/my/socials", methods: ["GET"], description: "Social accounts" },
-    { href: "/v1/my/blogs", methods: ["GET", "QUERY"], description: "Blog posts from RSS, searchable" },
-    { href: "/v1/my/blogs/{slug}", methods: ["GET"], description: "One blog post with content" },
     { href: "/v1/my/links", methods: ["GET", "QUERY"], description: "Link posts from RSS, searchable" },
     { href: "/v1/my/newsletter", methods: ["GET", "QUERY"], description: "Newsletter archive" },
     { href: "/v1/my/newsletter/{slug}", methods: ["GET"], description: "One newsletter issue with content" },

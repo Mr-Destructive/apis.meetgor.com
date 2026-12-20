@@ -16,14 +16,14 @@ export interface Essay {
   excerpt: string
 }
 
-export const essaysGroup: GroupInfo = {
-  id: "essays",
+export const mythsBlogGroup: GroupInfo = {
+  id: "myths-blog",
   category: "blog",
-  name: "Essays",
+  name: "Myths to Meaning",
   description: "Essays on Indian mythology and scripture, read for meaning in the modern world. From the Myths to Meaning blog.",
   resources: [
-    { href: "/v1/essays/items", methods: ["GET"], description: "Essays, filterable by section" },
-    { href: "/v1/essays/item", methods: ["GET"], description: "One essay, by its path" },
+    { href: "/v1/myths-blog/essays", methods: ["GET"], description: "Essays, filterable by section" },
+    { href: "/v1/myths-blog/essay", methods: ["GET"], description: "One essay, by its path" },
   ],
 }
 
@@ -104,8 +104,8 @@ async function item(ctx: Ctx): Promise<Response> {
   return json(found, { cache: "feed" })
 }
 
-export function mountEssays(r: Router): void {
-  r.get("/v1/essays", ctx => groupIndex(ctx, essaysGroup))
-  r.get("/v1/essays/items", items)
-  r.get("/v1/essays/item", item)
+export function mountMythsBlog(r: Router): void {
+  r.get("/v1/myths-blog", ctx => groupIndex(ctx, mythsBlogGroup))
+  r.get("/v1/myths-blog/essays", items)
+  r.get("/v1/myths-blog/essay", item)
 }
