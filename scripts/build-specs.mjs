@@ -131,7 +131,7 @@ const v1Groups = [
   { id: "flights", file: "flights.yaml", prefix: "Flights", category: "data" },
   { id: "tokenomics", file: "tokenomics.yaml", prefix: "Tokenomics", category: "data" },
   { id: "projects", file: "projects.yaml", prefix: "Projects", category: "projects" },
-  { id: "daily", file: "daily.yaml", prefix: "Daily", category: "products" },
+  { id: "daily-token", file: "daily-token.yaml", prefix: "DailyToken", category: "products" },
   { id: "essays", file: "essays.yaml", prefix: "Essays", category: "blog" },
   { id: "json-patch", file: "json-patch.yaml", prefix: "JsonPatch", category: "tools" },
 ]

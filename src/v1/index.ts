@@ -8,13 +8,13 @@ import { gamesGroup, mountGames } from "./games"
 import { llamalineGroup, mountLlamaline } from "./llamaline"
 import { mountMy, myGroup } from "./my"
 import { mountProjects, projectsGroup } from "./projects"
-import { dailyGroup, mountDaily } from "./daily"
+import { dailyTokenGroup, mountDailyToken } from "./daily-token"
 import { essaysGroup, mountEssays } from "./essays"
 import { jsonPatchGroup, mountJsonPatch } from "./json-patch"
 import { mountQuiz, quizGroup } from "./quiz"
 import { mountTokenomics, tokenomicsGroup } from "./tokenomics"
 
-export const GROUPS: GroupInfo[] = [myGroup, gamesGroup, quizGroup, llamalineGroup, docletGroup, flightsGroup, tokenomicsGroup, projectsGroup, dailyGroup, essaysGroup, jsonPatchGroup]
+export const GROUPS: GroupInfo[] = [myGroup, gamesGroup, quizGroup, llamalineGroup, docletGroup, flightsGroup, tokenomicsGroup, projectsGroup, dailyTokenGroup, essaysGroup, jsonPatchGroup]
 
 function index(ctx: Ctx): Response {
   const want = ctx.url.searchParams.get("category")
@@ -90,7 +90,7 @@ export function buildRouter(): Router {
   mountFlights(r)
   mountTokenomics(r)
   mountProjects(r)
-  mountDaily(r)
+  mountDailyToken(r)
   mountEssays(r)
   mountJsonPatch(r)
   return r

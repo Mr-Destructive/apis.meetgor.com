@@ -110,22 +110,22 @@ const cases = [
   { op: "getIndex", path: "/v1", query: { category: "nope" }, status: 422 },
 
   // The Daily Token
-  { op: "getDailyIndex", path: "/v1/daily", status: 200 },
-  { op: "getLatestEdition", path: "/v1/daily/editions/latest", status: 200, check: ({ json }) => {
+  { op: "getDailyTokenIndex", path: "/v1/daily-token", status: 200 },
+  { op: "getLatestEdition", path: "/v1/daily-token/editions/latest", status: 200, check: ({ json }) => {
     assert.equal(json.format, 2)
     assert.ok(json.stories.length >= 1)
   } },
-  { op: "getEdition", path: "/v1/daily/editions/2026-12-20", status: 200, check: ({ json, res }) => {
+  { op: "getEdition", path: "/v1/daily-token/editions/2026-12-20", status: 200, check: ({ json, res }) => {
     assert.equal(json.date, "2026-12-20")
     assert.match(res.headers.get("content-trust") || "", /untrusted/)
   } },
-  { op: "getEdition", path: "/v1/daily/editions/2001-01-01", status: 404 },
-  { op: "getEdition", path: "/v1/daily/editions/2026-02-30", status: 422 },
-  { op: "listEditions", path: "/v1/daily/editions", query: { from: "2026-12-19", to: "2026-12-20" }, status: 200, check: ({ json }) => {
+  { op: "getEdition", path: "/v1/daily-token/editions/2001-01-01", status: 404 },
+  { op: "getEdition", path: "/v1/daily-token/editions/2026-02-30", status: 422 },
+  { op: "listEditions", path: "/v1/daily-token/editions", query: { from: "2026-12-19", to: "2026-12-20" }, status: 200, check: ({ json }) => {
     assert.deepEqual(json.data.map(d => [d.date, d.published]), [["2026-12-19", true], ["2026-12-20", true]])
   } },
-  { op: "listEditions", path: "/v1/daily/editions", query: { from: "2026-01-01", to: "2026-12-31" }, status: 422 },
-  { op: "listEditions", path: "/v1/daily/editions", query: { from: "2026-12-20", to: "2026-12-01" }, status: 422 },
+  { op: "listEditions", path: "/v1/daily-token/editions", query: { from: "2026-01-01", to: "2026-12-31" }, status: 422 },
+  { op: "listEditions", path: "/v1/daily-token/editions", query: { from: "2026-12-20", to: "2026-12-01" }, status: 422 },
 
   // Essays
   { op: "getEssaysIndex", path: "/v1/essays", status: 200 },

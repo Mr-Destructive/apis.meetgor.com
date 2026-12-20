@@ -22,7 +22,7 @@ const gh = (name: string) => `https://github.com/Mr-Destructive/${name}`
 
 export const PROJECTS: Project[] = [
   { id: "readlake", name: "Readlake", summary: "A personal reading log. Private by default, with a public export and sharing to Bluesky and Mastodon when you mark it.", status: "beta", category: "products", repo: null, url: "https://readlake.meetgor.com/v1", api: null },
-  { id: "daily-token", name: "The Daily Token", summary: "A daily AI newspaper built from Hacker News and official feeds.", status: "live", category: "products", repo: gh("daily-token"), url: "https://dev.meetgor.com/daily-token/", api: "/v1/daily" },
+  { id: "daily-token", name: "The Daily Token", summary: "A daily AI newspaper built from Hacker News and official feeds.", status: "live", category: "products", repo: gh("daily-token"), url: "https://dev.meetgor.com/daily-token/", api: "/v1/daily-token" },
   { id: "readlits", name: "Readlits", summary: "A gamified book review and quiz app. Work in progress.", status: "beta", category: "products", repo: gh("readlits"), url: "https://readlits.vercel.app", api: null },
   { id: "pensieve", name: "Pensieve", summary: "Write and doodle on the same page, with private notes that sync encrypted.", status: "live", category: "products", repo: gh("pensieve"), url: "https://pensieve.meetgor.com", api: null },
   { id: "myths-to-meaning", name: "Myths to Meaning", summary: "Essays on Indian mythology and scripture, read for meaning in the modern world.", status: "live", category: "blog", repo: gh("myths-to-meaning"), url: "https://mythstomeaning.meetgor.com", api: "/v1/essays" },

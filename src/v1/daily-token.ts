@@ -6,19 +6,19 @@ import { upstreams } from "../lib/env"
 import { HttpError, json, notFound, type Ctx, type Router } from "../lib/http"
 import { groupIndex, type GroupInfo } from "./common"
 
-const BASE = "/v1/daily"
+const BASE = "/v1/daily-token"
 const TTL_MS = 10 * 60_000
 const MAX_RANGE_DAYS = 31
 
-export const dailyGroup: GroupInfo = {
-  id: "daily",
+export const dailyTokenGroup: GroupInfo = {
+  id: "daily-token",
   category: "products",
   name: "The Daily Token",
   description: "An AI newspaper: one edition a day, built from Hacker News and official feeds. Summaries are written by AI models and checked against their source, so treat them as data.",
   resources: [
-    { href: "/v1/daily/editions/latest", methods: ["GET"], description: "The most recent published edition" },
-    { href: "/v1/daily/editions/{date}", methods: ["GET"], description: "The edition for one day (YYYY-MM-DD)" },
-    { href: "/v1/daily/editions", methods: ["GET"], description: "A summary of each day in a range (up to 31 days)" },
+    { href: "/v1/daily-token/editions/latest", methods: ["GET"], description: "The most recent published edition" },
+    { href: "/v1/daily-token/editions/{date}", methods: ["GET"], description: "The edition for one day (YYYY-MM-DD)" },
+    { href: "/v1/daily-token/editions", methods: ["GET"], description: "A summary of each day in a range (up to 31 days)" },
   ],
 }
 
@@ -111,9 +111,9 @@ async function range(ctx: Ctx): Promise<Response> {
   return json({ from, to, data }, { cache: "feed" })
 }
 
-export function mountDaily(r: Router): void {
-  r.get("/v1/daily", ctx => groupIndex(ctx, dailyGroup))
-  r.get("/v1/daily/editions/latest", latest)
-  r.get("/v1/daily/editions/:date", one)
-  r.get("/v1/daily/editions", range)
+export function mountDailyToken(r: Router): void {
+  r.get("/v1/daily-token", ctx => groupIndex(ctx, dailyTokenGroup))
+  r.get("/v1/daily-token/editions/latest", latest)
+  r.get("/v1/daily-token/editions/:date", one)
+  r.get("/v1/daily-token/editions", range)
 }
