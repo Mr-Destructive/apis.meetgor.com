@@ -93,6 +93,17 @@ const cases = [
     assert.ok(json.groups.every(g => g.category === "play"))
   } },
   { op: "getIndex", path: "/v1", query: { category: "nope" }, status: 422 },
+
+  // Projects
+  { op: "getProjectsIndex", path: "/v1/projects", status: 200 },
+  { op: "listProjects", path: "/v1/projects/items", status: 200, check: ({ json }) => assert.ok(json.data.length >= 1) },
+  { op: "listProjects", path: "/v1/projects/items", query: { category: "play", status: "live" }, status: 200, check: ({ json }) => {
+    assert.ok(json.data.length >= 1)
+    assert.ok(json.data.every(p => p.category === "play" && p.status === "live"))
+  } },
+  { op: "listProjects", path: "/v1/projects/items", query: { status: "shipped" }, status: 422 },
+  { op: "getProject", path: "/v1/projects/items/readlake", status: 200, check: ({ json }) => assert.equal(json.repo, null) },
+  { op: "getProject", path: "/v1/projects/items/nope", status: 404 },
   { op: "listProblemTypes", path: "/problems", status: 200 },
   { op: "getProblemType", path: "/problems/not-found", status: 200 },
   { op: "getProblemType", path: "/problems/nope", status: 404 },

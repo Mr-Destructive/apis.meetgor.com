@@ -7,10 +7,11 @@ import { flightsGroup, mountFlights } from "./flights"
 import { gamesGroup, mountGames } from "./games"
 import { llamalineGroup, mountLlamaline } from "./llamaline"
 import { mountMy, myGroup } from "./my"
+import { mountProjects, projectsGroup } from "./projects"
 import { mountQuiz, quizGroup } from "./quiz"
 import { mountTokenomics, tokenomicsGroup } from "./tokenomics"
 
-export const GROUPS: GroupInfo[] = [myGroup, gamesGroup, quizGroup, llamalineGroup, docletGroup, flightsGroup, tokenomicsGroup]
+export const GROUPS: GroupInfo[] = [myGroup, gamesGroup, quizGroup, llamalineGroup, docletGroup, flightsGroup, tokenomicsGroup, projectsGroup]
 
 function index(ctx: Ctx): Response {
   const want = ctx.url.searchParams.get("category")
@@ -85,5 +86,6 @@ export function buildRouter(): Router {
   mountDoclet(r)
   mountFlights(r)
   mountTokenomics(r)
+  mountProjects(r)
   return r
 }

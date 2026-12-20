@@ -129,6 +129,7 @@ const v1Groups = [
   { id: "doclet", file: "doclet.yaml", prefix: "Doclet" },
   { id: "flights", file: "flights.yaml", prefix: "Flights" },
   { id: "tokenomics", file: "tokenomics.yaml", prefix: "Tokenomics" },
+  { id: "projects", file: "projects.yaml", prefix: "Projects" },
 ]
 
 const SHARED_REF = "./components.yaml#"

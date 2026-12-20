@@ -1,0 +1,88 @@
+openapi: "3.1.0"
+info:
+  title: Projects API
+  version: "1"
+  description: |
+    A registry of what has been built, with status, repository and API links. Entries
+    are maintained by hand, so a project is marked archived or planned rather than removed.
+tags:
+  - name: Projects
+paths:
+  /v1/projects:
+    get:
+      operationId: getProjectsIndex
+      summary: Group index
+      description: The resources in the projects group, with the link to each.
+      tags: [Projects]
+      responses:
+        "200":
+          description: Resources in this group.
+          content:
+            application/json:
+              schema: { $ref: "./components.yaml#/components/schemas/GroupIndex" }
+  /v1/projects/items:
+    get:
+      operationId: listProjects
+      summary: Projects
+      description: Filter by category or status. Ordered as registered.
+      tags: [Projects]
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema: { type: string, enum: [me, blog, products, data, play, tools, projects] }
+        - name: status
+          in: query
+          required: false
+          schema: { type: string, enum: [live, beta, planned, archived] }
+        - $ref: "./components.yaml#/components/parameters/limit"
+        - $ref: "./components.yaml#/components/parameters/cursor"
+      responses:
+        "200":
+          description: Projects.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, page]
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/Project" } }
+                  page: { $ref: "./components.yaml#/components/schemas/PageMeta" }
+        "422":
+          description: A filter or paging parameter is not valid.
+          content:
+            application/problem+json:
+              schema: { $ref: "./components.yaml#/components/schemas/Problem" }
+  /v1/projects/items/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string }, example: readlake }
+    get:
+      operationId: getProject
+      summary: One project
+      description: One project by id, with its status, repository, URL and API link.
+      tags: [Projects]
+      responses:
+        "200":
+          description: The project.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Project" }
+        "404":
+          description: No project has that id.
+          content:
+            application/problem+json:
+              schema: { $ref: "./components.yaml#/components/schemas/Problem" }
+components:
+  schemas:
+    Project:
+      type: object
+      required: [id, name, summary, status, category, repo, url, api]
+      properties:
+        id: { type: string, example: daily-token }
+        name: { type: string, example: The Daily Token }
+        summary: { type: string }
+        status: { type: string, enum: [live, beta, planned, archived] }
+        category: { type: string, enum: [me, blog, products, data, play, tools, projects] }
+        repo: { type: [string, "null"], format: uri, description: "Public repository, or null when the repository is private." }
+        url: { type: [string, "null"], format: uri }
+        api: { type: [string, "null"], description: "Group path of the API that serves this project, when one is in this catalogue." }
