@@ -401,6 +401,7 @@ function unavailable(detail: string) {
 
 export const myGroup: GroupInfo = {
   id: "my",
+  category: "me",
   name: "My",
   description: "Meet Gor's profile, blog posts, links, newsletter, books, blogroll and socials.",
   resources: [

@@ -148,10 +148,11 @@ components:
         next_cursor: { type: [string, "null"], description: Pass as cursor for the next page. null on the last page. }
     GroupIndex:
       type: object
-      required: [id, name, description, resources, links]
+      required: [id, name, category, description, resources, links]
       properties:
         id: { type: string }
         name: { type: string }
+        category: { type: string, description: "The category this group is listed under." }
         description: { type: string }
         resources:
           type: array

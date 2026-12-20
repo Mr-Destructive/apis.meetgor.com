@@ -98,6 +98,7 @@ function score(ctx: Ctx): Response {
 
 export const quizGroup: GroupInfo = {
   id: "quiz",
+  category: "play",
   name: "Quiz",
   description: "Multiple-choice quizzes on fixed topics. Scoring stores nothing.",
   resources: [

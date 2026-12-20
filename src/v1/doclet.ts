@@ -85,6 +85,7 @@ function capabilities(): Response {
 
 export const docletGroup: GroupInfo = {
   id: "doclet",
+  category: "tools",
   name: "Doclet",
   description: "Inspect documents, and split, rotate, crop, merge or extract text from them.",
   resources: [

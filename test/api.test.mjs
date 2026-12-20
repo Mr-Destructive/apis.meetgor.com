@@ -88,6 +88,11 @@ function upload(fields) {
 const cases = [
   // Index
   { op: "getIndex", path: "/v1", status: 200 },
+  { op: "getIndex", path: "/v1", query: { category: "play" }, status: 200, check: ({ json }) => {
+    assert.ok(json.groups.length >= 1)
+    assert.ok(json.groups.every(g => g.category === "play"))
+  } },
+  { op: "getIndex", path: "/v1", query: { category: "nope" }, status: 422 },
   { op: "listProblemTypes", path: "/problems", status: 200 },
   { op: "getProblemType", path: "/problems/not-found", status: 200 },
   { op: "getProblemType", path: "/problems/nope", status: 404 },
