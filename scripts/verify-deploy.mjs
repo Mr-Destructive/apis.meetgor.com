@@ -22,6 +22,12 @@ async function failures() {
       const res = await fetch(BASE + path, { headers: { "cache-control": "no-cache" } })
       const ct = res.headers.get("content-type") || ""
       if (res.status !== 200 || !ct.includes(type)) bad.push(`${path}: ${res.status} ${ct}`)
+      // The embedded Scalar bundle is ~3.7 MB; a placeholder is under 100 bytes.
+      else if (path === "/scalar-standalone.js") {
+        const text = await res.text()
+        if (text.length < 100_000) bad.push(`${path}: only ${text.length} bytes, so the placeholder was deployed`)
+        continue
+      }
       await res.body?.cancel()
     } catch (err) {
       bad.push(`${path}: ${err.message}`)
