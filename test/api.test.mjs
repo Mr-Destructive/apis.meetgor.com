@@ -669,6 +669,15 @@ describe("legacy paths", () => {
 
 // ─── Security regressions ────────────────────────────────────────────────────
 
+describe("docs page", () => {
+  test("the Scalar script is served by the Worker itself", async () => {
+    const { res, text } = await call({ path: "/scalar-standalone.js" })
+    assert.equal(res.status, 200)
+    assert.match(res.headers.get("content-type") || "", /javascript/)
+    assert.ok(text.length > 1000)
+  })
+})
+
 describe("docs grouping", () => {
   test("the docs group operations by the same categories the index uses", async () => {
     const { json: index } = await call({ path: "/v1" })

@@ -285,7 +285,10 @@ function build() {
     copyFileSync(scalarBundleSource, scalarBundleDest)
     console.log(`  scalar-standalone.js -> assets/scalar-standalone.js`)
   } else {
-    console.warn(`  WARNING: scalar standalone bundle not found at ${scalarBundleSource}`)
+    // The bundle is embedded in the Worker, so the build must always produce the file.
+    // Without the Scalar checkout (CI, fresh clones) a placeholder keeps the build working.
+    writeFileSync(scalarBundleDest, "/* Scalar bundle not built: the API docs page will not render. */\n")
+    console.warn(`  WARNING: scalar standalone bundle not found at ${scalarBundleSource}; wrote a placeholder`)
   }
 
   // Build combined spec for /docs (all APIs in one Scalar UI)

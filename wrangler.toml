@@ -6,6 +6,11 @@ compatibility_date = "2026-06-06"
 directory = "./assets"
 binding = "ASSETS"
 
+# Embed the Scalar docs bundle in the Worker as text, so it never depends on the asset store.
+[[rules]]
+type = "Text"
+globs = ["**/scalar-standalone.js"]
+
 [[d1_databases]]
 binding = "DB"
 database_name = "apis-meetgor-db"

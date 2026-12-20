@@ -3,6 +3,7 @@ import { problemResponse, readBytes } from "./lib/http"
 import { markDeprecated, serve } from "./lib/middleware"
 import { renderLanding } from "./landing"
 import { llmsText } from "./llms"
+import { SCALAR_JS } from "./lib/scalar"
 import { handleLegacy, legacySuccessor } from "./legacy"
 import { refreshNewsletter } from "./sources/newsletter"
 import { GROUPS, buildRouter } from "./v1"
@@ -43,6 +44,10 @@ export default {
   async fetch(request: Request, env: Env, exec: ExecutionContext): Promise<Response> {
     return serve(request, env, exec, async ctx => {
       const { pathname } = ctx.url
+
+      if (pathname === "/scalar-standalone.js") {
+        return new Response(SCALAR_JS, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=86400" } })
+      }
 
       if (pathname === "/llms.txt") {
         return new Response(llmsText(), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } })
