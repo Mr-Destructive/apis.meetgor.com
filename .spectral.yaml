@@ -13,5 +13,6 @@ overrides:
       - "specs/my.yaml"
       - "specs/flights.yaml"
       - "specs/tokenomics.yaml"
+      - "specs/v1/*.yaml"
     rules:
       oas3-schema: off

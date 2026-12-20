@@ -144,6 +144,22 @@ const cases = [
   { op: "getEssay", path: "/v1/essays/item", query: { path: "/nope/" }, status: 404 },
   { op: "getEssay", path: "/v1/essays/item", status: 422 },
 
+  // JSON Patch
+  { op: "getJsonPatchIndex", path: "/v1/json-patch", status: 200 },
+  { op: "applyJsonPatch", method: "POST", path: "/v1/json-patch/apply", body: { document: { a: 1, b: [1, 2] }, patch: [{ op: "add", path: "/b/-", value: 3 }, { op: "replace", path: "/a", value: 9 }] }, status: 200, check: ({ json }) => {
+    assert.deepEqual(json.document, { a: 9, b: [1, 2, 3] })
+    assert.equal(json.operations, 2)
+  } },
+  { op: "applyJsonPatch", method: "POST", path: "/v1/json-patch/apply", body: { document: { x: { a: 1 } }, patch: [{ op: "move", from: "/x/a", path: "/y" }, { op: "copy", from: "/y", path: "/z" }] }, status: 200, check: ({ json }) => {
+    assert.deepEqual(json.document, { x: {}, y: 1, z: 1 })
+  } },
+  { op: "applyJsonPatch", method: "POST", path: "/v1/json-patch/apply", body: { document: { a: 1 }, patch: [{ op: "test", path: "/a", value: 2 }] }, status: 422, check: ({ json }) => {
+    assert.equal(json.failed_operation, 0)
+  } },
+  { op: "applyJsonPatch", method: "POST", path: "/v1/json-patch/apply", body: { document: { a: [1] }, patch: [{ op: "add", path: "/a/5", value: 1 }] }, status: 422 },
+  { op: "applyJsonPatch", method: "POST", path: "/v1/json-patch/apply", body: { document: {}, patch: [{ op: "explode", path: "/a" }] }, status: 422 },
+  { op: "applyJsonPatch", method: "POST", path: "/v1/json-patch/apply", body: { patch: [] }, status: 422 },
+
   // Projects
   { op: "getProjectsIndex", path: "/v1/projects", status: 200 },
   { op: "listProjects", path: "/v1/projects/items", status: 200, check: ({ json }) => assert.ok(json.data.length >= 1) },
@@ -659,7 +675,7 @@ describe("docs grouping", () => {
     const labels = { me: "About me", blog: "Blog", products: "Products", data: "Data", play: "Play", tools: "Tools", projects: "Projects" }
     const groups = spec["x-tagGroups"] || []
     for (const [category, label] of Object.entries(labels)) {
-      const expected = index.groups.filter(g => g.category === category).map(g => g.id[0].toUpperCase() + g.id.slice(1)).sort()
+      const expected = index.groups.filter(g => g.category === category).map(g => g.id.split("-").map(part => part[0].toUpperCase() + part.slice(1)).join("")).sort()
       const group = groups.find(g => g.name === label)
       if (expected.length === 0) {
         assert.equal(group, undefined, `${label} has no groups, so it should not be listed`)

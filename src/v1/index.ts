@@ -10,10 +10,11 @@ import { mountMy, myGroup } from "./my"
 import { mountProjects, projectsGroup } from "./projects"
 import { dailyGroup, mountDaily } from "./daily"
 import { essaysGroup, mountEssays } from "./essays"
+import { jsonPatchGroup, mountJsonPatch } from "./json-patch"
 import { mountQuiz, quizGroup } from "./quiz"
 import { mountTokenomics, tokenomicsGroup } from "./tokenomics"
 
-export const GROUPS: GroupInfo[] = [myGroup, gamesGroup, quizGroup, llamalineGroup, docletGroup, flightsGroup, tokenomicsGroup, projectsGroup, dailyGroup, essaysGroup]
+export const GROUPS: GroupInfo[] = [myGroup, gamesGroup, quizGroup, llamalineGroup, docletGroup, flightsGroup, tokenomicsGroup, projectsGroup, dailyGroup, essaysGroup, jsonPatchGroup]
 
 function index(ctx: Ctx): Response {
   const want = ctx.url.searchParams.get("category")
@@ -91,5 +92,6 @@ export function buildRouter(): Router {
   mountProjects(r)
   mountDaily(r)
   mountEssays(r)
+  mountJsonPatch(r)
   return r
 }
