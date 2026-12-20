@@ -220,6 +220,7 @@ export async function purgeExpiredSessions(db: D1Database): Promise<void> {
 
 export const gamesGroup: GroupInfo = {
   id: "games",
+  category: "play",
   name: "Games",
   description: "Turn-based games as sessions: create a session, post moves, read the state.",
   resources: [

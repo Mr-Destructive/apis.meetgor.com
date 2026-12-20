@@ -1,26 +1,37 @@
-import { Router, json, notFound, type Ctx } from "../lib/http"
+import { HttpError, Router, json, notFound, type Ctx } from "../lib/http"
 import { PROBLEM_TYPES, problemUri } from "../lib/problems"
 import { scalarHtml } from "../openapi/docs"
-import { type GroupInfo } from "./common"
+import { CATEGORIES, type GroupInfo } from "./common"
 import { docletGroup, mountDoclet } from "./doclet"
 import { flightsGroup, mountFlights } from "./flights"
 import { gamesGroup, mountGames } from "./games"
 import { llamalineGroup, mountLlamaline } from "./llamaline"
 import { mountMy, myGroup } from "./my"
+import { mountProjects, projectsGroup } from "./projects"
+import { dailyGroup, mountDaily } from "./daily"
+import { essaysGroup, mountEssays } from "./essays"
+import { jsonPatchGroup, mountJsonPatch } from "./json-patch"
 import { mountQuiz, quizGroup } from "./quiz"
 import { mountTokenomics, tokenomicsGroup } from "./tokenomics"
 
-export const GROUPS: GroupInfo[] = [myGroup, gamesGroup, quizGroup, llamalineGroup, docletGroup, flightsGroup, tokenomicsGroup]
+export const GROUPS: GroupInfo[] = [myGroup, gamesGroup, quizGroup, llamalineGroup, docletGroup, flightsGroup, tokenomicsGroup, projectsGroup, dailyGroup, essaysGroup, jsonPatchGroup]
 
-function index(): Response {
+function index(ctx: Ctx): Response {
+  const want = ctx.url.searchParams.get("category")
+  if (want !== null && !Object.hasOwn(CATEGORIES, want)) {
+    throw new HttpError(422, "invalid-parameters", `category must be one of: ${Object.keys(CATEGORIES).join(", ")}.`, { errors: [{ name: "category", reason: "unknown category" }] })
+  }
+  const groups = GROUPS.filter(g => want === null || g.category === want)
   return json(
     {
       name: "apis.meetgor.com",
       version: "1",
       description: "Small public APIs by Meet Gor. No keys. JSON with snake_case fields, ISO 8601 dates, cursor pagination and RFC 9457 errors.",
-      groups: GROUPS.map(g => ({
+      categories: Object.entries(CATEGORIES).map(([id, description]) => ({ id, description, groups: GROUPS.filter(g => g.category === id).map(g => g.id) })),
+      groups: groups.map(g => ({
         id: g.id,
         name: g.name,
+        category: g.category,
         description: g.description,
         href: `/v1/${g.id}`,
         docs: `/v1/${g.id}/docs`,
@@ -78,5 +89,9 @@ export function buildRouter(): Router {
   mountDoclet(r)
   mountFlights(r)
   mountTokenomics(r)
+  mountProjects(r)
+  mountDaily(r)
+  mountEssays(r)
+  mountJsonPatch(r)
   return r
 }

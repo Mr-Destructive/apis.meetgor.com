@@ -230,6 +230,7 @@ function airports(ctx: Ctx): Response {
 
 export const flightsGroup: GroupInfo = {
   id: "flights",
+  category: "data",
   name: "Flight Observatory",
   description: "Aircraft positions from the latest OpenSky snapshot, filterable by area, airline and flight state.",
   resources: [

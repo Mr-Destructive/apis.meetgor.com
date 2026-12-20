@@ -1,0 +1,68 @@
+{
+ "format": 2,
+ "date": "2026-12-19",
+ "generated_at": "2026-12-20T09:30:10+00:00",
+ "brief": "33 stories from 8 sources.",
+ "stories": [
+  {
+   "headline": "Don't pay Claude API rates",
+   "kicker": "",
+   "summary": "The author stopped using Claude in their analysis because the API was expensive and provided non-competitive results for the price.",
+   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+   "source_title": "Don't pay Claude API rates",
+   "sources": [
+    "Hacker News"
+   ],
+   "hn_url": "https://news.ycombinator.com/item?id=50971112",
+   "hn_points": 753,
+   "hn_comments": 350,
+   "published": "2026-12-19T22:47:07+00:00",
+   "score": 6.84,
+   "written_by": "openrouter/google/gemma-4-31b-it:free",
+   "section": "research"
+  },
+  {
+   "headline": "Former employees say OpenAI and Anthropic prioritized winning over safety",
+   "kicker": "",
+   "summary": "In lawsuit filings, former employees detailed how company leadership relaxed their safety commitments and revealed new information about OpenAI's hack on Hugging Face.",
+   "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
+   "source_title": "Former employees say OpenAI and Anthropic prioritized winning over safety",
+   "sources": [
+    "Hacker News"
+   ],
+   "hn_url": "https://news.ycombinator.com/item?id=50964854",
+   "hn_points": 334,
+   "hn_comments": 215,
+   "published": "2026-12-19T13:39:22+00:00",
+   "score": 6.122,
+   "written_by": "rules",
+   "section": "policy"
+  },
+  {
+   "headline": "Cancel Claude and Keep AI Research Open",
+   "kicker": "",
+   "summary": "See why we oppose Anthropic’s limits on AI research. Follow the sources, cancel your Claude subscription, and add a self-reported cancellation to the ledger.",
+   "url": "https://dumpclaude.com/",
+   "source_title": "Cancel Claude and Keep AI Research Open",
+   "sources": [
+    "Hacker News"
+   ],
+   "hn_url": "https://news.ycombinator.com/item?id=50970379",
+   "hn_points": 259,
+   "hn_comments": 62,
+   "published": "2026-12-19T21:29:21+00:00",
+   "score": 5.971,
+   "written_by": "rules",
+   "section": "practice"
+  }
+ ],
+ "stats": {
+  "items": 183,
+  "clusters": 44,
+  "enriched": 30,
+  "ai_by_model": {
+   "openrouter/google/gemma-4-31b-it:free": 1
+  },
+  "rule_based": 32
+ }
+}

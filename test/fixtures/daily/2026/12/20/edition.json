@@ -1,0 +1,578 @@
+{
+ "format": 2,
+ "date": "2026-12-20",
+ "generated_at": "2026-12-20T09:30:10+00:00",
+ "brief": "33 stories from 8 sources.",
+ "stories": [
+  {
+   "headline": "Don't pay Claude API rates",
+   "kicker": "",
+   "summary": "The author stopped using Claude in their analysis because the API was expensive and provided non-competitive results for the price.",
+   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+   "source_title": "Don't pay Claude API rates",
+   "sources": [
+    "Hacker News"
+   ],
+   "hn_url": "https://news.ycombinator.com/item?id=50971112",
+   "hn_points": 753,
+   "hn_comments": 350,
+   "published": "2026-12-19T22:47:07+00:00",
+   "score": 6.84,
+   "written_by": "openrouter/google/gemma-4-31b-it:free",
+   "section": "research"
+  },
+  {
+   "headline": "Former employees say OpenAI and Anthropic prioritized winning over safety",
+   "kicker": "",
+   "summary": "In lawsuit filings, former employees detailed how company leadership relaxed their safety commitments and revealed new information about OpenAI's hack on Hugging Face.",
+   "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
+   "source_title": "Former employees say OpenAI and Anthropic prioritized winning over safety",
+   "sources": [
+    "Hacker News"
+   ],
+   "hn_url": "https://news.ycombinator.com/item?id=50964854",
+   "hn_points": 334,
+   "hn_comments": 215,
+   "published": "2026-12-19T13:39:22+00:00",
+   "score": 6.122,
+   "written_by": "rules",
+   "section": "policy"
+  },
+  {
+   "headline": "Cancel Claude and Keep AI Research Open",
+   "kicker": "",
+   "summary": "See why we oppose Anthropic’s limits on AI research. Follow the sources, cancel your Claude subscription, and add a self-reported cancellation to the ledger.",
+   "url": "https://dumpclaude.com/",
+   "source_title": "Cancel Claude and Keep AI Research Open",
+   "sources": [
+    "Hacker News"
+   ],
+   "hn_url": "https://news.ycombinator.com/item?id=50970379",
+   "hn_points": 259,
+   "hn_comments": 62,
+   "published": "2026-12-19T21:29:21+00:00",
+   "score": 5.971,
+   "written_by": "rules",
+   "section": "practice"
+  },
+  {
+   "headline": "Anthropic is becoming one of the greatest threats to scientific freedom",
+   "kicker": "",
+   "summary": "",
+   "url": "https://twitter.com/mark_k/status/2134189805395120497",
+   "source_title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+   "sources": [
+    "Hacker News"
+   ],
+   "hn_url": "https://news.ycombinator.com/item?id=50965083",
+   "hn_points": 2406,
+   "hn_comments": 813,
+   "published": "2026-12-19T14:06:24+00:00",
+   "score": 6.769,
+   "written_by": "rules",
+   "section": "practice"
+  },
+  {
+   "headline": "MIT + NO CLAUDE License (MITNC-1.0)",
+   "kicker": "",
+   "summary": "",
+   "url": "https://github.com/the-shop/mitnc",
+   "source_title": "MIT + NO CLAUDE License (MITNC-1.0)",
+   "sources": [
+    "Hacker News"
+   ],
+   "hn_url": "https://news.ycombinator.com/item?id=50966598",
+   "hn_points": 1894,
+   "hn_comments": 446,
+   "published": "2026-12-19T16:14:51+00:00",
+   "score": 6.736,
+   "written_by": "rules",
+   "section": "policy"
+  },
+  {
+   "headline": "Google releases an open-source tool that reduces coding agent token usage",
+   "kicker": "",
+   "summary": "SpannerCG is an open-source code-graph indexer and MCP tool for Spanner that allows AI coding agents to use fewer tokens and make fewer tool calls.",
+   "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+   "source_title": "Google releases an open-source tool that reduces coding agent token usage",
+   "sources": [
+    "Hacker News"
+   ],
+   "hn_url": "https://news.ycombinator.com/item?id=50967147",
+   "hn_points": 104,
+   "hn_comments": 30,
+   "published": "2026-12-19T16:58:16+00:00",
+   "score": 5.233,
+   "written_by": "rules",
+   "section": "releases"
+  },
+  {
+   "headline": "SSHush: a policy-aware SSH agent",
+   "kicker": "",
+   "summary": "An SSH agent for macOS that shows who is asking for your keys, AI coding agents included. Touch ID approval once per session, keys protected by the Secure Enclave or a YubiKey.",
+   "url": "https://sshu.sh/",
+   "source_title": "SSHush – a policy-aware SSH agent",
+   "sources": [
+    "Hacker News"
+   ],
+   "hn_url": "https://news.ycombinator.com/item?id=50970919",
+   "hn_points": 72,
+   "hn_comments": 21,
+   "published": "2026-12-19T22:27:57+00:00",
+   "score": 5.082,
+   "written_by": "rules",
+   "section": "practice"
+  },
+  {
+   "headline": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks",
+   "kicker": "",
+   "summary": "Chicane uses decoys to slow down AI-powered attacks on websites and APIs. See what agents try to read or change with Manifold’s free, open-source tool.",
+   "url": "https://www.manifold.security/blog/chicane-open-source-web-decoy",
+   "source_title": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks",
+   "sources": [
+    "Hacker News"
+   ],
+   "hn_url": "https://news.ycombinator.com/item?id=50967788",
+   "hn_points": 82,
+   "hn_comments": 8,
+   "published": "2026-12-19T17:41:33+00:00",
+   "score": 4.944,
+   "written_by": "rules",
+   "section": "releases"
+  },
+  {
+   "headline": "Linux in the Land of LLMs",
+   "kicker": "VIDEO",
+   "summary": "Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.",
+   "url": "https://www.youtube.com/watch?v=YGoV73qx12c",
+   "source_title": "Linux in the Land of LLMs [video]",
+   "sources": [
+    "Hacker News"
+   ],
+   "hn_url": "https://news.ycombinator.com/item?id=50966500",
+   "hn_points": 80,
+   "hn_comments": 11,
+   "published": "2026-12-19T16:08:32+00:00",
+   "score": 4.934,
+   "written_by": "rules",
+   "section": "practice"
+  },
+  {
+   "headline": "Claudnt: A chatbot that refuses every request",
+   "kicker": "",
+   "summary": "",
+   "url": "https://www.daniellitt.com/research-preview/",
+   "source_title": "Claudnt: A chatbot that refuses every request",
+   "sources": [
+    "Hacker News"
+   ],
+   "hn_url": "https://news.ycombinator.com/item?id=50972693",
+   "hn_points": 290,
+   "hn_comments": 56,
+   "published": "2026-12-20T02:16:33+00:00",
+   "score": 5.826,
+   "written_by": "rules",
+   "section": "practice"
+  },
+  {
+   "headline": "ML News: Hacker News for machine learning related content",
+   "kicker": "Show HN",
+   "summary": "I'm learning ML at the moment + having fun creating \"news\" sites where agents can do content discovery (see https://tradernews.fyi and https://venturenews.fyi). ML News (https://mlnews.fyi/) is for ML. Every day it finds interesting ML papers, opinion articles, educational articles + YT videos and podcasts.",
+   "url": "https://mlnews.fyi/",
+   "source_title": "Show HN: ML News – Hacker News for machine learning related content",
+   "sources": [
+    "Hacker News"
+   ],
+   "hn_url": "https://news.ycombinator.com/item?id=50962553",
+   "hn_points": 33,
+   "hn_comments": 26,
+   "published": "2026-12-19T07:25:36+00:00",
+   "score": 4.33,
+   "written_by": "rules",
+   "section": "research"
+  },
+  {
+   "headline": "Running Qwen4-35B-A3B on a 12 GB GPU with full coding quality",
+   "kicker": "",
+   "summary": "An 18.6 GB model on a 12 GB GPU? Here’s how Junie Local uses expert caching to run Qwen4-35B-A3B at up to 167 tokens/s on an RTX 4070 SUPER.",
+   "url": "https://blog.jetbrains.com/junie/2026/12/qwen4-35b-junie-local/",
+   "source_title": "Running Qwen4-35B-A3B on a 12 GB GPU with full coding quality",
+   "sources": [
+    "Hacker News"
+   ],
+   "hn_url": "https://news.ycombinator.com/item?id=50964502",
+   "hn_points": 37,
+   "hn_comments": 5,
+   "published": "2026-12-19T12:49:47+00:00",
+   "score": 4.315,
+   "written_by": "rules",
+   "section": "releases"
+  },
+  {
+   "headline": "Don't let Anthropic's fear drive us into a government-enforced AI oligopoly",
+   "kicker": "",
+   "summary": "Yesterday Anthropic co-founder Sam McCandlish announced that starting with the next version of Opus, Anthropic will block people from using it to do LLM pretraining research.",
+   "url": "https://jacob.gold/posts/dont-let-fear-drive-us-into-a-government-enforced-ai-oligopoly/",
+   "source_title": "Don't let Anthropic's fear drive us into a government-enforced AI oligopoly",
+   "sources": [
+    "Hacker News"
+   ],
+   "hn_url": "https://news.ycombinator.com/item?id=50970628",
+   "hn_points": 22,
+   "hn_comments": 1,
+   "published": "2026-12-19T21:58:28+00:00",
+   "score": 4.057,
+   "written_by": "rules",
+   "section": "policy"
+  },
+  {
+   "headline": "Claude Conjectures copies unpublished results, and presents them as its own",
+   "kicker": "",
+   "summary": "",
+   "url": "https://twitter.com/Jwestrob/status/2133940936669581496",
+   "source_title": "Claude Conjectures copies unpublished results, and presents them as its own",
+   "sources": [
+    "Hacker News"
+   ],
+   "hn_url": "https://news.ycombinator.com/item?id=50964415",
+   "hn_points": 89,
+   "hn_comments": 15,
+   "published": "2026-12-19T12:36:06+00:00",
+   "score": 4.962,
+   "written_by": "rules",
+   "section": "practice"
+  },
+  {
+   "headline": "Young people fear AI taking their jobs. Mounting evidence suggests they're right",
+   "kicker": "",
+   "summary": "",
+   "url": "https://www.reuters.com/business/world-at-work/young-people-fear-ai-is-taking-their-jobs-mounting-evidence-suggests-theyre-2026-12-19/",
+   "source_title": "Young people fear AI taking their jobs. Mounting evidence suggests they're right",
+   "sources": [
+    "Hacker News"
+   ],
+   "hn_url": "https://news.ycombinator.com/item?id=50969502",
+   "hn_points": 65,
+   "hn_comments": 22,
+   "published": "2026-12-19T20:04:52+00:00",
+   "score": 4.676,
+   "written_by": "rules",
+   "section": "practice"
+  },
+  {
+   "headline": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
+   "kicker": "",
+   "summary": "An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system has left his colleagues “confused and frustrated.”",
+   "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+   "source_title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
+   "sources": [
+    "TechCrunch"
+   ],
+   "hn_url": "",
+   "hn_points": 0,
+   "hn_comments": 0,
+   "published": "2026-12-19T20:43:28+00:00",
+   "score": 3.534,
+   "written_by": "rules",
+   "section": "practice"
+  },
+  {
+   "headline": "Is Anthropic restricting AI research for safety: or to ‘kneecap’ its competitors?",
+   "kicker": "",
+   "summary": "When Anthropic co-founder Sam McCandlish announced new restrictions Friday around how the company’s models can be used for AI research, he wrote, “We expect this approach to be unpopular.”",
+   "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+   "source_title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
+   "sources": [
+    "TechCrunch"
+   ],
+   "hn_url": "",
+   "hn_points": 0,
+   "hn_comments": 0,
+   "published": "2026-12-19T20:05:57+00:00",
+   "score": 3.521,
+   "written_by": "rules",
+   "section": "policy"
+  },
+  {
+   "headline": "The year AI got better, and the backlash got worse",
+   "kicker": "",
+   "summary": "Today, Verge senior AI reporter Hayden Field is back for our end-of-year AI review, where we dig into your questions about AI and how we cover it. And we had a lot to cover.",
+   "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+   "source_title": "The year AI got better, and the backlash got worse",
+   "sources": [
+    "The Verge"
+   ],
+   "hn_url": "",
+   "hn_points": 0,
+   "hn_comments": 0,
+   "published": "2026-12-19T15:00:00+00:00",
+   "score": 3.415,
+   "written_by": "rules",
+   "section": "practice"
+  },
+  {
+   "headline": "Of course AI can’t make GTA VI",
+   "kicker": "",
+   "summary": "The biggest and most influential piece of culture from this year is notable in large part because it was made by people.",
+   "url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
+   "source_title": "Of course AI can’t make GTA VI",
+   "sources": [
+    "The Verge"
+   ],
+   "hn_url": "",
+   "hn_points": 0,
+   "hn_comments": 0,
+   "published": "2026-12-19T14:00:00+00:00",
+   "score": 3.394,
+   "written_by": "rules",
+   "section": "releases"
+  },
+  {
+   "headline": "Our favorite Installer things of 2026",
+   "kicker": "",
+   "summary": "Hi, friends! Welcome to Installer No. 156, your guide to the best and Verge-iest stuff in the world. (If you're new here, welcome, stay warm, and also you can read all the old editions at the Installer homepage.)",
+   "url": "https://www.theverge.com/tech/1059462/best-things-installer-2026",
+   "source_title": "Our favorite Installer things of 2026",
+   "sources": [
+    "The Verge"
+   ],
+   "hn_url": "",
+   "hn_points": 0,
+   "hn_comments": 0,
+   "published": "2026-12-19T13:00:00+00:00",
+   "score": 3.373,
+   "written_by": "rules",
+   "section": "practice"
+  },
+  {
+   "headline": "\"Using AI is mandatory. Refusing has consequences\". Paradox employees speak out",
+   "kicker": "",
+   "summary": "",
+   "url": "https://www.verticalslice.news/using-ai-is-mandatory-refusing-has-consequences-exasperated-employees-speak-out-after-paradox-finally-shows-its-hand/",
+   "source_title": "\"Using AI is mandatory. Refusing has consequences\". Paradox employees speak out",
+   "sources": [
+    "Hacker News"
+   ],
+   "hn_url": "https://news.ycombinator.com/item?id=50949692",
+   "hn_points": 49,
+   "hn_comments": 43,
+   "published": "2026-12-18T10:52:02+00:00",
+   "score": 4.2,
+   "written_by": "rules",
+   "section": "practice"
+  },
+  {
+   "headline": "A live map of what your agents are doing",
+   "kicker": "Show HN",
+   "summary": "",
+   "url": "https://github.com/ktataa/patchbay",
+   "source_title": "Show HN: A live map of what your agents are doing",
+   "sources": [
+    "Hacker News"
+   ],
+   "hn_url": "https://news.ycombinator.com/item?id=50964416",
+   "hn_points": 26,
+   "hn_comments": 8,
+   "published": "2026-12-19T12:36:07+00:00",
+   "score": 4.155,
+   "written_by": "rules",
+   "section": "practice"
+  },
+  {
+   "headline": "US retail investors' exposure to AI stocks grows to more than a third",
+   "kicker": "",
+   "summary": "",
+   "url": "https://www.ft.com/content/c089cba1-d02f-4198-b13a-80534995808b",
+   "source_title": "US retail investors' exposure to AI stocks grows to more than a third",
+   "sources": [
+    "Hacker News"
+   ],
+   "hn_url": "https://news.ycombinator.com/item?id=50968446",
+   "hn_points": 23,
+   "hn_comments": 9,
+   "published": "2026-12-19T18:37:48+00:00",
+   "score": 3.923,
+   "written_by": "rules",
+   "section": "business"
+  },
+  {
+   "headline": "Celebrities Aren’t the Worst Part of the Border Control Data Exposures",
+   "kicker": "",
+   "summary": "Since WIRED revealed the widespread travel-data exposures, multiple countries have opened investigations into the flaws. But affected individuals haven’t been notified about possible privacy risks.",
+   "url": "https://www.wired.com/story/kernel-panic-border-control-data-exposures-fallout/",
+   "source_title": "Celebrities Aren’t the Worst Part of the Border Control Data Exposures",
+   "sources": [
+    "Wired"
+   ],
+   "hn_url": "",
+   "hn_points": 0,
+   "hn_comments": 0,
+   "published": "2026-12-19T13:00:00+00:00",
+   "score": 2.873,
+   "written_by": "rules",
+   "section": "policy"
+  },
+  {
+   "headline": "The ‘Dune’ Universe Hates AI Weapons. We All Should",
+   "kicker": "",
+   "summary": "Frank Herbert’s Dune novels take place in a universe where “thinking machines” are banned. Maybe 21st-century humans should pay attention.",
+   "url": "https://www.wired.com/story/dune-ai-weapons-warfare/",
+   "source_title": "The ‘Dune’ Universe Hates AI Weapons. We All Should",
+   "sources": [
+    "Wired"
+   ],
+   "hn_url": "",
+   "hn_points": 0,
+   "hn_comments": 0,
+   "published": "2026-12-19T11:00:00+00:00",
+   "score": 2.831,
+   "written_by": "rules",
+   "section": "policy"
+  },
+  {
+   "headline": "Why Europe’s search data sharing mandate puts users’ privacy at risk",
+   "kicker": "",
+   "summary": "Alessandro Epasto, Principal Research Scientist, and Kareem Amin, Senior Staff Research Scientist, Google Research Our evaluation of the European Commission’s search data sharing mandate shows that it exposes millions of users in Europe to severe privacy risks, particularly given the abilities of modern AI tools.",
+   "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/",
+   "source_title": "Why Europe’s search data sharing mandate puts users’ privacy at risk",
+   "sources": [
+    "Google Research"
+   ],
+   "hn_url": "",
+   "hn_points": 0,
+   "hn_comments": 0,
+   "published": "2026-12-18T22:05:00+00:00",
+   "score": 2.562,
+   "written_by": "rules",
+   "section": "policy"
+  },
+  {
+   "headline": "Mathematical proof discovery with Gemini",
+   "kicker": "",
+   "summary": "As AI plays a growing role in mathematical research, increasingly contributing to open problems across the field, we share several recent milestones across number theory, algorithmic economics, game theory, learning theory, combinatorics, and complexity.",
+   "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
+   "source_title": "Mathematical proof discovery with Gemini",
+   "sources": [
+    "Google Research"
+   ],
+   "hn_url": "",
+   "hn_points": 0,
+   "hn_comments": 0,
+   "published": "2026-12-18T19:40:00+00:00",
+   "score": 2.512,
+   "written_by": "rules",
+   "section": "research"
+  },
+  {
+   "headline": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
+   "kicker": "",
+   "summary": "We introduce Model Specializer, an experimental autonomous agent research system that enables domain experts to adapt LLMs on their own data through automated data checks, prompt optimization, and fine-tuning.",
+   "url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
+   "source_title": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
+   "sources": [
+    "Google Research"
+   ],
+   "hn_url": "",
+   "hn_points": 0,
+   "hn_comments": 0,
+   "published": "2026-12-18T16:53:57+00:00",
+   "score": 2.454,
+   "written_by": "rules",
+   "section": "policy"
+  },
+  {
+   "headline": "Drone swarm talks like dolphins to hide military comms while hunting subs",
+   "kicker": "",
+   "summary": "",
+   "url": "https://arstechnica.com/ai/2026/12/drone-swarm-talks-like-dolphins-to-hide-military-comms-while-hunting-subs/",
+   "source_title": "Drone swarm talks like dolphins to hide military comms while hunting subs",
+   "sources": [
+    "Ars Technica"
+   ],
+   "hn_url": "",
+   "hn_points": 0,
+   "hn_comments": 0,
+   "published": "2026-12-18T17:59:32+00:00",
+   "score": 2.977,
+   "written_by": "rules",
+   "section": "policy"
+  },
+  {
+   "headline": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
+   "kicker": "",
+   "summary": "An optimization in vLLM, SGLang, or NVIDIA TensorRT-LLM can help the same GPUs generate more tokens per second.",
+   "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+   "source_title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
+   "sources": [
+    "NVIDIA Developer"
+   ],
+   "hn_url": "",
+   "hn_points": 0,
+   "hn_comments": 0,
+   "published": "2026-12-18T17:00:00+00:00",
+   "score": 1.656,
+   "written_by": "rules",
+   "section": "infra"
+  },
+  {
+   "headline": "Introducing GLM 5.4 on Amazon Bedrock",
+   "kicker": "",
+   "summary": "GLM 5.4, the latest flagship model from Z.ai, is now available on Amazon Bedrock. In this post, we show you how to try it on the Amazon Bedrock console, call it through APIs from Python, and connect it to OpenCode for AI-assisted coding.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
+   "source_title": "Introducing GLM 5.4 on Amazon Bedrock",
+   "sources": [
+    "AWS Machine Learning"
+   ],
+   "hn_url": "",
+   "hn_points": 0,
+   "hn_comments": 0,
+   "published": "2026-12-18T19:10:24+00:00",
+   "score": 1.502,
+   "written_by": "rules",
+   "section": "releases"
+  },
+  {
+   "headline": "Set numeric targets in Amazon SageMaker AI inference recommendations",
+   "kicker": "",
+   "summary": "Amazon SageMaker AI inference recommendations now support numeric performance targets.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+   "source_title": "Set numeric targets in Amazon SageMaker AI inference recommendations",
+   "sources": [
+    "AWS Machine Learning"
+   ],
+   "hn_url": "",
+   "hn_points": 0,
+   "hn_comments": 0,
+   "published": "2026-12-18T18:44:55+00:00",
+   "score": 1.493,
+   "written_by": "rules",
+   "section": "infra"
+  },
+  {
+   "headline": "Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore",
+   "kicker": "",
+   "summary": "AI agents choose their execution paths at runtime, which makes their costs hard to predict.",
+   "url": "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/",
+   "source_title": "Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore",
+   "sources": [
+    "AWS Machine Learning"
+   ],
+   "hn_url": "",
+   "hn_points": 0,
+   "hn_comments": 0,
+   "published": "2026-12-18T18:17:12+00:00",
+   "score": 1.483,
+   "written_by": "rules",
+   "section": "practice"
+  }
+ ],
+ "stats": {
+  "items": 183,
+  "clusters": 44,
+  "enriched": 30,
+  "ai_by_model": {
+   "openrouter/google/gemma-4-31b-it:free": 1
+  },
+  "rule_based": 32
+ }
+}

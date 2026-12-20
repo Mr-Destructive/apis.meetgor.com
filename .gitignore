@@ -10,3 +10,8 @@ assets/
 
 # Scalar fork (QUERY support) is a separate checkout; build-specs copies its bundle
 /scalar
+
+# Generated for /v1/daily/editions/latest (see test/api.test.mjs)
+test/fixtures/daily/*/*/*/edition.json
+!test/fixtures/daily/2026/12/19/edition.json
+!test/fixtures/daily/2026/12/20/edition.json

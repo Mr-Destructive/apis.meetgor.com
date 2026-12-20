@@ -109,7 +109,7 @@ components:
     Problem:
       type: object
       description: RFC 9457 problem details. type resolves to a description under /problems/.
-      required: [type, title, status, detail]
+      required: [type, title, status, detail, code, retryable, next_step]
       properties:
         type: { type: string, format: uri, example: "https://apis.meetgor.com/problems/not-found" }
         title: { type: string }
@@ -117,6 +117,9 @@ components:
         detail: { type: string }
         instance: { type: string }
         request_id: { type: string }
+        code: { type: string, description: "Stable machine-readable problem code, the same as the last segment of type." }
+        retryable: { type: boolean, description: "True when the same request may succeed if sent again later." }
+        next_step: { type: string, description: "What the client should do next." }
         errors:
           type: array
           items: { $ref: "#/components/schemas/FieldError" }
@@ -145,10 +148,11 @@ components:
         next_cursor: { type: [string, "null"], description: Pass as cursor for the next page. null on the last page. }
     GroupIndex:
       type: object
-      required: [id, name, description, resources, links]
+      required: [id, name, category, description, resources, links]
       properties:
         id: { type: string }
         name: { type: string }
+        category: { type: string, description: "The category this group is listed under." }
         description: { type: string }
         resources:
           type: array

@@ -6,10 +6,24 @@ export interface ResourceLink {
   description: string
 }
 
+// Categories group the API for people and tools: the index filters on them and
+// the docs group operations under them. A group belongs to exactly one.
+export const CATEGORIES = {
+  me: "About me: profile, links, newsletter, books",
+  blog: "Writing: essays and long-form posts",
+  products: "Standalone products with their own data",
+  data: "Live data feeds and calculators",
+  play: "Games, quizzes and drills",
+  tools: "Stateless utilities that transform what you send",
+  projects: "A registry of everything built, with status and links",
+} as const
+export type Category = keyof typeof CATEGORIES
+
 export interface GroupInfo {
   id: string
   name: string
   description: string
+  category: Category
   resources: ResourceLink[]
 }
 

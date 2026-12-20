@@ -6,6 +6,8 @@ export interface Env {
   LINKS_RSS_URL?: string
   NEWSLETTER_RSS_URL?: string
   FLIGHTS_DATA_URL?: string
+  DAILY_TOKEN_URL?: string
+  ESSAYS_FEED_URL?: string
   GOODREADS_PROFILE_URL?: string
   GOODREADS_UPDATES_URL?: string
   // Bearer token for POST /v1/my/newsletter/refresh. Unset disables the endpoint.
@@ -24,6 +26,8 @@ export function upstreams(env: Partial<Env>) {
     newsletterRss: env.NEWSLETTER_RSS_URL || "https://www.meetgor.com/type/newsletter/rss.xml",
     goodreadsProfile: env.GOODREADS_PROFILE_URL || "https://www.goodreads.com/user/show/82596574-meet",
     goodreadsUpdates: env.GOODREADS_UPDATES_URL || "https://www.goodreads.com/user/delayable_user_show/82596574",
+    essaysFeed: env.ESSAYS_FEED_URL || "https://mythstomeaning.meetgor.com/index.xml",
+    dailyToken: env.DAILY_TOKEN_URL || "https://dev.meetgor.com/daily-token/archive",
     flights: env.FLIGHTS_DATA_URL || "https://raw.githubusercontent.com/mr-destructive/flight-observatory/main/dashboard/data/latest.json",
   }
 }

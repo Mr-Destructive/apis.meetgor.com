@@ -192,6 +192,7 @@ function getEvent(ctx: Ctx): Response {
 
 export const llamalineGroup: GroupInfo = {
   id: "llamaline",
+  category: "data",
   name: "Llamaline",
   description: "A timeline of AI model providers, models and releases.",
   resources: [

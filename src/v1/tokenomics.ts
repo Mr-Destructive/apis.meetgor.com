@@ -358,6 +358,7 @@ function toUrl(ctx: Ctx, flat: Record<string, string | number | boolean | undefi
 
 export const tokenomicsGroup: GroupInfo = {
   id: "tokenomics",
+  category: "data",
   name: "Tokenomics",
   description: "LLM pricing per provider and model, with cost estimates and comparisons.",
   resources: [

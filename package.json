@@ -7,12 +7,13 @@
     "dev": "npm run build:specs && wrangler dev",
     "deploy": "npm run build:specs && wrangler deploy && node scripts/verify-deploy.mjs",
     "typecheck": "tsc --noEmit",
-    "lint:specs": "npx @stoplight/spectral-cli lint specs/*.yaml --fail-severity=warn",
+    "lint:specs": "spectral lint \"specs/*.yaml\" --fail-severity=warn && spectral lint \"specs/v1/*.yaml\" --fail-severity=error",
     "test": "npm run build:specs && node --test --test-reporter=dot test/",
     "verify:deploy": "node scripts/verify-deploy.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250214.0",
+    "@stoplight/spectral-cli": "^6.17.1",
     "js-yaml": "^4.2.0",
     "typescript": "^5.7.0",
     "wrangler": "^4.173.1"

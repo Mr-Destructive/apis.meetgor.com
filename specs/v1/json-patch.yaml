@@ -1,0 +1,78 @@
+openapi: "3.1.0"
+info:
+  title: JSON Patch API
+  version: "1"
+  description: |
+    Apply an RFC 6902 JSON Patch to a document. The document is copied, patched, and
+    returned; nothing is stored. A failed test or an out-of-range index is a 422 that
+    names the operation that failed.
+tags:
+  - name: JsonPatch
+paths:
+  /v1/json-patch:
+    get:
+      operationId: getJsonPatchIndex
+      summary: Group index
+      description: The resources in the JSON Patch group, with the link to each.
+      tags: [JsonPatch]
+      responses:
+        "200":
+          description: Resources in this group.
+          content:
+            application/json:
+              schema: { $ref: "./components.yaml#/components/schemas/GroupIndex" }
+  /v1/json-patch/apply:
+    post:
+      operationId: applyJsonPatch
+      summary: Apply a patch
+      description: Send the document and the operations. Supported operations are add, remove, replace, move, copy and test.
+      tags: [JsonPatch]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ApplyRequest" }
+      responses:
+        "200":
+          description: The patched document.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ApplyResponse" }
+        "415":
+          description: The body is not JSON.
+          content:
+            application/problem+json:
+              schema: { $ref: "./components.yaml#/components/schemas/Problem" }
+        "422":
+          description: The patch is invalid, or an operation could not be applied. failed_operation gives the index of the operation that failed.
+          content:
+            application/problem+json:
+              schema:
+                allOf:
+                  - $ref: "./components.yaml#/components/schemas/Problem"
+                  - type: object
+                    properties:
+                      failed_operation: { type: integer, description: "Index of the operation that failed." }
+components:
+  schemas:
+    ApplyRequest:
+      type: object
+      required: [document, patch]
+      properties:
+        document: { description: "Any JSON value: an object, array, string, number, boolean or null.", additionalProperties: true }
+        patch:
+          type: array
+          items:
+            type: object
+            required: [op, path]
+            properties:
+              op: { type: string, enum: [add, remove, replace, move, copy, test] }
+              path: { type: string, description: "A JSON Pointer, such as /items/0/name.", example: /name }
+              value: { description: "The value for add, replace and test." }
+              from: { type: string, description: "The source pointer for move and copy." }
+    ApplyResponse:
+      type: object
+      required: [document, operations]
+      properties:
+        document: { description: "The patched document: any JSON value.", additionalProperties: true }
+        operations: { type: integer, description: "How many operations were applied." }

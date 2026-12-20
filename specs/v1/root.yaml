@@ -11,6 +11,13 @@ paths:
       operationId: getIndex
       summary: List API groups
       tags: [Index]
+      parameters:
+        - name: category
+          in: query
+          required: false
+          description: Only groups in this category. Omit for all.
+          schema: { type: string, enum: [me, blog, products, data, play, tools, projects] }
+          example: play
       responses:
         "200":
           description: Groups with their docs and OpenAPI links.
@@ -19,6 +26,11 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Index" }
+        "422":
+          description: A query parameter is not allowed.
+          content:
+            application/problem+json:
+              schema: { $ref: "./components.yaml#/components/schemas/Problem" }
   /problems:
     get:
       operationId: listProblemTypes
@@ -55,19 +67,30 @@ components:
   schemas:
     Index:
       type: object
-      required: [name, version, description, groups, links]
+      required: [name, version, description, categories, groups, links]
       properties:
         name: { type: string }
         version: { type: string }
         description: { type: string }
+        categories:
+          type: array
+          description: Every category, whether or not it has groups yet.
+          items:
+            type: object
+            required: [id, description, groups]
+            properties:
+              id: { type: string }
+              description: { type: string }
+              groups: { type: array, items: { type: string } }
         groups:
           type: array
           items:
             type: object
-            required: [id, name, description, href, docs, openapi]
+            required: [id, name, category, description, href, docs, openapi]
             properties:
               id: { type: string }
               name: { type: string }
+              category: { type: string }
               description: { type: string }
               href: { type: string }
               docs: { type: string }

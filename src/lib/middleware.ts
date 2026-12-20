@@ -11,9 +11,11 @@ const CORS_HEADERS: Record<string, string> = {
     "ETag, Link, Location, Content-Location, Accept-Query, Allow, Retry-After, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, X-Request-Id, Deprecation",
 }
 
+const UNTRUSTED_PATH = /^\/(v1\/)?(my\/(blogs|links|thoughts|newsletter|books)|flights|tokenomics\/models|daily)(\/|$|\?)/
+
 const PREFLIGHT_HEADERS: Record<string, string> = {
-  // QUERY is not CORS-safelisted, so browsers preflight it; list it explicitly.
-  "access-control-allow-methods": "GET, HEAD, POST, DELETE, QUERY, OPTIONS",
+  // Allowed methods are not listed here: a preflight answers with the route's own
+  // Allow header, so each route advertises only what it supports.
   "access-control-allow-headers": "Content-Type, Authorization, If-None-Match, If-Match, X-Request-Id",
   "access-control-max-age": "86400",
 }
@@ -120,8 +122,20 @@ export async function serve(req: Request, env: Env, exec: ExecutionContext | und
 
   res.headers.set("x-request-id", requestId)
   for (const [k, v] of Object.entries(CORS_HEADERS)) res.headers.set(k, v)
+  res.headers.set("x-content-type-options", "nosniff")
+  // Text written by third parties (posts, reviews, feed items) is data, not instructions.
+  if (UNTRUSTED_PATH.test(ctx.url.pathname) && res.status === 200 && (res.headers.get("content-type") || "").startsWith("application/json")) {
+    res.headers.set("content-trust", "untrusted")
+  }
+  // The root answers HTML or JSON depending on Accept, so shared caches must key on it.
+  if (ctx.url.pathname === "/") {
+    const vary = res.headers.get("vary")
+    if (!vary || !/accept/i.test(vary)) res.headers.set("vary", vary ? `${vary}, Accept` : "Accept")
+  }
   if (req.method === "OPTIONS") {
     for (const [k, v] of Object.entries(PREFLIGHT_HEADERS)) res.headers.set(k, v)
+    const allow = res.headers.get("allow")
+    if (allow) res.headers.set("access-control-allow-methods", allow)
   }
   res.headers.set("ratelimit-limit", String(rl.limit))
   res.headers.set("ratelimit-remaining", String(rl.remaining))

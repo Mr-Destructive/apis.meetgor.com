@@ -1,0 +1,94 @@
+openapi: "3.1.0"
+info:
+  title: Essays API
+  version: "1"
+  description: |
+    Essays from the Myths to Meaning blog, read from its feed. Each essay has a path that
+    identifies it; use that path to fetch one.
+tags:
+  - name: Essays
+paths:
+  /v1/essays:
+    get:
+      operationId: getEssaysIndex
+      summary: Group index
+      description: The resources in the essays group, with the link to each.
+      tags: [Essays]
+      responses:
+        "200":
+          description: Resources in this group.
+          content:
+            application/json:
+              schema: { $ref: "./components.yaml#/components/schemas/GroupIndex" }
+  /v1/essays/items:
+    get:
+      operationId: listEssays
+      summary: Essays
+      description: Newest first, as the feed orders them. Filter by section, the first part of the path.
+      tags: [Essays]
+      parameters:
+        - { name: section, in: query, required: false, schema: { type: string }, example: navratri }
+        - $ref: "./components.yaml#/components/parameters/limit"
+        - $ref: "./components.yaml#/components/parameters/cursor"
+      responses:
+        "200":
+          description: Essays.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, page]
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/Essay" } }
+                  page: { $ref: "./components.yaml#/components/schemas/PageMeta" }
+        "422":
+          description: A paging parameter is not valid.
+          content:
+            application/problem+json:
+              schema: { $ref: "./components.yaml#/components/schemas/Problem" }
+        "502":
+          description: The essays feed could not be read.
+          content:
+            application/problem+json:
+              schema: { $ref: "./components.yaml#/components/schemas/Problem" }
+  /v1/essays/item:
+    get:
+      operationId: getEssay
+      summary: One essay
+      description: One essay, found by its path (the part of its URL after the site name).
+      tags: [Essays]
+      parameters:
+        - { name: path, in: query, required: true, schema: { type: string }, example: "/navratri/2026/day-9/" }
+      responses:
+        "200":
+          description: The essay.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Essay" }
+        "404":
+          description: No essay has that path.
+          content:
+            application/problem+json:
+              schema: { $ref: "./components.yaml#/components/schemas/Problem" }
+        "422":
+          description: The path parameter is missing.
+          content:
+            application/problem+json:
+              schema: { $ref: "./components.yaml#/components/schemas/Problem" }
+        "502":
+          description: The essays feed could not be read.
+          content:
+            application/problem+json:
+              schema: { $ref: "./components.yaml#/components/schemas/Problem" }
+components:
+  schemas:
+    Essay:
+      type: object
+      required: [title, url, path, section, published_at, excerpt]
+      properties:
+        title: { type: string }
+        url: { type: string, format: uri }
+        path: { type: string, example: "/navratri/2026/day-9/" }
+        section: { type: string, description: "The first part of the path, or empty for pages at the root." }
+        published_at: { type: [string, "null"], format: date-time }
+        excerpt: { type: string, description: "The first 300 characters of the plain text." }

@@ -10,7 +10,7 @@
 //    request ids, 405 + Allow, problem+json.
 import { after, before, describe, test } from "node:test"
 import assert from "node:assert/strict"
-import { readFileSync } from "node:fs"
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { request as httpRequest } from "node:http"
 import { resolve, dirname } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -85,9 +85,91 @@ function upload(fields) {
   return form
 }
 
+// The Daily Token: /latest reads today's edition, so the fixture for today is
+// generated from the committed one. It is gitignored.
+{
+  const today = new Date().toISOString().slice(0, 10)
+  const [y, m, d] = today.split("-")
+  const dir = resolve(ROOT, "test/fixtures/daily", y, m, d)
+  const gen = resolve(dir, "edition.json")
+  if (!existsSync(gen)) {
+    const sample = JSON.parse(readFileSync(resolve(ROOT, "test/fixtures/daily/2026/12/20/edition.json"), "utf-8"))
+    sample.date = today
+    mkdirSync(dir, { recursive: true })
+    writeFileSync(gen, JSON.stringify(sample))
+  }
+}
+
 const cases = [
   // Index
   { op: "getIndex", path: "/v1", status: 200 },
+  { op: "getIndex", path: "/v1", query: { category: "play" }, status: 200, check: ({ json }) => {
+    assert.ok(json.groups.length >= 1)
+    assert.ok(json.groups.every(g => g.category === "play"))
+  } },
+  { op: "getIndex", path: "/v1", query: { category: "nope" }, status: 422 },
+
+  // The Daily Token
+  { op: "getDailyIndex", path: "/v1/daily", status: 200 },
+  { op: "getLatestEdition", path: "/v1/daily/editions/latest", status: 200, check: ({ json }) => {
+    assert.equal(json.format, 2)
+    assert.ok(json.stories.length >= 1)
+  } },
+  { op: "getEdition", path: "/v1/daily/editions/2026-12-20", status: 200, check: ({ json, res }) => {
+    assert.equal(json.date, "2026-12-20")
+    assert.match(res.headers.get("content-trust") || "", /untrusted/)
+  } },
+  { op: "getEdition", path: "/v1/daily/editions/2001-01-01", status: 404 },
+  { op: "getEdition", path: "/v1/daily/editions/2026-02-30", status: 422 },
+  { op: "listEditions", path: "/v1/daily/editions", query: { from: "2026-12-19", to: "2026-12-20" }, status: 200, check: ({ json }) => {
+    assert.deepEqual(json.data.map(d => [d.date, d.published]), [["2026-12-19", true], ["2026-12-20", true]])
+  } },
+  { op: "listEditions", path: "/v1/daily/editions", query: { from: "2026-01-01", to: "2026-12-31" }, status: 422 },
+  { op: "listEditions", path: "/v1/daily/editions", query: { from: "2026-12-20", to: "2026-12-01" }, status: 422 },
+
+  // Essays
+  { op: "getEssaysIndex", path: "/v1/essays", status: 200 },
+  { op: "listEssays", path: "/v1/essays/items", status: 200, check: ({ json }) => {
+    assert.equal(json.data.length, 4)
+    assert.ok(json.data.every(e => e.url.startsWith("https://mythstomeaning")))
+  } },
+  { op: "listEssays", path: "/v1/essays/items", query: { section: "navratri", limit: 2 }, status: 200, check: ({ json }) => {
+    assert.equal(json.data.length, 2)
+    assert.ok(json.data.every(e => e.section === "navratri"))
+  } },
+  { op: "getEssay", path: "/v1/essays/item", query: { path: "/navratri/2026/day-9/" }, status: 200, check: ({ json }) => {
+    assert.equal(json.section, "navratri")
+    assert.ok(!json.excerpt.includes("<"), "excerpt is plain text")
+  } },
+  { op: "getEssay", path: "/v1/essays/item", query: { path: "/nope/" }, status: 404 },
+  { op: "getEssay", path: "/v1/essays/item", status: 422 },
+
+  // JSON Patch
+  { op: "getJsonPatchIndex", path: "/v1/json-patch", status: 200 },
+  { op: "applyJsonPatch", method: "POST", path: "/v1/json-patch/apply", body: { document: { a: 1, b: [1, 2] }, patch: [{ op: "add", path: "/b/-", value: 3 }, { op: "replace", path: "/a", value: 9 }] }, status: 200, check: ({ json }) => {
+    assert.deepEqual(json.document, { a: 9, b: [1, 2, 3] })
+    assert.equal(json.operations, 2)
+  } },
+  { op: "applyJsonPatch", method: "POST", path: "/v1/json-patch/apply", body: { document: { x: { a: 1 } }, patch: [{ op: "move", from: "/x/a", path: "/y" }, { op: "copy", from: "/y", path: "/z" }] }, status: 200, check: ({ json }) => {
+    assert.deepEqual(json.document, { x: {}, y: 1, z: 1 })
+  } },
+  { op: "applyJsonPatch", method: "POST", path: "/v1/json-patch/apply", body: { document: { a: 1 }, patch: [{ op: "test", path: "/a", value: 2 }] }, status: 422, check: ({ json }) => {
+    assert.equal(json.failed_operation, 0)
+  } },
+  { op: "applyJsonPatch", method: "POST", path: "/v1/json-patch/apply", body: { document: { a: [1] }, patch: [{ op: "add", path: "/a/5", value: 1 }] }, status: 422 },
+  { op: "applyJsonPatch", method: "POST", path: "/v1/json-patch/apply", body: { document: {}, patch: [{ op: "explode", path: "/a" }] }, status: 422 },
+  { op: "applyJsonPatch", method: "POST", path: "/v1/json-patch/apply", body: { patch: [] }, status: 422 },
+
+  // Projects
+  { op: "getProjectsIndex", path: "/v1/projects", status: 200 },
+  { op: "listProjects", path: "/v1/projects/items", status: 200, check: ({ json }) => assert.ok(json.data.length >= 1) },
+  { op: "listProjects", path: "/v1/projects/items", query: { category: "play", status: "live" }, status: 200, check: ({ json }) => {
+    assert.ok(json.data.length >= 1)
+    assert.ok(json.data.every(p => p.category === "play" && p.status === "live"))
+  } },
+  { op: "listProjects", path: "/v1/projects/items", query: { status: "shipped" }, status: 422 },
+  { op: "getProject", path: "/v1/projects/items/readlake", status: 200, check: ({ json }) => assert.equal(json.repo, null) },
+  { op: "getProject", path: "/v1/projects/items/nope", status: 404 },
   { op: "listProblemTypes", path: "/problems", status: 200 },
   { op: "getProblemType", path: "/problems/not-found", status: 200 },
   { op: "getProblemType", path: "/problems/nope", status: 404 },
@@ -586,6 +668,93 @@ describe("legacy paths", () => {
 })
 
 // ─── Security regressions ────────────────────────────────────────────────────
+
+describe("docs grouping", () => {
+  test("the docs group operations by the same categories the index uses", async () => {
+    const { json: index } = await call({ path: "/v1" })
+    const labels = { me: "About me", blog: "Blog", products: "Products", data: "Data", play: "Play", tools: "Tools", projects: "Projects" }
+    const groups = spec["x-tagGroups"] || []
+    for (const [category, label] of Object.entries(labels)) {
+      const expected = index.groups.filter(g => g.category === category).map(g => g.id.split("-").map(part => part[0].toUpperCase() + part.slice(1)).join("")).sort()
+      const group = groups.find(g => g.name === label)
+      if (expected.length === 0) {
+        assert.equal(group, undefined, `${label} has no groups, so it should not be listed`)
+      } else {
+        assert.ok(group, `${label} should be a tag group`)
+        assert.deepEqual([...group.tags].sort(), expected)
+      }
+    }
+  })
+
+  test("every operation tag is in some docs group", async () => {
+    const used = new Set(Object.values(spec.paths).flatMap(p => Object.values(p).flatMap(o => o.tags || [])))
+    const grouped = new Set((spec["x-tagGroups"] || []).flatMap(g => g.tags))
+    for (const tag of used) if (tag !== "Index") assert.ok(grouped.has(tag), `${tag} is not in a docs group`)
+  })
+})
+
+describe("audit fixes", () => {
+  test("preflight advertises the route's own methods, not a global list", async () => {
+    const { res } = await call({ method: "OPTIONS", path: "/v1/my/blogroll", headers: { origin: "https://example.com", "access-control-request-method": "GET" } })
+    assert.equal(res.headers.get("allow"), "GET, HEAD, OPTIONS")
+    assert.equal(res.headers.get("access-control-allow-methods"), "GET, HEAD, OPTIONS")
+  })
+
+  test("every response is marked nosniff", async () => {
+    for (const path of ["/v1", "/v1/my/blogroll", "/v1/nope", "/problems"]) {
+      const { res } = await call({ path })
+      assert.equal(res.headers.get("x-content-type-options"), "nosniff", path)
+    }
+  })
+
+  test("the root varies on Accept so a shared cache cannot serve HTML to JSON clients", async () => {
+    const json = await call({ path: "/", headers: { accept: "application/json" } })
+    assert.match(json.res.headers.get("vary") || "", /accept/i)
+    const html = await call({ path: "/", headers: { accept: "text/html" } })
+    assert.match(html.res.headers.get("vary") || "", /accept/i)
+    assert.match(html.res.headers.get("content-type") || "", /text\/html/)
+  })
+
+  test("the books error does not name an internal script path", async () => {
+    const { res, json } = await call({ path: "/v1/my/books" })
+    if (res.status === 502) assert.doesNotMatch(json.detail, /scripts\//)
+  })
+})
+
+describe("agent readiness", () => {
+  test("problems carry code, retryable and next_step", async () => {
+    const { res, json } = await call({ path: "/v1/nope" })
+    assert.equal(res.status, 404)
+    assert.equal(json.code, "not-found")
+    assert.equal(json.retryable, false)
+    assert.match(json.next_step, /GET \/v1/)
+    const limited = await call({ path: "/v1/my/blogs", query: { limit: 0 } })
+    assert.equal(limited.json.code, "invalid-parameters")
+  })
+
+  test("a source with no data is not retryable, and says what to use instead", async () => {
+    const { res, json } = await call({ path: "/v1/my/thoughts" })
+    assert.equal(res.status, 503)
+    assert.equal(json.code, "source-unavailable")
+    assert.equal(json.retryable, false)
+    assert.match(json.next_step, /do not retry/i)
+  })
+
+  test("llms.txt is served as plain text and lists the groups", async () => {
+    const { res, text } = await call({ path: "/llms.txt" })
+    assert.equal(res.status, 200)
+    assert.match(res.headers.get("content-type") || "", /text\/plain/)
+    assert.match(text, /content-trust: untrusted/)
+    assert.match(text, /\/v1\/my/)
+  })
+
+  test("third-party text is marked untrusted, our own catalogues are not", async () => {
+    const blogs = await call({ path: "/v1/my/blogs", query: { limit: 1 } })
+    assert.equal(blogs.res.headers.get("content-trust"), "untrusted")
+    const blogroll = await call({ path: "/v1/my/blogroll" })
+    assert.equal(blogroll.res.headers.get("content-trust"), null)
+  })
+})
 
 describe("security", () => {
   test("legacy newsletter refresh needs the bearer token", async () => {
