@@ -1,4 +1,4 @@
-openapi: 3.1.0
+openapi: "3.2.0"
 info:
   title: Tokenomics API
   summary: LLM pricing intelligence — cost models, estimation, and comparison
@@ -255,7 +255,7 @@ paths:
     query:
       tags:
         - Cost Estimation
-      operationId: estimateCost
+      operationId: estimateCostQuery
       summary: Estimate cost for a model (QUERY)
       description: >
         Calculates the total cost for a given number of input and output tokens
@@ -351,7 +351,7 @@ paths:
     query:
       tags:
         - Cost Estimation
-      operationId: compareCosts
+      operationId: compareCostsQuery
       summary: Compare costs across multiple models (QUERY)
       description: >
         Calculates and compares the total cost for a given token workload across

@@ -1,4 +1,4 @@
-openapi: "3.1.0"
+openapi: "3.2.0"
 info:
   title: Tokenomics API
   version: "1"
@@ -239,7 +239,7 @@ paths:
         - { $ref: "#/components/parameters/batch" }
         - { name: provider, in: query, description: Comma-separated provider ids., schema: { type: string } }
         - { name: modality, in: query, schema: { type: string, enum: [text, image, audio, video, file, pdf] } }
-        - { name: status, in: query, description: Model status, or any., schema: { type: string, default: active } }
+        - { name: status, in: query, description: "Model status, or any.", schema: { type: string, default: active } }
         - { name: min_context, in: query, description: Minimum context window in tokens., schema: { type: integer, minimum: 0 } }
         - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 10 } }
         - $ref: "./components.yaml#/components/parameters/cursor"

@@ -230,7 +230,7 @@ Some lists take filters. Put them in the URL, or send them as a JSON body with t
 function buildV1() {
   const shared = yaml.load(readFileSync(resolve(V1_DIR, "components.yaml"), "utf-8")).components
   const combined = {
-    openapi: "3.1.0",
+    openapi: "3.2.0",
     info: { title: "apis.meetgor.com", version: "1", description: V1_DESCRIPTION, contact: { name: "Meet Gor", url: "https://meetgor.com" } },
     servers: V1_SERVERS,
     tags: [],
@@ -247,7 +247,7 @@ function buildV1() {
 
     if (group.id) {
       const single = {
-        openapi: "3.1.0",
+        openapi: "3.2.0",
         info: { ...doc.info, description: `${doc.info.description || ""}\n\n${V1_DESCRIPTION}`.trim() },
         servers: V1_SERVERS,
         tags: doc.tags,
@@ -293,7 +293,7 @@ function build() {
 
   // Build combined spec for /docs (all APIs in one Scalar UI)
   const combined = {
-    openapi: "3.1.0",
+    openapi: "3.2.0",
     info: {
       title: "apis.meetgor.com",
       version: "1.0.0",
