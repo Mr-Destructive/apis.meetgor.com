@@ -132,6 +132,7 @@ const v1Groups = [
   { id: "tokenomics", file: "tokenomics.yaml", prefix: "Tokenomics", category: "data" },
   { id: "projects", file: "projects.yaml", prefix: "Projects", category: "projects" },
   { id: "daily", file: "daily.yaml", prefix: "Daily", category: "products" },
+  { id: "essays", file: "essays.yaml", prefix: "Essays", category: "blog" },
 ]
 
 // Docs group operations by category. Categories with no groups yet are left out.

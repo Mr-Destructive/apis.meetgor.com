@@ -127,6 +127,23 @@ const cases = [
   { op: "listEditions", path: "/v1/daily/editions", query: { from: "2026-01-01", to: "2026-12-31" }, status: 422 },
   { op: "listEditions", path: "/v1/daily/editions", query: { from: "2026-12-20", to: "2026-12-01" }, status: 422 },
 
+  // Essays
+  { op: "getEssaysIndex", path: "/v1/essays", status: 200 },
+  { op: "listEssays", path: "/v1/essays/items", status: 200, check: ({ json }) => {
+    assert.equal(json.data.length, 4)
+    assert.ok(json.data.every(e => e.url.startsWith("https://mythstomeaning")))
+  } },
+  { op: "listEssays", path: "/v1/essays/items", query: { section: "navratri", limit: 2 }, status: 200, check: ({ json }) => {
+    assert.equal(json.data.length, 2)
+    assert.ok(json.data.every(e => e.section === "navratri"))
+  } },
+  { op: "getEssay", path: "/v1/essays/item", query: { path: "/navratri/2026/day-9/" }, status: 200, check: ({ json }) => {
+    assert.equal(json.section, "navratri")
+    assert.ok(!json.excerpt.includes("<"), "excerpt is plain text")
+  } },
+  { op: "getEssay", path: "/v1/essays/item", query: { path: "/nope/" }, status: 404 },
+  { op: "getEssay", path: "/v1/essays/item", status: 422 },
+
   // Projects
   { op: "getProjectsIndex", path: "/v1/projects", status: 200 },
   { op: "listProjects", path: "/v1/projects/items", status: 200, check: ({ json }) => assert.ok(json.data.length >= 1) },
