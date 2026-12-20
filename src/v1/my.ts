@@ -1,3 +1,4 @@
+import librarySnapshot from "../../data/goodreads-library.json"
 import { requireRefreshToken } from "../lib/auth"
 import { upstreams } from "../lib/env"
 import { HttpError, Params, encodeCursor, json, list, notFound, paginate, readJson, type Ctx, type Router } from "../lib/http"
@@ -249,18 +250,30 @@ function blogroll(ctx: Ctx): Response {
 // Goodreads shows a window of the library to signed-out visitors: the
 // favorites shelf, shelf counts and recent activity. Every books response
 // says so, so nobody mistakes it for the whole library.
-const BOOKS_SOURCE = {
+const PROFILE_SOURCE = {
   name: "Goodreads public profile",
   url: "https://www.goodreads.com/user/show/82596574-meet",
   coverage: "Favorite books and recent activity only. Goodreads no longer offers shelf feeds, and full shelves need a sign-in.",
 }
+const SNAPSHOT_SOURCE = {
+  name: "Goodreads library export",
+  url: "https://www.goodreads.com/user/show/82596574-meet",
+  coverage: `Full library as of ${(librarySnapshot as { exported_at: string | null }).exported_at ?? "the last import"}. Refreshed by re-running scripts/import-goodreads.mjs.`,
+}
+const BOOKS_SOURCE = (librarySnapshot as { exported_at: string | null }).exported_at ? SNAPSHOT_SOURCE : PROFILE_SOURCE
+
+// Set by scripts/import-goodreads.mjs from a Goodreads library export. When it
+// is present the whole library is served from it, because the public profile
+// is blocked for scripted clients.
+const snapshot = librarySnapshot as unknown as Library & { exported_at: string | null; source: string }
 
 async function library(ctx: Ctx): Promise<Library> {
+  if (snapshot.exported_at) return snapshot
   const up = upstreams(ctx.env)
   try {
     return await loadLibrary(up.goodreadsProfile, up.goodreadsUpdates)
   } catch (err) {
-    throw new HttpError(502, "upstream-unavailable", `Goodreads could not be read: ${err instanceof Error ? err.message : String(err)}`)
+    throw new HttpError(502, "upstream-unavailable", `Goodreads could not be read: ${err instanceof Error ? err.message : String(err)}. Goodreads blocks scripted reads, so import a library export with scripts/import-goodreads.mjs instead.`)
   }
 }
 

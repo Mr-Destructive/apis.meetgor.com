@@ -713,8 +713,13 @@ components:
           airborne: 6030
           on_ground: 849
         items:
-          - callsign: "IGO058"
+          - timestamp: "2026-07-07T04:03:13Z"
+            icao24: "800a4c"
+            callsign: "IGO058"
             airline: "IndiGo Airlines"
+            origin_country: "India"
+            on_ground: false
+            airport: "VABB"
             altitude: 11269.98
             velocity: 232.84
             heading: 117.07

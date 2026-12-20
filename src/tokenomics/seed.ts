@@ -6,7 +6,7 @@
 
 export type ModelStatus = "active" | "deprecated" | "preview" | "legacy" | "retired"
 export type ModalityInput = "text" | "image" | "audio" | "video" | "file" | "pdf"
-export type ModalityOutput = "text" | "image" | "audio"
+export type ModalityOutput = "text" | "image" | "audio" | "video"
 
 export interface PricingTier {
   // Core per-token prices (USD per 1,000,000 tokens)

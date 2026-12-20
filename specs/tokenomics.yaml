@@ -749,7 +749,7 @@ components:
             price (e.g. Anthropic charges 1.25× for cache writes).
           example: 2
         reasoningPricePer1M:
-          type: number
+          type: [number, "null"]
           description: >
             Reasoning/thinking token price per 1M tokens (USD), if different
             from output. For models like claude-3.7-sonnet extended thinking or
