@@ -62,6 +62,7 @@ export async function start({ port = 8799 } = {}) {
     LINKS_RSS_URL: `${up}/links.xml`,
     NEWSLETTER_RSS_URL: `${up}/newsletter.xml`,
     FLIGHTS_DATA_URL: `${up}/flights.json`,
+    DAILY_TOKEN_URL: `${up}/daily`,
     GOODREADS_PROFILE_URL: `${up}/goodreads-profile.html`,
     GOODREADS_UPDATES_URL: `${up}/goodreads-updates.html`,
     REFRESH_TOKEN: "test-token",

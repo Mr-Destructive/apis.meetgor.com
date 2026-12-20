@@ -10,7 +10,7 @@
 //    request ids, 405 + Allow, problem+json.
 import { after, before, describe, test } from "node:test"
 import assert from "node:assert/strict"
-import { readFileSync } from "node:fs"
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { request as httpRequest } from "node:http"
 import { resolve, dirname } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -85,6 +85,21 @@ function upload(fields) {
   return form
 }
 
+// The Daily Token: /latest reads today's edition, so the fixture for today is
+// generated from the committed one. It is gitignored.
+{
+  const today = new Date().toISOString().slice(0, 10)
+  const [y, m, d] = today.split("-")
+  const dir = resolve(ROOT, "test/fixtures/daily", y, m, d)
+  const gen = resolve(dir, "edition.json")
+  if (!existsSync(gen)) {
+    const sample = JSON.parse(readFileSync(resolve(ROOT, "test/fixtures/daily/2026/12/20/edition.json"), "utf-8"))
+    sample.date = today
+    mkdirSync(dir, { recursive: true })
+    writeFileSync(gen, JSON.stringify(sample))
+  }
+}
+
 const cases = [
   // Index
   { op: "getIndex", path: "/v1", status: 200 },
@@ -93,6 +108,24 @@ const cases = [
     assert.ok(json.groups.every(g => g.category === "play"))
   } },
   { op: "getIndex", path: "/v1", query: { category: "nope" }, status: 422 },
+
+  // The Daily Token
+  { op: "getDailyIndex", path: "/v1/daily", status: 200 },
+  { op: "getLatestEdition", path: "/v1/daily/editions/latest", status: 200, check: ({ json }) => {
+    assert.equal(json.format, 2)
+    assert.ok(json.stories.length >= 1)
+  } },
+  { op: "getEdition", path: "/v1/daily/editions/2026-12-20", status: 200, check: ({ json, res }) => {
+    assert.equal(json.date, "2026-12-20")
+    assert.match(res.headers.get("content-trust") || "", /untrusted/)
+  } },
+  { op: "getEdition", path: "/v1/daily/editions/2001-01-01", status: 404 },
+  { op: "getEdition", path: "/v1/daily/editions/2026-02-30", status: 422 },
+  { op: "listEditions", path: "/v1/daily/editions", query: { from: "2026-12-19", to: "2026-12-20" }, status: 200, check: ({ json }) => {
+    assert.deepEqual(json.data.map(d => [d.date, d.published]), [["2026-12-19", true], ["2026-12-20", true]])
+  } },
+  { op: "listEditions", path: "/v1/daily/editions", query: { from: "2026-01-01", to: "2026-12-31" }, status: 422 },
+  { op: "listEditions", path: "/v1/daily/editions", query: { from: "2026-12-20", to: "2026-12-01" }, status: 422 },
 
   // Projects
   { op: "getProjectsIndex", path: "/v1/projects", status: 200 },
