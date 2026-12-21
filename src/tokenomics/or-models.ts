@@ -2,11 +2,11 @@ import { type TokenomicsModel } from "./seed"
 
 export const orModels: TokenomicsModel[] = [
   {
-    "id": "or-ricursiveai-ripple-65b-preview",
-    "name": "[OR] ricursiveAI/Ripple-65B-Preview",
-    "providerId": "ricursiveai",
-    "family": "ricursiveai",
-    "description": "Ripple-65B-Preview by ricursiveAI, a 65B model with native tool calling, served in BF16.",
+    "id": "or-prime-intellect-intellect-4",
+    "name": "[OR] Prime Intellect: INTELLECT-4",
+    "providerId": "prime-intellect",
+    "family": "prime-intellect",
+    "description": "INTELLECT-4 is a 284B-parameter Mixture-of-Experts model (13B active) from Prime Intellect, post-trained from DeepSeek-V4-Flash-Base for long-running agentic work. It is trained as a recursive language model: it acts by writing...",
     "status": "active",
     "contextWindow": 1048576,
     "maxOutputTokens": 131072,
@@ -23,10 +23,2328 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.19999999999999998,
+        "inputPricePer1M": 0.1,
+        "outputPricePer1M": 0.4,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-prime-intellect-intellect-4:free",
+    "name": "[OR] Prime Intellect: INTELLECT-4 (free)",
+    "providerId": "prime-intellect",
+    "family": "prime-intellect",
+    "description": "INTELLECT-4 is a 284B-parameter Mixture-of-Experts model (13B active) from Prime Intellect, post-trained from DeepSeek-V4-Flash-Base for long-running agentic work. It is trained as a recursive language model: it acts by writing...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 131072,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0,
+        "outputPricePer1M": 0,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-meta-muse-glimmer-1.5",
+    "name": "[OR] Meta: Muse Glimmer 1.5",
+    "providerId": "meta",
+    "family": "meta",
+    "description": "Muse Glimmer 1.5 is a 30B dense, open-weight multimodal model from Meta Superintelligence Labs, built for agentic and coding workflows that run locally on a single consumer GPU. Compared with...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.3,
+        "outputPricePer1M": 1.2,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-~google-gemini-helium-latest",
+    "name": "[OR] Google: Gemini Helium Latest",
+    "providerId": "~google",
+    "family": "~google",
+    "description": "This model always redirects to the latest model in the Gemini Helium family.",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 65536,
+    "modalities": {
+      "input": [
+        "audio",
+        "file",
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 1.5,
+        "outputPricePer1M": 7.5,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-google-gemini-helium",
+    "name": "[OR] Google: Gemini Helium",
+    "providerId": "google",
+    "family": "google",
+    "description": "Gemini Helium is Google’s successor to Gemini Hydrogen. It accepts text, images, audio, PDFs and video and generates text. It supports reasoning, function calling, JSON Schema outputs and Google Search.",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 65536,
+    "modalities": {
+      "input": [
+        "audio",
+        "file",
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 1.5,
+        "outputPricePer1M": 7.5,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-google-gemini-helium:batch",
+    "name": "[OR] Google: Gemini Helium (batch)",
+    "providerId": "google",
+    "family": "google",
+    "description": "Gemini Helium is Google’s successor to Gemini Hydrogen. It accepts text, images, audio, PDFs and video and generates text. It supports reasoning, function calling, JSON Schema outputs and Google Search.",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 65536,
+    "modalities": {
+      "input": [
+        "audio",
+        "file",
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.75,
+        "outputPricePer1M": 3.75,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-mistralai-mistral-5-flash",
+    "name": "[OR] Mistral: Mistral 5 Flash",
+    "providerId": "mistralai",
+    "family": "mistralai",
+    "description": "Mistral 5 Flash aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads. It offers a 1M-token context window...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 262144,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.084,
+        "outputPricePer1M": 0.24,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-mistralai-mistral-5-nano",
+    "name": "[OR] Mistral: Mistral 5 Nano",
+    "providerId": "mistralai",
+    "family": "mistralai",
+    "description": "Mistral 5 Nano aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads in latency-sensitive scenarios. It offers a...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 262144,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.042,
+        "outputPricePer1M": 0.12,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-nex-agi-nex-ic",
+    "name": "[OR] Nex AGI: Nex-IC",
+    "providerId": "nex-agi",
+    "family": "nex-agi",
+    "description": "Nex-IC is a multimodal agentic model from Nex-AGI, built on [DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) for the semiconductor industry. Engineered to drive circuit simulators and EDA tools in long-horizon workflows, it supports analog circuit...",
+    "status": "active",
+    "contextWindow": 262144,
+    "maxOutputTokens": 235929,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.6,
+        "outputPricePer1M": 2.4,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-google-lyria-4",
+    "name": "[OR] Google: Lyria 4",
+    "providerId": "google",
+    "family": "google",
+    "description": "Full-length songs are priced at $0.10 per song. Lyria 4 is Google's music generation model, available through the Gemini API. Generate full-length songs (45 seconds to 5 minutes) in 48...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 65536,
+    "modalities": {
+      "input": [
+        "text",
+        "audio"
+      ],
+      "output": [
+        "text",
+        "audio"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0,
+        "outputPricePer1M": 0,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-juice-juice-1",
+    "name": "[OR] MagicPath: Juice 1",
+    "providerId": "juice",
+    "family": "juice",
+    "description": "Juice 1 is a design model from MagicPath. Given a prompt describing a page, and optionally up to four reference images such as screenshots or logos, it returns one complete...",
+    "status": "active",
+    "contextWindow": 32000,
+    "maxOutputTokens": 28800,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 3.2,
+        "outputPricePer1M": 17.6,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-scaledown-toolcall-fast:free",
+    "name": "[OR] ScaleDown: Toolcall Fast (free)",
+    "providerId": "scaledown",
+    "family": "scaledown",
+    "description": "Toolcall-Fast is the same Constrained Decoding Model (CDM) as ScaleDown Toolcall, with input capped at 100k tokens so it responds with lower latency. It is constrained to the tools you...",
+    "status": "active",
+    "contextWindow": 100000,
+    "maxOutputTokens": 90000,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0,
+        "outputPricePer1M": 0,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-deepseek-deepseek-v4.1-flash-1214",
+    "name": "[OR] DeepSeek: DeepSeek V4.1 Flash 1214",
+    "providerId": "deepseek",
+    "family": "deepseek",
+    "description": "DeepSeek V4.1 Flash 1214 is DeepSeek’s December 14 update for coding agents and computer use. It can call tools in parallel, so an agent can gather results from independent tasks...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.034,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-deepseek-deepseek-v4.1-flash-1214:batch",
+    "name": "[OR] DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
+    "providerId": "deepseek",
+    "family": "deepseek",
+    "description": "DeepSeek V4.1 Flash 1214 is DeepSeek’s December 14 update for coding agents and computer use. It can call tools in parallel, so an agent can gather results from independent tasks...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.045,
+        "outputPricePer1M": 0.196,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-deepseek-deepseek-v4.1-flash-1214:tee",
+    "name": "[OR] DeepSeek: DeepSeek V4.1 Flash 1214 (TEE)",
+    "providerId": "deepseek",
+    "family": "deepseek",
+    "description": "DeepSeek V4.1 Flash 1214 is DeepSeek’s December 14 update for coding agents and computer use. It can call tools in parallel, so an agent can gather results from independent tasks...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 393216,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.55,
+        "outputPricePer1M": 1.4,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-openai-gpt-6.3-astra",
+    "name": "[OR] OpenAI: GPT-6.3 Astra",
+    "providerId": "openai",
+    "family": "openai",
+    "description": "GPT-6.3 Astra is the flagship model in the GPT-6.3 series from OpenAI, built for the hardest work. It is suited for agentic coding, frontend and physical engineering, and professional work,...",
+    "status": "active",
+    "contextWindow": 1050000,
+    "maxOutputTokens": 128000,
+    "modalities": {
+      "input": [
+        "file",
+        "image",
+        "text",
+        "audio"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 8,
+        "outputPricePer1M": 40,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-openai-gpt-6.3-astra:batch",
+    "name": "[OR] OpenAI: GPT-6.3 Astra (batch)",
+    "providerId": "openai",
+    "family": "openai",
+    "description": "GPT-6.3 Astra is the flagship model in the GPT-6.3 series from OpenAI, built for the hardest work. It is suited for agentic coding, frontend and physical engineering, and professional work,...",
+    "status": "active",
+    "contextWindow": 1050000,
+    "maxOutputTokens": 128000,
+    "modalities": {
+      "input": [
+        "file",
+        "image",
+        "text",
+        "audio"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 4,
+        "outputPricePer1M": 20,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-google-gemini-nano-banana-3",
+    "name": "[OR] Google: Nano Banana 3",
+    "providerId": "google",
+    "family": "google",
+    "description": "Nano Banana 3 (Gemini Nano Banana 3) is Google's image generation and editing model, succeeding Nano Banana 2.1. It accepts text and image inputs and returns images with optional text....",
+    "status": "active",
+    "contextWindow": 131072,
+    "maxOutputTokens": 65536,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "image",
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 1.5,
+        "outputPricePer1M": 7.5,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-meta-muse-ember-1.1",
+    "name": "[OR] Meta: Muse Ember 1.1",
+    "providerId": "meta",
+    "family": "meta",
+    "description": "Muse Ember 1.1 is a lightweight execution model from Meta and the successor to [Muse Ember](/meta/muse-ember). It is suited for high-volume coding and agent work, such as coding subtasks, document...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video",
+        "file",
+        "audio"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.07,
+        "outputPricePer1M": 0.35,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-qwen-qwen4-35b-a3b",
+    "name": "[OR] Qwen: Qwen4 35B A3B",
+    "providerId": "qwen",
+    "family": "qwen",
+    "description": "Qwen4-35B-A3B is an open-weight multimodal model from Alibaba's Qwen team, built on the same architecture as Qwen4 Max. It is suited for coding, tool-driven agents, and long-running knowledge work, and...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 65536,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.02,
+        "outputPricePer1M": 0.15,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-qwen-qwen4-35b-a3b:batch",
+    "name": "[OR] Qwen: Qwen4 35B A3B (batch)",
+    "providerId": "qwen",
+    "family": "qwen",
+    "description": "Qwen4-35B-A3B is an open-weight multimodal model from Alibaba's Qwen team, built on the same architecture as Qwen4 Max. It is suited for coding, tool-driven agents, and long-running knowledge work, and...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 131072,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.03,
+        "outputPricePer1M": 0.18,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-qwen-qwen4-35b-a3b:tee",
+    "name": "[OR] Qwen: Qwen4 35B A3B (TEE)",
+    "providerId": "qwen",
+    "family": "qwen",
+    "description": "Qwen4-35B-A3B is an open-weight multimodal model from Alibaba's Qwen team, built on the same architecture as Qwen4 Max. It is suited for coding, tool-driven agents, and long-running knowledge work, and...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 235929,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.029,
+        "outputPricePer1M": 0.175,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-minimax-minimax-m4",
+    "name": "[OR] MiniMax: MiniMax M4",
+    "providerId": "minimax",
+    "family": "minimax",
+    "description": "MiniMax M4 is a flagship open-weight multimodal reasoning model from MiniMax, with 66B active / 2.74T total parameters. It is suited for demanding agentic workloads, including complex software engineering, long-horizon...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 524288,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.8,
+        "outputPricePer1M": 3.1,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-~recursive-flint-latest:free",
+    "name": "[OR] Recursive: Flint Latest (free)",
+    "providerId": "~recursive",
+    "family": "~recursive",
+    "description": "This model always redirects to the latest model in the Flint family.",
+    "status": "active",
+    "contextWindow": 262144,
+    "maxOutputTokens": 235929,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0,
+        "outputPricePer1M": 0,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-recursive-flint-v1.1:free",
+    "name": "[OR] Recursive: Flint 1.1 (free)",
+    "providerId": "recursive",
+    "family": "recursive",
+    "description": "Flint 1.1 is an open-weight mixture-of-experts model from Recursive, with about 2.5B active parameters out of 39.8B total, built for coding agents. It improves agentic coding, multi-turn tool use, and...",
+    "status": "active",
+    "contextWindow": 262144,
+    "maxOutputTokens": 235929,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0,
+        "outputPricePer1M": 0,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-z-ai-glm-5.4",
+    "name": "[OR] Z.ai: GLM 5.4",
+    "providerId": "z-ai",
+    "family": "z-ai",
+    "description": "GLM-5.4 is Z.ai's first flagship model with native vision capabilities, featuring Z.ai's first Loop Transformer architecture with enhanced reasoning and generalized coding capabilities.",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 1.4,
+        "outputPricePer1M": 4.4,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-amazon-ergo-1.0",
+    "name": "[OR] Amazon Ergo",
+    "providerId": "amazon",
+    "family": "amazon",
+    "description": "Amazon Ergo is an open-weight agentic reasoning model built for enterprise agent and software development work. It is a mixture-of-experts transformer with 1.1T total and 55B active parameters. The weights...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 131072,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 1,
+        "outputPricePer1M": 3,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-amazon-ergo-1.0:batch",
+    "name": "[OR] Amazon Ergo (batch)",
+    "providerId": "amazon",
+    "family": "amazon",
+    "description": "Amazon Ergo is an open-weight agentic reasoning model built for enterprise agent and software development work. It is a mixture-of-experts transformer with 1.1T total and 55B active parameters. The weights...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 131072,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.5,
+        "outputPricePer1M": 1.5,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-amazon-ergo-1.0:tee",
+    "name": "[OR] Amazon Ergo (TEE)",
+    "providerId": "amazon",
+    "family": "amazon",
+    "description": "Amazon Ergo is an open-weight agentic reasoning model built for enterprise agent and software development work. It is a mixture-of-experts transformer with 1.1T total and 55B active parameters. The weights...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 131072,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.85,
+        "outputPricePer1M": 2.65,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-scaledown-toolcall:free",
+    "name": "[OR] ScaleDown: Toolcall (free)",
+    "providerId": "scaledown",
+    "family": "scaledown",
+    "description": "Toolcall is a Constrained Decoding Model (CDM) from ScaleDown. ScaleDown Toolcall is constrained to the tools you supply, so it never generates text or content: it only returns the tool...",
+    "status": "active",
+    "contextWindow": 1000000,
+    "maxOutputTokens": 900000,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0,
+        "outputPricePer1M": 0,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-~google-gemini-carbon-latest",
+    "name": "[OR] Google: Gemini Carbon Latest",
+    "providerId": "~google",
+    "family": "~google",
+    "description": "This model always redirects to the latest model in the Gemini Carbon family.",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "audio",
+        "file",
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 4,
+        "outputPricePer1M": 20,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-~google-gemini-neon-latest",
+    "name": "[OR] Google: Gemini Neon Latest",
+    "providerId": "~google",
+    "family": "~google",
+    "description": "This model always redirects to the latest model in the Gemini Neon family.",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "audio",
+        "file",
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 3,
+        "outputPricePer1M": 15,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-~moonshotai-kimi-pro-latest",
+    "name": "[OR] MoonshotAI: Kimi Pro Latest",
+    "providerId": "~moonshotai",
+    "family": "~moonshotai",
+    "description": "This model always redirects to the latest model in the Kimi Pro family.",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.2298,
+        "outputPricePer1M": 8.991,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-stepfun-step-5",
+    "name": "[OR] StepFun: Step 5",
+    "providerId": "stepfun",
+    "family": "stepfun",
+    "description": "Step 5 is StepFun’s latest flagship model for agentic work, built on a sparse Mixture-of-Experts (MoE) architecture with 27B active and 600B total parameters. Compared with Step 5 Preview, it...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 64000,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 1,
+        "outputPricePer1M": 2.7,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-inclusionai-lingsante-3.1-air-vl",
+    "name": "[OR] inclusionAI: LingSante 3.1 Air VL",
+    "providerId": "inclusionai",
+    "family": "inclusionai",
+    "description": "LingSante 3.1 Air VL is inclusionAI's medical vision-language model, a 124B total / 5.5B active MoE. It takes text and up to 16 images (scans, skin and meal photos, lab...",
+    "status": "active",
+    "contextWindow": 131072,
+    "maxOutputTokens": 32768,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.12,
+        "outputPricePer1M": 0.36,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-inclusionai-ling-3.2-air",
+    "name": "[OR] inclusionAI: Ling 3.2 Air",
+    "providerId": "inclusionai",
+    "family": "inclusionai",
+    "description": "Ling-3.2-air is an open-weight, native multimodal model from inclusionAI designed to combine computational efficiency with strong reasoning, workflow automation, and professional document understanding. It employs a hybrid-linear Mixture-of-Experts (MoE) architecture...",
+    "status": "active",
+    "contextWindow": 262144,
+    "maxOutputTokens": 32768,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.5,
+        "outputPricePer1M": 1,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-upstage-solar-mini-4-5",
+    "name": "[OR] Upstage: Solar Mini 4.5",
+    "providerId": "upstage",
+    "family": "upstage",
+    "description": "Solar Mini 4.5 is Upstage's compact language model, built on a proprietary mixture-of-experts architecture with 34B total and 3B active parameters and a 524K context window. It is a step...",
+    "status": "active",
+    "contextWindow": 524288,
+    "maxOutputTokens": 131072,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.03,
+        "outputPricePer1M": 0.12,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-upstage-solar-pro-4-contributor",
+    "name": "[OR] Upstage: Solar Pro 4 Contributor",
+    "providerId": "upstage",
+    "family": "upstage",
+    "description": "Solar Pro 4 Contributor is the same Solar Pro 4 model from Upstage, offered at a lower rate in exchange for allowing Upstage to use interaction data to improve its...",
+    "status": "active",
+    "contextWindow": 524288,
+    "maxOutputTokens": 131072,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.09,
+        "outputPricePer1M": 0.36,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-xiaomi-mimo-v2.6-flash-mopd",
+    "name": "[OR] Xiaomi: MiMo-V2.6-Flash-MOPD",
+    "providerId": "xiaomi",
+    "family": "xiaomi",
+    "description": "MiMo-V2.6-Flash-MOPD is an updated checkpoint of Xiaomi's MiMo-V2.6-Flash, a Mixture-of-Experts model with 309B total and 15B active parameters, a 1M-token context window, and native multimodal input. It adds a multi-teacher...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 32768,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video",
+        "audio"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.5,
+        "outputPricePer1M": 1,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-thinkingmachines-inkling-2-mini",
+    "name": "[OR] Thinking Machines: Inkling 2 Mini",
+    "providerId": "thinkingmachines",
+    "family": "thinkingmachines",
+    "description": "Inkling 2 Mini is an open-weight multimodal looped transformer from Thinking Machines Lab, with 3.4B active parameters out of 26.4B total (MoE). Its middle layers run three times with shared...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 65536,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.02475,
+        "outputPricePer1M": 0.099,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-thinkingmachines-inkling-2-mini:tee",
+    "name": "[OR] Thinking Machines: Inkling 2 Mini (TEE)",
+    "providerId": "thinkingmachines",
+    "family": "thinkingmachines",
+    "description": "Inkling 2 Mini is an open-weight multimodal looped transformer from Thinking Machines Lab, with 3.4B active parameters out of 26.4B total (MoE). Its middle layers run three times with shared...",
+    "status": "active",
+    "contextWindow": 262144,
+    "maxOutputTokens": 65536,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.06,
+        "outputPricePer1M": 0.24,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-radixark-daisyrose-27b",
+    "name": "[OR] RadixArk: DaisyRose 27B",
+    "providerId": "radixark",
+    "family": "radixark",
+    "description": "DaisyRose 27B is an open-weight multimodal reasoning model from RadixArk, trained from [Qwen3.8 27B](https://openrouter.ai/qwen/qwen3.8-27b) using reinforcement learning only on long-horizon agent tasks, with no supervised fine-tuning or distillation. It is...",
+    "status": "active",
+    "contextWindow": 262144,
+    "maxOutputTokens": 235929,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.2,
+        "outputPricePer1M": 2.5,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-mistralai-pixtral-large-2502",
+    "name": "[OR] Mistral: Pixtral Large 2502",
+    "providerId": "mistralai",
+    "family": "mistralai",
+    "description": "Pixtral Large 2502 is the February 2025 version of Mistral AI's large multimodal model, following [Pixtral Large 2411](https://openrouter.ai/mistralai/pixtral-large-2411). It accepts text and image input, including documents, charts, and natural images,...",
+    "status": "active",
+    "contextWindow": 128000,
+    "maxOutputTokens": 102400,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 2,
+        "outputPricePer1M": 6,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-google-gemini-4-neon",
+    "name": "[OR] Google: Gemini 4 Neon",
+    "providerId": "google",
+    "family": "google",
+    "description": "Gemini 4 Neon is a fast, mid-priced model in the Gemini 4 family from Google, built for coding and agentic work. It is suited for repository and terminal coding, web...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "audio",
+        "file",
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 3,
+        "outputPricePer1M": 15,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-google-gemini-4-neon:batch",
+    "name": "[OR] Google: Gemini 4 Neon (batch)",
+    "providerId": "google",
+    "family": "google",
+    "description": "Gemini 4 Neon is a fast, mid-priced model in the Gemini 4 family from Google, built for coding and agentic work. It is suited for repository and terminal coding, web...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "audio",
+        "file",
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 1.5,
+        "outputPricePer1M": 7.5,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-openai-gpt-6.2-astra-pro",
+    "name": "[OR] OpenAI: GPT-6.2 Astra Pro",
+    "providerId": "openai",
+    "family": "openai",
+    "description": "GPT-6.2 Astra Pro is the same underlying model as [GPT-6.2 Astra](https://openrouter.ai/openai/gpt-6.2-astra), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
+    "status": "active",
+    "contextWindow": 1050000,
+    "maxOutputTokens": 128000,
+    "modalities": {
+      "input": [
+        "file",
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 8,
+        "outputPricePer1M": 40,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-openai-gpt-6.2-astra-pro:batch",
+    "name": "[OR] OpenAI: GPT-6.2 Astra Pro (batch)",
+    "providerId": "openai",
+    "family": "openai",
+    "description": "GPT-6.2 Astra Pro is the same underlying model as [GPT-6.2 Astra](https://openrouter.ai/openai/gpt-6.2-astra), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
+    "status": "active",
+    "contextWindow": 1050000,
+    "maxOutputTokens": 128000,
+    "modalities": {
+      "input": [
+        "file",
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 4,
+        "outputPricePer1M": 20,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-openai-gpt-6.2-astra",
+    "name": "[OR] OpenAI: GPT-6.2 Astra",
+    "providerId": "openai",
+    "family": "openai",
+    "description": "GPT-6.2 Astra is the flagship model in the GPT-6.2 series from OpenAI, built for the hardest projects. It is suited for real-world engineering, professional work and scientific research, with stronger...",
+    "status": "active",
+    "contextWindow": 1050000,
+    "maxOutputTokens": 128000,
+    "modalities": {
+      "input": [
+        "file",
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 8,
+        "outputPricePer1M": 40,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-openai-gpt-6.2-astra:batch",
+    "name": "[OR] OpenAI: GPT-6.2 Astra (batch)",
+    "providerId": "openai",
+    "family": "openai",
+    "description": "GPT-6.2 Astra is the flagship model in the GPT-6.2 series from OpenAI, built for the hardest projects. It is suited for real-world engineering, professional work and scientific research, with stronger...",
+    "status": "active",
+    "contextWindow": 1050000,
+    "maxOutputTokens": 128000,
+    "modalities": {
+      "input": [
+        "file",
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 4,
+        "outputPricePer1M": 20,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-openai-gpt-6.2-sol-pro",
+    "name": "[OR] OpenAI: GPT-6.2 Sol Pro",
+    "providerId": "openai",
+    "family": "openai",
+    "description": "GPT-6.2 Sol Pro is the same underlying model as [GPT-6.2 Sol](https://openrouter.ai/openai/gpt-6.2-sol), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
+    "status": "active",
+    "contextWindow": 1050000,
+    "maxOutputTokens": 128000,
+    "modalities": {
+      "input": [
+        "file",
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 2,
+        "outputPricePer1M": 10,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-openai-gpt-6.2-sol-pro:batch",
+    "name": "[OR] OpenAI: GPT-6.2 Sol Pro (batch)",
+    "providerId": "openai",
+    "family": "openai",
+    "description": "GPT-6.2 Sol Pro is the same underlying model as [GPT-6.2 Sol](https://openrouter.ai/openai/gpt-6.2-sol), served with `reasoning.mode` set to `pro` for higher-quality responses on complex tasks. **Cost note:** pro mode spends far more...",
+    "status": "active",
+    "contextWindow": 1050000,
+    "maxOutputTokens": 128000,
+    "modalities": {
+      "input": [
+        "file",
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 1,
+        "outputPricePer1M": 5,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-openai-gpt-6.2-sol",
+    "name": "[OR] OpenAI: GPT-6.2 Sol",
+    "providerId": "openai",
+    "family": "openai",
+    "description": "GPT-6.2 Sol is an upgrade to GPT-6.1 Sol from OpenAI, positioned below the flagship GPT-6.2 Astra in the GPT-6.2 series. It is an efficient, versatile model for everyday work, suited...",
+    "status": "active",
+    "contextWindow": 1050000,
+    "maxOutputTokens": 128000,
+    "modalities": {
+      "input": [
+        "file",
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 2,
+        "outputPricePer1M": 10,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-openai-gpt-6.2-sol:batch",
+    "name": "[OR] OpenAI: GPT-6.2 Sol (batch)",
+    "providerId": "openai",
+    "family": "openai",
+    "description": "GPT-6.2 Sol is an upgrade to GPT-6.1 Sol from OpenAI, positioned below the flagship GPT-6.2 Astra in the GPT-6.2 series. It is an efficient, versatile model for everyday work, suited...",
+    "status": "active",
+    "contextWindow": 1050000,
+    "maxOutputTokens": 128000,
+    "modalities": {
+      "input": [
+        "file",
+        "image",
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 1,
+        "outputPricePer1M": 5,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-tencent-hy4-flash",
+    "name": "[OR] Tencent: Hy4 flash",
+    "providerId": "tencent",
+    "family": "tencent",
+    "description": "Hy4 flash is a cost-efficient variant of [Hy4](https://openrouter.ai/tencent/hy4) from Tencent, served with roughly a quarter of the flagship's parameter count for lower latency and cost. It targets code assistance, agent...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 65536,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.07,
+        "outputPricePer1M": 0.281,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-qwen-qwen4-max",
+    "name": "[OR] Qwen: Qwen4 Max",
+    "providerId": "qwen",
+    "family": "qwen",
+    "description": "Qwen4 Max is the flagship model in Alibaba's Qwen4 series. It accepts text, image, and video input and returns text, with a 1M-token context window and reasoning enabled by default....",
+    "status": "active",
+    "contextWindow": 1000000,
+    "maxOutputTokens": 131072,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 1.425,
+        "outputPricePer1M": 4.275,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-inclusionai-ling-3.2-flash",
+    "name": "[OR] inclusionAI: Ling 3.2 Flash",
+    "providerId": "inclusionai",
+    "family": "inclusionai",
+    "description": "Ling 3.2 Flash is a hybrid reasoning model from inclusionAI that accepts text and image input, with a 1M-token context window and up to 200 images per request. Thinking can...",
+    "status": "active",
+    "contextWindow": 262144,
+    "maxOutputTokens": 235929,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.3,
+        "outputPricePer1M": 0.9,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-google-gemini-4-hydrogen",
+    "name": "[OR] Google: Gemini 4 Hydrogen",
+    "providerId": "google",
+    "family": "google",
+    "description": "Gemini 4 Hydrogen is the high-efficiency workhorse model of the Gemini 4 family from Google, built for high-throughput agentic workflows, coding and multi-model routing at lower cost and latency than...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "audio",
+        "file",
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 1.5,
+        "outputPricePer1M": 7.5,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-google-gemini-4-hydrogen:batch",
+    "name": "[OR] Google: Gemini 4 Hydrogen (batch)",
+    "providerId": "google",
+    "family": "google",
+    "description": "Gemini 4 Hydrogen is the high-efficiency workhorse model of the Gemini 4 family from Google, built for high-throughput agentic workflows, coding and multi-model routing at lower cost and latency than...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "audio",
+        "file",
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.75,
+        "outputPricePer1M": 3.75,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-baidu-ernie-5.5-flash-preview",
+    "name": "[OR] Baidu: ERNIE-5.5-Flash-Preview",
+    "providerId": "baidu",
+    "family": "baidu",
+    "description": "ERNIE 5.5 Flash Preview is the latest foundation model in the ERNIE family, with comprehensive improvements in coding, agentic capabilities, knowledge work, and deep research. It has 280 billion total...",
+    "status": "active",
+    "contextWindow": 1024000,
+    "maxOutputTokens": 921600,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.28,
+        "outputPricePer1M": 1.13,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-baidu-ernie-light-dt-1.0-intl",
+    "name": "[OR] Baidu: ERNIE-Light-DT-1.0",
+    "providerId": "baidu",
+    "family": "baidu",
+    "description": "ERNIE-Light-DT-1.0 is based on open-source GLM models and includes research findings from Baidu Search's Lightning large model. It features Baidu Sparse Attention (BSA), a unique sparse attention mechanism developed by...",
+    "status": "active",
+    "contextWindow": 1024000,
+    "maxOutputTokens": 131072,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 1.13,
+        "outputPricePer1M": 3.94,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-google-gemini-4-carbon",
+    "name": "[OR] Google: Gemini 4 Carbon",
+    "providerId": "google",
+    "family": "google",
+    "description": "Gemini 4 Carbon is a frontier Gemini 4 model from Google for coding, agentic and complex reasoning work. It takes text, image, audio, video and file input, supports long decode...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "audio",
+        "file",
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 4,
+        "outputPricePer1M": 20,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-google-gemini-4-carbon:batch",
+    "name": "[OR] Google: Gemini 4 Carbon (batch)",
+    "providerId": "google",
+    "family": "google",
+    "description": "Gemini 4 Carbon is a frontier Gemini 4 model from Google for coding, agentic and complex reasoning work. It takes text, image, audio, video and file input, supports long decode...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "audio",
+        "file",
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 2,
+        "outputPricePer1M": 10,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-thinkingmachines-inkling-2-small",
+    "name": "[OR] Thinking Machines: Inkling 2 Small",
+    "providerId": "thinkingmachines",
+    "family": "thinkingmachines",
+    "description": "Inkling 2 Small is an open-weight multimodal mixture-of-experts reasoning model from Thinking Machines Lab, with 17B active parameters out of 594B total. It is the first model in the second...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.15,
+        "outputPricePer1M": 0.5,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-thinkingmachines-inkling-2-small:tee",
+    "name": "[OR] Thinking Machines: Inkling 2 Small (TEE)",
+    "providerId": "thinkingmachines",
+    "family": "thinkingmachines",
+    "description": "Inkling 2 Small is an open-weight multimodal mixture-of-experts reasoning model from Thinking Machines Lab, with 17B active parameters out of 594B total. It is the first model in the second...",
+    "status": "active",
+    "contextWindow": 524288,
+    "maxOutputTokens": 471859,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.3,
+        "outputPricePer1M": 1,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-anthropic-claude-fable-5.2",
+    "name": "[OR] Anthropic: Claude Fable 5.2",
+    "providerId": "anthropic",
+    "family": "anthropic",
+    "description": "Claude Fable 5.2 is Anthropic's most capable model for the most demanding technical work, with gains over Fable 5.1 in coding, reasoning, and vision. In prerelease testing it completed otherwise-infeasible...",
+    "status": "active",
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "file"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 8,
+        "outputPricePer1M": 40,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-anthropic-claude-fable-5.2:batch",
+    "name": "[OR] Anthropic: Claude Fable 5.2 (batch)",
+    "providerId": "anthropic",
+    "family": "anthropic",
+    "description": "Claude Fable 5.2 is Anthropic's most capable model for the most demanding technical work, with gains over Fable 5.1 in coding, reasoning, and vision. In prerelease testing it completed otherwise-infeasible...",
+    "status": "active",
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "file"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 4,
+        "outputPricePer1M": 20,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-meta-muse-ember",
+    "name": "[OR] Meta: Muse Ember",
+    "providerId": "meta",
+    "family": "meta",
+    "description": "Muse Ember is the smallest and most efficient model from Meta that’s designed for complex reasoning execution and the work agents repeat all day: tool calls, coding agent subtasks, routing,...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 524288,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video",
+        "file",
+        "audio"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.1,
+        "outputPricePer1M": 0.5,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-anthropic-claude-mythos-5.2",
+    "name": "[OR] Anthropic: Claude Mythos 5.2",
+    "providerId": "anthropic",
+    "family": "anthropic",
+    "description": "Claude Mythos 5.2 is the same model as Claude Fable 5.2, offered by Anthropic to organizations verified through its verification programs (such as the Cyber Verification Program) for defensive cybersecurity...",
+    "status": "active",
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "file"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 8,
+        "outputPricePer1M": 40,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-liquid-lfm-3-1.7b",
+    "name": "[OR] LiquidAI: LFM3-1.7B",
+    "providerId": "liquid",
+    "family": "liquid",
+    "description": "A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it answers. Prompts and outputs may be retained and used...",
+    "status": "active",
+    "contextWindow": 262144,
+    "maxOutputTokens": 8192,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.08,
+        "outputPricePer1M": 0.2,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-liquid-lfm-3-1.7b:free",
+    "name": "[OR] LiquidAI: LFM3-1.7B (free)",
+    "providerId": "liquid",
+    "family": "liquid",
+    "description": "A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it answers. Prompts and outputs may be retained and used...",
+    "status": "active",
+    "contextWindow": 262144,
+    "maxOutputTokens": 8192,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0,
+        "outputPricePer1M": 0,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-google-gemini-omni-1.2-flash",
+    "name": "[OR] Google: Gemini Omni 1.2 Flash",
+    "providerId": "google",
+    "family": "google",
+    "description": "Gemini Omni 1.2 Flash is Google's native multimodal video generation and editing model, the successor to Gemini Omni 1.1 Flash. It generates clips up to 15 seconds long with native...",
+    "status": "active",
+    "contextWindow": 131072,
+    "maxOutputTokens": 65536,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text",
+        "video"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 1.5,
+        "outputPricePer1M": 9,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-kt-midm-k-3.0-pro",
+    "name": "[OR] KT: Mi:dm K 3.0 Pro",
+    "providerId": "kt",
+    "family": "kt",
+    "description": "Mi:dm K 3.0 Pro is a Mixture-of-Experts reasoning model from KT, with 120B total and 12B active parameters. It uses a hybrid architecture that mixes Mamba, MoE and attention layers.",
+    "status": "active",
+    "contextWindow": 261795,
+    "maxOutputTokens": 235615,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.2,
+        "outputPricePer1M": 0.8,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-google-gemini-omni-1.1-flash",
+    "name": "[OR] Google: Gemini Omni 1.1 Flash",
+    "providerId": "google",
+    "family": "google",
+    "description": "Gemini Omni 1.1 Flash is Google's native multimodal video generation and editing model, the generally available successor to Gemini Omni Flash Preview. It is suited for text-to-video, image-to-video, first and...",
+    "status": "active",
+    "contextWindow": 131072,
+    "maxOutputTokens": 65536,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text",
+        "video"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 1.5,
+        "outputPricePer1M": 9,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-ricursiveai-ripple-65b-preview",
+    "name": "[OR] Ricursive: Ripple 65B Preview",
+    "providerId": "ricursiveai",
+    "family": "ricursiveai",
+    "description": "Ripple-65B-Preview by ricursiveAI, a 65B model with native tool calling, served in BF16.",
+    "status": "active",
+    "contextWindow": 131072,
+    "maxOutputTokens": 117964,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.2,
+        "outputPricePer1M": 0.6,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -57,27 +2375,23 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.417,
         "outputPricePer1M": 1.2505,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
   },
   {
-    "id": "or-stealth-crouton-alpha",
-    "name": "[OR] Crouton Alpha",
-    "providerId": "stealth",
-    "family": "stealth",
-    "description": "Crouton Alpha is a lightweight model built for scalable coding, agentic, and multimodal workflows. It's ideal for executing agentic sub-tasks, tool use, and document analysis in high-volume, repeated work. Developers...",
+    "id": "or-motif-technologies-motif-3",
+    "name": "[OR] Motif Technologies: Motif 3",
+    "providerId": "motif-technologies",
+    "family": "motif-technologies",
+    "description": "Motif 3 is a Mixture-of-Experts language model from Motif Technologies, with 314B total and 13.2B active parameters. It is a general-purpose multilingual model for English and Korean, particularly strong at...",
     "status": "active",
-    "contextWindow": 1048576,
-    "maxOutputTokens": 943718,
+    "contextWindow": 262144,
+    "maxOutputTokens": 235929,
     "modalities": {
       "input": [
-        "text",
-        "image",
-        "video",
-        "file",
-        "audio"
+        "text"
       ],
       "output": [
         "text"
@@ -88,10 +2402,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0,
-        "outputPricePer1M": 0,
+        "inputPricePer1M": 0.3,
+        "outputPricePer1M": 1.2,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -123,20 +2437,20 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.37,
         "outputPricePer1M": 1.25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
   },
   {
-    "id": "or-particle-ai-particle-1",
-    "name": "[OR] Particle AI: Particle-1",
-    "providerId": "particle-ai",
-    "family": "particle-ai",
-    "description": "Particle-1 is a token-efficient agentic coding model from Particle AI, post-trained on DeepSeek V4.1 Flash. It is suited for software engineering work such as terminal workflows, codebase changes, and data...",
+    "id": "or-openai-gpt-5.6-cyber",
+    "name": "[OR] OpenAI: GPT-5.6 Cyber",
+    "providerId": "openai",
+    "family": "openai",
+    "description": "GPT-5.6 Cyber is OpenAI's purpose-trained cybersecurity model for approved defenders conducting authorized vulnerability research, exploit validation, and security testing. It accepts text and image input, produces text, supports reasoning, and...",
     "status": "active",
-    "contextWindow": 1048576,
-    "maxOutputTokens": 131072,
+    "contextWindow": 400000,
+    "maxOutputTokens": 128000,
     "modalities": {
       "input": [
         "text",
@@ -151,10 +2465,105 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.049999999999999996,
+        "inputPricePer1M": 12.5,
+        "outputPricePer1M": 75,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-anthropic-claude-mythos-5",
+    "name": "[OR] Anthropic: Claude Mythos 5",
+    "providerId": "anthropic",
+    "family": "anthropic",
+    "description": "Claude Mythos 5 is the same model as Claude Fable 5, offered by Anthropic to organizations verified through its verification programs (such as the Cyber Verification Program) for defensive cybersecurity...",
+    "status": "active",
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "file"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 10,
+        "outputPricePer1M": 50,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-anthropic-claude-mythos-5.1",
+    "name": "[OR] Anthropic: Claude Mythos 5.1",
+    "providerId": "anthropic",
+    "family": "anthropic",
+    "description": "Claude Mythos 5.1 is the same model as Claude Fable 5.1, offered by Anthropic to organizations verified through its verification programs (such as the Cyber Verification Program) for defensive cybersecurity...",
+    "status": "active",
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "file"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 10,
+        "outputPricePer1M": 50,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-particle-ai-particle-1",
+    "name": "[OR] Particle AI: Particle-1",
+    "providerId": "particle-ai",
+    "family": "particle-ai",
+    "description": "Particle-1 is a token-efficient agentic coding model from Particle AI, post-trained on DeepSeek V4.1 Flash. It is suited for software engineering work such as terminal workflows, codebase changes, and data...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.07,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -186,7 +2595,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -218,7 +2627,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.5,
         "outputPricePer1M": 2.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -250,7 +2659,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -282,7 +2691,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.5,
         "outputPricePer1M": 2.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -311,26 +2720,28 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 2,
-        "outputPricePer1M": 10,
+        "inputPricePer1M": 0.2298,
+        "outputPricePer1M": 8.991,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
   },
   {
-    "id": "or-recursive-flint-v1.0:free",
-    "name": "[OR] Recursive: Flint (free)",
-    "providerId": "recursive",
-    "family": "recursive",
-    "description": "Flint is an open-weight mixture-of-experts model from Recursive, with about 2.5B active parameters out of 40B total, built by Recursive's autoresearch system Eureka Machine for coding agents. It is suited...",
+    "id": "or-moonshotai-kimi-k3.1-pro:batch",
+    "name": "[OR] MoonshotAI: Kimi K3.1 Pro (batch)",
+    "providerId": "moonshotai",
+    "family": "moonshotai",
+    "description": "Kimi K3.1 Pro is Moonshot AI's flagship open-weight multimodal reasoning model and a post-trained successor to Kimi K3, with a 1M-token context window. It is built for long-horizon coding, 3D...",
     "status": "active",
-    "contextWindow": 262144,
-    "maxOutputTokens": 235929,
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
     "modalities": {
       "input": [
-        "text"
+        "text",
+        "image",
+        "video"
       ],
       "output": [
         "text"
@@ -341,10 +2752,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0,
-        "outputPricePer1M": 0,
+        "inputPricePer1M": 0.372,
+        "outputPricePer1M": 5.583,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -376,7 +2787,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -404,10 +2815,72 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.15,
-        "outputPricePer1M": 0.6,
+        "inputPricePer1M": 0.098,
+        "outputPricePer1M": 0.294,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-deepseek-deepseek-v4.1-flash-1017:batch",
+    "name": "[OR] DeepSeek: DeepSeek V4.1 Flash 1017 (batch)",
+    "providerId": "deepseek",
+    "family": "deepseek",
+    "description": "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the `deepseek-flash` API model name. V4.1 Flash is a sparse mixture-of-experts model...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.035,
+        "outputPricePer1M": 0.149,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-deepseek-deepseek-v4.1-flash-1017:tee",
+    "name": "[OR] DeepSeek: DeepSeek V4.1 Flash 1017 (TEE)",
+    "providerId": "deepseek",
+    "family": "deepseek",
+    "description": "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the `deepseek-flash` API model name. V4.1 Flash is a sparse mixture-of-experts model...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.3,
+        "outputPricePer1M": 1.2,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -439,37 +2912,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.6,
         "outputPricePer1M": 3,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-xingchen-agi-xing4.0-29b-a4b:free",
-    "name": "[OR] XingChen: Xing4.0 29B A4B (free)",
-    "providerId": "xingchen-agi",
-    "family": "xingchen-agi",
-    "description": "Xing4.0-29B-A4B is an open-weight mixture-of-experts language model from China Telecom's AI team (TeleAI) and the successor to the TeleChat series. It has 29B total parameters with 4B active per token...",
-    "status": "active",
-    "contextWindow": 262144,
-    "maxOutputTokens": 235929,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0,
-        "outputPricePer1M": 0,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -496,40 +2939,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.25,
-        "outputPricePer1M": 1,
+        "inputPricePer1M": 0.125,
+        "outputPricePer1M": 0.4,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-inception-mercury-3",
-    "name": "[OR] Inception: Mercury 3",
-    "providerId": "inception",
-    "family": "inception",
-    "description": "Mercury 3 is a diffusion-based language model from Inception, and the lab's most capable model to date. It is suited for agentic workflows and real-time applications where latency compounds, such...",
-    "status": "active",
-    "contextWindow": 1000000,
-    "maxOutputTokens": 131072,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.09999999999999999,
-        "outputPricePer1M": 0.35,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -560,69 +2973,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.08,
         "outputPricePer1M": 0.13,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-moondream-moondream3-preview",
-    "name": "[OR] Moondream: Moondream 3 Preview",
-    "providerId": "moondream",
-    "family": "moondream",
-    "description": "Moondream 3 Preview is a vision-language model from Moondream with 9B total parameters and 2B active (mixture-of-experts). It handles visual question answering, captioning, OCR, and visual reasoning over images, with...",
-    "status": "active",
-    "contextWindow": 32000,
-    "maxOutputTokens": 4096,
-    "modalities": {
-      "input": [
-        "text",
-        "image"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.3,
-        "outputPricePer1M": 2.5,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-moondream-moondream3.1-9b-a2b",
-    "name": "[OR] Moondream: Moondream 3.1",
-    "providerId": "moondream",
-    "family": "moondream",
-    "description": "Moondream 3.1 is a vision-language model from Moondream, the successor to Moondream 3 Preview, with 9B total parameters and 2B active (mixture-of-experts). It handles visual question answering, captioning, OCR, and...",
-    "status": "active",
-    "contextWindow": 32000,
-    "maxOutputTokens": 4096,
-    "modalities": {
-      "input": [
-        "text",
-        "image"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.3,
-        "outputPricePer1M": 2.5,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -656,7 +3007,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 4.25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -686,9 +3037,9 @@ export const orModels: TokenomicsModel[] = [
     "pricing": [
       {
         "inputPricePer1M": 0.15,
-        "outputPricePer1M": 0.5,
+        "outputPricePer1M": 0.47,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -720,38 +3071,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-unbiased-pareto-26.10",
-    "name": "[OR] Pareto 26.10",
-    "providerId": "unbiased",
-    "family": "unbiased",
-    "description": "Pareto is a multimodal composite model built for research, coding, and agentic workflows, while delivering frontier-level performance across a broad range of general-purpose tasks.",
-    "status": "active",
-    "contextWindow": 1048576,
-    "maxOutputTokens": 131072,
-    "modalities": {
-      "input": [
-        "text",
-        "image"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.7999999999999999,
-        "outputPricePer1M": 3.1999999999999997,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -763,39 +3083,8 @@ export const orModels: TokenomicsModel[] = [
     "family": "~unbiased",
     "description": "This model always redirects to the latest model in the Pareto family.",
     "status": "active",
-    "contextWindow": 1048576,
-    "maxOutputTokens": 131072,
-    "modalities": {
-      "input": [
-        "text",
-        "image"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.7999999999999999,
-        "outputPricePer1M": 3.1999999999999997,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-unbiased-pareto-26.9",
-    "name": "[OR] Pareto 26.9",
-    "providerId": "unbiased",
-    "family": "unbiased",
-    "description": "Pareto is a multimodal composite model built for research, coding, and agentic workflows, while delivering frontier-level performance across a broad range of general-purpose tasks.",
-    "status": "active",
     "contextWindow": 262144,
-    "maxOutputTokens": 131072,
+    "maxOutputTokens": 0,
     "modalities": {
       "input": [
         "text",
@@ -810,10 +3099,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 2.5,
-        "outputPricePer1M": 7.5,
+        "inputPricePer1M": -1000000,
+        "outputPricePer1M": -1000000,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -840,10 +3129,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.049999999999999996,
+        "inputPricePer1M": 0.05,
         "outputPricePer1M": 0.7,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -874,10 +3163,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 2,
-        "outputPricePer1M": 10,
+        "inputPricePer1M": 4,
+        "outputPricePer1M": 20,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -890,7 +3179,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "Gemini 4 Argon is Google's flagship reasoning model, built for complex software engineering, deep mathematical and scientific problem solving, and autonomous multi-step agents. Google trained it to keep context across...",
     "status": "active",
     "contextWindow": 1048576,
-    "maxOutputTokens": 943718,
+    "maxOutputTokens": 32768,
     "modalities": {
       "input": [
         "audio",
@@ -908,10 +3197,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 1,
-        "outputPricePer1M": 5,
+        "inputPricePer1M": 2,
+        "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -943,7 +3232,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.04,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -975,7 +3264,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.04,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1009,39 +3298,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 4,
         "outputPricePer1M": 20,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-stepfun-step-5-preview",
-    "name": "[OR] StepFun: Step 5 Preview",
-    "providerId": "stepfun",
-    "family": "stepfun",
-    "description": "Step 5 Preview is StepFun's flagship model for agentic work, built on a sparse Mixture-of-Experts architecture (27B active / 600B total parameters). It performs strongly in software engineering and professional...",
-    "status": "active",
-    "contextWindow": 1048576,
-    "maxOutputTokens": 64000,
-    "modalities": {
-      "input": [
-        "text",
-        "image",
-        "video"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 1,
-        "outputPricePer1M": 2.7,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1070,10 +3327,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.09999999999999999,
+        "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1102,10 +3359,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.049999999999999996,
+        "inputPricePer1M": 0.05,
         "outputPricePer1M": 0.25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1137,7 +3394,39 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.5,
         "outputPricePer1M": 7.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-google-gemini-nano-banana-2.1:batch",
+    "name": "[OR] Google: Nano Banana 2.1 (batch)",
+    "providerId": "google",
+    "family": "google",
+    "description": "Nano Banana 2.1 (Gemini Nano Banana 2.1) is Google's image generation and editing model on the Flash tier, succeeding Nano Banana 2 and Nano Banana Pro. It improves product recontextualization,...",
+    "status": "active",
+    "contextWindow": 65536,
+    "maxOutputTokens": 58982,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "image",
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.75,
+        "outputPricePer1M": 3.75,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1166,9 +3455,9 @@ export const orModels: TokenomicsModel[] = [
     "pricing": [
       {
         "inputPricePer1M": 0.7,
-        "outputPricePer1M": 2.0999999999999996,
+        "outputPricePer1M": 2.1,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1180,7 +3469,7 @@ export const orModels: TokenomicsModel[] = [
     "family": "inclusionai",
     "description": "Ling 3.1 Flash is a hybrid reasoning mixture-of-experts model from inclusionAI, with 25B active parameters out of 560B total.",
     "status": "active",
-    "contextWindow": 1000000,
+    "contextWindow": 1048576,
     "maxOutputTokens": 262144,
     "modalities": {
       "input": [
@@ -1196,9 +3485,9 @@ export const orModels: TokenomicsModel[] = [
     "pricing": [
       {
         "inputPricePer1M": 0.075,
-        "outputPricePer1M": 0.22499999999999998,
+        "outputPricePer1M": 0.225,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1230,7 +3519,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1262,7 +3551,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1294,7 +3583,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1326,7 +3615,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1358,7 +3647,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1390,7 +3679,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1423,7 +3712,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 1.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1454,7 +3743,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 3,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1481,10 +3770,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 2.8,
-        "outputPricePer1M": 8.8,
+        "inputPricePer1M": 1.68,
+        "outputPricePer1M": 5.28,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1516,7 +3805,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 4,
         "outputPricePer1M": 12,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1546,7 +3835,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.7,
         "outputPricePer1M": 1.4,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1576,37 +3865,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 3,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-upstage-solar-mini4",
-    "name": "[OR] Upstage: Solar Mini 4",
-    "providerId": "upstage",
-    "family": "upstage",
-    "description": "Solar Mini 4 is Upstage's compact, cost-efficient language model, a 35B-parameter mixture-of-experts with 3B active parameters and a 524K context window. It is built for agentic use cases where response...",
-    "status": "active",
-    "contextWindow": 524288,
-    "maxOutputTokens": 131072,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.049999999999999996,
-        "outputPricePer1M": 0.19999999999999998,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1637,7 +3896,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 1.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1666,10 +3925,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.09999999999999999,
+        "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1698,10 +3957,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.049999999999999996,
+        "inputPricePer1M": 0.05,
         "outputPricePer1M": 0.25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1730,10 +3989,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.09999999999999999,
+        "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1762,10 +4021,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.049999999999999996,
+        "inputPricePer1M": 0.05,
         "outputPricePer1M": 0.25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1797,7 +4056,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1829,7 +4088,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1861,7 +4120,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1893,7 +4152,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1925,7 +4184,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 4,
         "outputPricePer1M": 20,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1957,7 +4216,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1990,7 +4249,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 4.35,
         "outputPricePer1M": 8.7,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2002,7 +4261,7 @@ export const orModels: TokenomicsModel[] = [
     "family": "xiaomi",
     "description": "MiMo-V2.6-Flash is an open-source foundation model developed by Xiaomi. Built on a Mixture-of-Experts architecture with 309B total parameters and 15B activated per token, it employs a hybrid attention mechanism for...",
     "status": "active",
-    "contextWindow": 1050000,
+    "contextWindow": 1048576,
     "maxOutputTokens": 131072,
     "modalities": {
       "input": [
@@ -2023,7 +4282,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.14,
         "outputPricePer1M": 0.28,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2035,7 +4294,7 @@ export const orModels: TokenomicsModel[] = [
     "family": "xiaomi",
     "description": "MiMo-V2.6-Pro is the flagship foundation model developed by Xiaomi. Built at a scale of over 1T parameters, it is designed to push the ceiling of capability for the most demanding...",
     "status": "active",
-    "contextWindow": 1050000,
+    "contextWindow": 1048576,
     "maxOutputTokens": 131072,
     "modalities": {
       "input": [
@@ -2056,17 +4315,17 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.435,
         "outputPricePer1M": 0.87,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
   },
   {
     "id": "or-x-ai-grok-4.7",
-    "name": "[OR] SpaceXAI: Grok 4.7",
+    "name": "[OR] SpaceXSI: Grok 4.7",
     "providerId": "x-ai",
     "family": "x-ai",
-    "description": "Grok 4.7 is SpaceXAI's flagship model for coding, agentic tasks, and knowledge work, succeeding Grok 4.6. It is particularly strong at long-running software engineering tasks, verifying its own work, and...",
+    "description": "Grok 4.7 is SpaceXSI's flagship model for coding, agentic tasks, and knowledge work, succeeding Grok 4.6. It is particularly strong at long-running software engineering tasks, verifying its own work, and...",
     "status": "active",
     "contextWindow": 500000,
     "maxOutputTokens": 450000,
@@ -2088,17 +4347,17 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
   },
   {
     "id": "or-x-ai-grok-4.7:batch",
-    "name": "[OR] SpaceXAI: Grok 4.7 (batch)",
+    "name": "[OR] SpaceXSI: Grok 4.7 (batch)",
     "providerId": "x-ai",
     "family": "x-ai",
-    "description": "Grok 4.7 is SpaceXAI's flagship model for coding, agentic tasks, and knowledge work, succeeding Grok 4.6. It is particularly strong at long-running software engineering tasks, verifying its own work, and...",
+    "description": "Grok 4.7 is SpaceXSI's flagship model for coding, agentic tasks, and knowledge work, succeeding Grok 4.6. It is particularly strong at long-running software engineering tasks, verifying its own work, and...",
     "status": "active",
     "contextWindow": 500000,
     "maxOutputTokens": 450000,
@@ -2117,10 +4376,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 1.5999999999999999,
+        "inputPricePer1M": 1.6,
         "outputPricePer1M": 4.8,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2153,7 +4412,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.47,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2184,7 +4443,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.075,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2216,7 +4475,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.37,
         "outputPricePer1M": 1.25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2243,10 +4502,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.0927,
-        "outputPricePer1M": 8,
+        "inputPricePer1M": 0.66,
+        "outputPricePer1M": 1.98,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2274,10 +4533,41 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.006,
-        "outputPricePer1M": 0.5,
+        "inputPricePer1M": 0.034,
+        "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-~deepseek-deepseek-flash-latest:tee",
+    "name": "[OR] DeepSeek: DeepSeek Flash Latest (TEE)",
+    "providerId": "~deepseek",
+    "family": "~deepseek",
+    "description": "This model always redirects to the latest model in the DeepSeek Flash family.",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 393216,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.55,
+        "outputPricePer1M": 1.4,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2307,7 +4597,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.03,
         "outputPricePer1M": 0.15,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2334,10 +4624,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.049999999999999996,
-        "outputPricePer1M": 0.22999999999999998,
+        "inputPricePer1M": 0.05,
+        "outputPricePer1M": 0.23,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2355,7 +4645,8 @@ export const orModels: TokenomicsModel[] = [
       "input": [
         "file",
         "image",
-        "text"
+        "text",
+        "audio"
       ],
       "output": [
         "text"
@@ -2366,10 +4657,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 10,
-        "outputPricePer1M": 50,
+        "inputPricePer1M": 8,
+        "outputPricePer1M": 40,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2401,7 +4692,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2433,7 +4724,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2462,10 +4753,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.09999999999999999,
+        "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2497,7 +4788,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 30,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2529,39 +4820,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-inclusionai-ling-3.0-flash-vl",
-    "name": "[OR] inclusionAI: Ling 3.0 Flash VL",
-    "providerId": "inclusionai",
-    "family": "inclusionai",
-    "description": "Ling 3.0 Flash VL builds on Ling 3.0 Flash (124B total / 5.5B active MoE from InclusionAI), further strengthening its language capabilities while adding native visual perception and advanced visual...",
-    "status": "active",
-    "contextWindow": 131072,
-    "maxOutputTokens": 32768,
-    "modalities": {
-      "input": [
-        "text",
-        "image",
-        "video"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.06,
-        "outputPricePer1M": 0.18,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2589,10 +4848,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.045,
-        "outputPricePer1M": 0.5,
+        "inputPricePer1M": 0.13,
+        "outputPricePer1M": 0.59,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2605,7 +4864,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "DeepSeek V4.1 Flash is a sparse mixture-of-experts model from DeepSeek, and the first built on the company's Causal Encoder-Decoder (CED) architecture. It activates 8B parameters on input and 16B on...",
     "status": "active",
     "contextWindow": 1048576,
-    "maxOutputTokens": 131072,
+    "maxOutputTokens": 384000,
     "modalities": {
       "input": [
         "text",
@@ -2620,102 +4879,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.112,
-        "outputPricePer1M": 0.33599999999999997,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-inception-mercury-2.5",
-    "name": "[OR] Inception: Mercury 2.5",
-    "providerId": "inception",
-    "family": "inception",
-    "description": "Mercury 2.5 is the fastest reasoning LLM, and the latest diffusion LLM (dLLM) from Inception. Instead of generating tokens sequentially, Mercury 2.5 produces and refines multiple tokens in parallel, achieving...",
-    "status": "active",
-    "contextWindow": 260000,
-    "maxOutputTokens": 65536,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.04,
+        "inputPricePer1M": 0.05,
         "outputPricePer1M": 0.15,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-nex-agi-nex-n2.5-mini",
-    "name": "[OR] Nex AGI: Nex-N2.5-Mini",
-    "providerId": "nex-agi",
-    "family": "nex-agi",
-    "description": "Nex-N2.5 is an agentic model built to turn goals into working, verified outcomes. Its core strength is agentic coding within a visual feedback loop: it can explore codebases, implement multi-file...",
-    "status": "active",
-    "contextWindow": 262144,
-    "maxOutputTokens": 235929,
-    "modalities": {
-      "input": [
-        "text",
-        "image"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.024999999999999998,
-        "outputPricePer1M": 0.09999999999999999,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-nex-agi-nex-n2.5-pro",
-    "name": "[OR] Nex AGI: Nex-N2.5-Pro",
-    "providerId": "nex-agi",
-    "family": "nex-agi",
-    "description": "Nex-N2.5 is an agentic model built to turn goals into working, verified outcomes. Its core strength is agentic coding within a visual feedback loop: it can explore codebases, implement multi-file...",
-    "status": "active",
-    "contextWindow": 262144,
-    "maxOutputTokens": 235929,
-    "modalities": {
-      "input": [
-        "text",
-        "image"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.075,
-        "outputPricePer1M": 0.25,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2747,7 +4914,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 10,
         "outputPricePer1M": 50,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2779,7 +4946,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2811,7 +4978,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 10,
         "outputPricePer1M": 50,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2843,7 +5010,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2875,26 +5042,25 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
   },
   {
-    "id": "or-meta-muse-spark-1.3-contributor",
-    "name": "[OR] Meta: Muse Spark 1.3 Contributor",
-    "providerId": "meta",
-    "family": "meta",
-    "description": "Muse Spark 1.3 Contributor is the cost-efficient contributor tier of Meta’s multimodal reasoning model for experimentation, learning, and early-stage agentic, multi-agent, and coding workflows. It is designed to track information...",
+    "id": "or-qwen-qwen3.8-max-0902:batch",
+    "name": "[OR] Qwen: Qwen3.8 Max (0902) (batch)",
+    "providerId": "qwen",
+    "family": "qwen",
+    "description": "Qwen3.8 Max 0902 is an updated snapshot of Qwen3.8 Max from Alibaba's Qwen team. It is a 2.4-trillion-parameter mixture-of-experts model that accepts text, image, and video input and returns text,...",
     "status": "active",
-    "contextWindow": 1048576,
-    "maxOutputTokens": 943718,
+    "contextWindow": 262144,
+    "maxOutputTokens": 131072,
     "modalities": {
       "input": [
         "text",
         "image",
-        "video",
-        "file"
+        "video"
       ],
       "output": [
         "text"
@@ -2905,10 +5071,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.09999999999999999,
-        "outputPricePer1M": 0.19999999999999998,
+        "inputPricePer1M": 1.15,
+        "outputPricePer1M": 3.45,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2941,7 +5107,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 4.25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2972,10 +5138,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.8250000000000001,
+        "inputPricePer1M": 0.825,
         "outputPricePer1M": 4.125,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3009,7 +5175,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.375,
         "outputPricePer1M": 1.875,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3041,7 +5207,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 10,
         "outputPricePer1M": 50,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3073,7 +5239,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3101,39 +5267,9 @@ export const orModels: TokenomicsModel[] = [
     "pricing": [
       {
         "inputPricePer1M": 0.06,
-        "outputPricePer1M": 0.25,
+        "outputPricePer1M": 0.15,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-tencent-hy4-preview",
-    "name": "[OR] Tencent: Hy4 preview",
-    "providerId": "tencent",
-    "family": "tencent",
-    "description": "Tencent: Hy4 preview is a mixture-of-experts model from Tencent, with 49B active parameters out of 770B total. It is designed for coding agents, complex tool-use workflows, and productivity tasks that...",
-    "status": "active",
-    "contextWindow": 1048576,
-    "maxOutputTokens": 64000,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.834,
-        "outputPricePer1M": 2.501,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3146,7 +5282,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "This model always redirects to the latest model in the GLM Flash family.",
     "status": "active",
     "contextWindow": 1048576,
-    "maxOutputTokens": 131072,
+    "maxOutputTokens": 943718,
     "modalities": {
       "input": [
         "text",
@@ -3162,10 +5298,42 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.0285,
-        "outputPricePer1M": 0.0923,
+        "inputPricePer1M": 0.042,
+        "outputPricePer1M": 0.184,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-~z-ai-glm-flash-latest:tee",
+    "name": "[OR] Z.ai: GLM Flash Latest (TEE)",
+    "providerId": "~z-ai",
+    "family": "~z-ai",
+    "description": "This model always redirects to the latest model in the GLM Flash family.",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.08,
+        "outputPricePer1M": 0.5,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3197,7 +5365,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.47,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3205,6 +5373,38 @@ export const orModels: TokenomicsModel[] = [
   {
     "id": "or-z-ai-glm-5.3-flash",
     "name": "[OR] Z.ai: GLM 5.3 Flash",
+    "providerId": "z-ai",
+    "family": "z-ai",
+    "description": "GLM-5.3-Flash is a native multimodal model from Z.ai. It is suited for efficient coding and long-horizon agent tasks. Its hybrid sparse and linear attention architecture maintains accurate long-context behavior while...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.042,
+        "outputPricePer1M": 0.184,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-z-ai-glm-5.3-flash:batch",
+    "name": "[OR] Z.ai: GLM 5.3 Flash (batch)",
     "providerId": "z-ai",
     "family": "z-ai",
     "description": "GLM-5.3-Flash is a native multimodal model from Z.ai. It is suited for efficient coding and long-horizon agent tasks. Its hybrid sparse and linear attention architecture maintains accurate long-context behavior while...",
@@ -3226,23 +5426,23 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.15,
-        "outputPricePer1M": 0.5,
+        "inputPricePer1M": 0.023,
+        "outputPricePer1M": 0.068,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
   },
   {
-    "id": "or-z-ai-glm-5.3-flash:batch",
-    "name": "[OR] Z.ai: GLM 5.3 Flash (batch)",
+    "id": "or-z-ai-glm-5.3-flash:tee",
+    "name": "[OR] Z.ai: GLM 5.3 Flash (TEE)",
     "providerId": "z-ai",
     "family": "z-ai",
     "description": "GLM-5.3-Flash is a native multimodal model from Z.ai. It is suited for efficient coding and long-horizon agent tasks. Its hybrid sparse and linear attention architecture maintains accurate long-context behavior while...",
     "status": "active",
     "contextWindow": 1048576,
-    "maxOutputTokens": 131072,
+    "maxOutputTokens": 943718,
     "modalities": {
       "input": [
         "text",
@@ -3258,43 +5458,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.049999999999999996,
-        "outputPricePer1M": 0.18,
+        "inputPricePer1M": 0.08,
+        "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-meta-muse-spark-1.2-contributor",
-    "name": "[OR] Meta: Muse Spark 1.2 Contributor",
-    "providerId": "meta",
-    "family": "meta",
-    "description": "Muse Spark 1.2 contributor tier is a reasoning model from Meta designed for developers who want to start building at an even lower cost. It’s meaningfully cheaper than Muse Spark...",
-    "status": "active",
-    "contextWindow": 1048576,
-    "maxOutputTokens": 943718,
-    "modalities": {
-      "input": [
-        "text",
-        "image",
-        "video",
-        "file"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.09999999999999999,
-        "outputPricePer1M": 0.19999999999999998,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3322,10 +5489,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.21559999999999999,
+        "inputPricePer1M": 0.2156,
         "outputPricePer1M": 0.6468,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3353,9 +5520,9 @@ export const orModels: TokenomicsModel[] = [
     "pricing": [
       {
         "inputPricePer1M": 0.044,
-        "outputPricePer1M": 0.17700000000000002,
+        "outputPricePer1M": 0.177,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3385,7 +5552,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.074,
         "outputPricePer1M": 0.295,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3393,6 +5560,38 @@ export const orModels: TokenomicsModel[] = [
   {
     "id": "or-~z-ai-glm-latest",
     "name": "[OR] Z.ai: GLM Latest",
+    "providerId": "~z-ai",
+    "family": "~z-ai",
+    "description": "This model always redirects to the latest GLM model from Z.ai.",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 1.4,
+        "outputPricePer1M": 4.4,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-~z-ai-glm-latest:free",
+    "name": "[OR] Z.ai: GLM Latest (free)",
     "providerId": "~z-ai",
     "family": "~z-ai",
     "description": "This model always redirects to the latest GLM model from Z.ai.",
@@ -3412,10 +5611,40 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.0699,
-        "outputPricePer1M": 1.4,
+        "inputPricePer1M": 0,
+        "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-~z-ai-glm-latest:tee",
+    "name": "[OR] Z.ai: GLM Latest (TEE)",
+    "providerId": "~z-ai",
+    "family": "~z-ai",
+    "description": "This model always redirects to the latest GLM model from Z.ai.",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 1.8,
+        "outputPricePer1M": 5.75,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3445,7 +5674,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.074,
         "outputPricePer1M": 0.295,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3472,10 +5701,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.0699,
-        "outputPricePer1M": 1.4,
+        "inputPricePer1M": 0.0774,
+        "outputPricePer1M": 1.554,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3488,7 +5717,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "GLM-5.3 is a large-scale reasoning model from Z.ai, built for complex software engineering and long-horizon agent tasks. It supports text input and output with a 1M-token context window, and improves...",
     "status": "active",
     "contextWindow": 1048576,
-    "maxOutputTokens": 131072,
+    "maxOutputTokens": 943717,
     "modalities": {
       "input": [
         "text"
@@ -3502,10 +5731,70 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.44999999999999996,
-        "outputPricePer1M": 2,
+        "inputPricePer1M": 0.28,
+        "outputPricePer1M": 1.249,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-z-ai-glm-5.3:free",
+    "name": "[OR] Z.ai: GLM 5.3 (free)",
+    "providerId": "z-ai",
+    "family": "z-ai",
+    "description": "GLM-5.3 is a large-scale reasoning model from Z.ai, built for complex software engineering and long-horizon agent tasks. It supports text input and output with a 1M-token context window, and improves...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0,
+        "outputPricePer1M": 0,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-z-ai-glm-5.3:tee",
+    "name": "[OR] Z.ai: GLM 5.3 (TEE)",
+    "providerId": "z-ai",
+    "family": "z-ai",
+    "description": "GLM-5.3 is a large-scale reasoning model from Z.ai, built for complex software engineering and long-horizon agent tasks. It supports text input and output with a 1M-token context window, and improves...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 943718,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 1.8,
+        "outputPricePer1M": 5.75,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3534,27 +5823,28 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.15,
-        "outputPricePer1M": 1.875,
+        "inputPricePer1M": 0.06,
+        "outputPricePer1M": 1.96,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
   },
   {
-    "id": "or-dots-studio-dots-3-note-preview:free",
-    "name": "[OR] Dots Studio: Dots3-Note Preview (free)",
-    "providerId": "dots-studio",
-    "family": "dots-studio",
-    "description": "Dots3-Note Preview is an open-weight mixture-of-experts model from Dots Studio, with 16B active parameters out of 280B total. It is the lightest model in the Dots 3 family and is...",
+    "id": "or-qwen-qwen3.8-27b:batch",
+    "name": "[OR] Qwen: Qwen3.8 27B (batch)",
+    "providerId": "qwen",
+    "family": "qwen",
+    "description": "Qwen3.8 27B is an open-weight dense vision-language model from Qwen. It is suited for coding, professional workflows, research, multimodal interaction, and long-running agent tasks, with flexible thinking that can be...",
     "status": "active",
-    "contextWindow": 512000,
-    "maxOutputTokens": 460800,
+    "contextWindow": 262144,
+    "maxOutputTokens": 235929,
     "modalities": {
       "input": [
         "text",
-        "image"
+        "image",
+        "video"
       ],
       "output": [
         "text"
@@ -3565,10 +5855,42 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0,
-        "outputPricePer1M": 0,
+        "inputPricePer1M": 0.16,
+        "outputPricePer1M": 2,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-qwen-qwen3.8-27b:tee",
+    "name": "[OR] Qwen: Qwen3.8 27B (TEE)",
+    "providerId": "qwen",
+    "family": "qwen",
+    "description": "Qwen3.8 27B is an open-weight dense vision-language model from Qwen. It is suited for coding, professional workflows, research, multimodal interaction, and long-running agent tasks, with flexible thinking that can be...",
+    "status": "active",
+    "contextWindow": 262144,
+    "maxOutputTokens": 65536,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.04,
+        "outputPricePer1M": 1.25,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3602,7 +5924,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.75,
         "outputPricePer1M": 3.75,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3636,7 +5958,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.375,
         "outputPricePer1M": 1.875,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3668,7 +5990,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.5,
         "outputPricePer1M": 2.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3680,8 +6002,8 @@ export const orModels: TokenomicsModel[] = [
     "family": "qwen",
     "description": "Qwen3.8 2.4T A95B is an open-weight sparse mixture-of-experts model from Qwen and the open-weight variant of [Qwen3.8 Max](/qwen/qwen3.8-max), with 95 billion active parameters out of 2.4 trillion total. It is...",
     "status": "active",
-    "contextWindow": 1048576,
-    "maxOutputTokens": 131072,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 900000,
     "modalities": {
       "input": [
         "text"
@@ -3698,39 +6020,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-bytedance-seed-seed-2.0-code",
-    "name": "[OR] ByteDance Seed: Seed-2.0-Code",
-    "providerId": "bytedance-seed",
-    "family": "bytedance-seed",
-    "description": "Seed 2.0 Code is a model from ByteDance Seed optimized for agentic coding. It is suited for frontend development, multilingual programming tasks, and coding-agent workflows in tools such as Claude...",
-    "status": "active",
-    "contextWindow": 262144,
-    "maxOutputTokens": 131072,
-    "modalities": {
-      "input": [
-        "text",
-        "image",
-        "video"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.5,
-        "outputPricePer1M": 3,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3743,7 +6033,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "DeepSeek V4 Pro 0813 is a large-scale mixture-of-experts model from DeepSeek. This is the GA release of DeepSeek V4 Pro.",
     "status": "active",
     "contextWindow": 1048576,
-    "maxOutputTokens": 943718,
+    "maxOutputTokens": 393216,
     "modalities": {
       "input": [
         "text"
@@ -3757,20 +6047,20 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.103,
-        "outputPricePer1M": 4.109999999999999,
+        "inputPricePer1M": 0.66,
+        "outputPricePer1M": 1.98,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
   },
   {
     "id": "or-x-ai-grok-4.6",
-    "name": "[OR] SpaceXAI: Grok 4.6",
+    "name": "[OR] SpaceXSI: Grok 4.6",
     "providerId": "x-ai",
     "family": "x-ai",
-    "description": "Grok 4.6 is a model from SpaceXAI with frontier performance on coding, knowledge work, and STEM. It is succeeded by [Grok 4.7](/x-ai/grok-4.7).",
+    "description": "Grok 4.6 is a model from SpaceXSI with frontier performance on coding, knowledge work, and STEM. It is succeeded by [Grok 4.7](/x-ai/grok-4.7).",
     "status": "active",
     "contextWindow": 500000,
     "maxOutputTokens": 450000,
@@ -3792,17 +6082,17 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
   },
   {
     "id": "or-x-ai-grok-4.6:batch",
-    "name": "[OR] SpaceXAI: Grok 4.6 (batch)",
+    "name": "[OR] SpaceXSI: Grok 4.6 (batch)",
     "providerId": "x-ai",
     "family": "x-ai",
-    "description": "Grok 4.6 is a model from SpaceXAI with frontier performance on coding, knowledge work, and STEM. It is succeeded by [Grok 4.7](/x-ai/grok-4.7).",
+    "description": "Grok 4.6 is a model from SpaceXSI with frontier performance on coding, knowledge work, and STEM. It is succeeded by [Grok 4.7](/x-ai/grok-4.7).",
     "status": "active",
     "contextWindow": 500000,
     "maxOutputTokens": 450000,
@@ -3821,70 +6111,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 1.5999999999999999,
+        "inputPricePer1M": 1.6,
         "outputPricePer1M": 4.8,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-liquid-lfm-2.5-2.6b",
-    "name": "[OR] LiquidAI: LFM2.5-2.6B",
-    "providerId": "liquid",
-    "family": "liquid",
-    "description": "LFM2.5-2.6B is a compact reasoning model from Liquid AI. It is suited for agent workflows, data extraction, RAG, and long-context processing. Liquid advises against using it for agentic coding or...",
-    "status": "active",
-    "contextWindow": 128000,
-    "maxOutputTokens": 8192,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.35,
-        "outputPricePer1M": 0.5,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-liquid-lfm-2.5-2.6b:free",
-    "name": "[OR] LiquidAI: LFM2.5-2.6B (free)",
-    "providerId": "liquid",
-    "family": "liquid",
-    "description": "LFM2.5-2.6B is a compact reasoning model from Liquid AI. It is suited for agent workflows, data extraction, RAG, and long-context processing. Liquid advises against using it for agentic coding or...",
-    "status": "active",
-    "contextWindow": 65536,
-    "maxOutputTokens": 8192,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0,
-        "outputPricePer1M": 0,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3911,10 +6141,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.07,
-        "outputPricePer1M": 0.19999999999999998,
+        "inputPricePer1M": 0.025,
+        "outputPricePer1M": 0.1,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3944,7 +6174,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3973,10 +6203,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.95,
-        "outputPricePer1M": 4,
+        "inputPricePer1M": 1.9,
+        "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4006,7 +6236,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4037,23 +6267,24 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 1.2,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
   },
   {
-    "id": "or-inclusionai-ling-3.0-tiny",
-    "name": "[OR] inclusionAI: Ling 3.0 Tiny",
-    "providerId": "inclusionai",
-    "family": "inclusionai",
-    "description": "Ling 3.0 Tiny is a mixture-of-experts model from InclusionAI, with 1.3B active parameters out of 7.9B total. It is designed for responsive agents, instruction following, and multi-turn conversations, with switchable...",
+    "id": "or-meta-muse-glimmer-30b:batch",
+    "name": "[OR] Meta: Muse Glimmer 30B (batch)",
+    "providerId": "meta",
+    "family": "meta",
+    "description": "Muse Glimmer 30B is a dense, open-weight multimodal model from Meta Superintelligence Labs, distilled from Muse Spark and optimized for autonomous agents on consumer hardware. It is suited for long-horizon...",
     "status": "active",
-    "contextWindow": 262144,
-    "maxOutputTokens": 250000,
+    "contextWindow": 131072,
+    "maxOutputTokens": 16384,
     "modalities": {
       "input": [
-        "text"
+        "text",
+        "image"
       ],
       "output": [
         "text"
@@ -4064,10 +6295,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.015,
-        "outputPricePer1M": 0.045,
+        "inputPricePer1M": 0.24,
+        "outputPricePer1M": 0.96,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4100,7 +6331,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 4.25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4113,7 +6344,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "This model always redirects to the latest model in the DeepSeek V4 Flash family.",
     "status": "active",
     "contextWindow": 1048576,
-    "maxOutputTokens": 131072,
+    "maxOutputTokens": 384000,
     "modalities": {
       "input": [
         "text"
@@ -4127,10 +6358,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.055,
-        "outputPricePer1M": 0.165,
+        "inputPricePer1M": 0.06,
+        "outputPricePer1M": 0.18,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4143,7 +6374,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "DeepSeek V4 Flash 0731 is a sparse mixture-of-experts model from DeepSeek, with 13B active parameters out of 284B total. This re-post-trained revision is suited for coding, reasoning, and agent workflows....",
     "status": "active",
     "contextWindow": 1048576,
-    "maxOutputTokens": 943718,
+    "maxOutputTokens": 384000,
     "modalities": {
       "input": [
         "text"
@@ -4157,10 +6388,40 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.0553,
-        "outputPricePer1M": 0.3,
+        "inputPricePer1M": 0.06,
+        "outputPricePer1M": 0.18,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-deepseek-deepseek-v4-flash-0731:batch",
+    "name": "[OR] DeepSeek: DeepSeek V4 Flash 0731 (batch)",
+    "providerId": "deepseek",
+    "family": "deepseek",
+    "description": "DeepSeek V4 Flash 0731 is a sparse mixture-of-experts model from DeepSeek, with 13B active parameters out of 284B total. This re-post-trained revision is suited for coding, reasoning, and agent workflows....",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 384000,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.048,
+        "outputPricePer1M": 0.144,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4189,10 +6450,42 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.44999999999999996,
+        "inputPricePer1M": 0.45,
         "outputPricePer1M": 1.2,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-thinkingmachines-inkling-small:batch",
+    "name": "[OR] Thinking Machines: Inkling Small (batch)",
+    "providerId": "thinkingmachines",
+    "family": "thinkingmachines",
+    "description": "Inkling Small is an open-weight multimodal mixture-of-experts model from Thinking Machines Lab, with 12B active parameters out of 276B total. It is positioned as the smaller, more efficient member of...",
+    "status": "active",
+    "contextWindow": 524288,
+    "maxOutputTokens": 262144,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "audio"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.36,
+        "outputPricePer1M": 0.96,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4224,7 +6517,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.03,
         "outputPricePer1M": 0.13,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4256,7 +6549,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4288,7 +6581,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 12.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4315,10 +6608,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.020999999999999998,
+        "inputPricePer1M": 0.021,
         "outputPricePer1M": 0.063,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4352,7 +6645,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.75,
         "outputPricePer1M": 3.75,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4386,7 +6679,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.375,
         "outputPricePer1M": 1.875,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4420,7 +6713,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 2.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4454,37 +6747,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 1.25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-meituan-longcat-2.0",
-    "name": "[OR] Meituan: LongCat 2.0",
-    "providerId": "meituan",
-    "family": "meituan",
-    "description": "LongCat 2.0 is a sparse mixture-of-experts language model from Meituan, with 48B active parameters out of 1.6T total. It is suited for coding, repository-level changes, long-horizon problem solving, and agentic...",
-    "status": "active",
-    "contextWindow": 1048756,
-    "maxOutputTokens": 262144,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.3,
-        "outputPricePer1M": 1.2,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4496,8 +6759,8 @@ export const orModels: TokenomicsModel[] = [
     "family": "thinkingmachines",
     "description": "Inkling is an open-weight multimodal mixture-of-experts model from Thinking Machines Lab, with 41B active parameters out of 975B total. It is designed for general-purpose reasoning, coding, agentic and tool-use systems,...",
     "status": "active",
-    "contextWindow": 524288,
-    "maxOutputTokens": 471859,
+    "contextWindow": 1048576,
+    "maxOutputTokens": 262144,
     "modalities": {
       "input": [
         "text",
@@ -4513,10 +6776,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 1,
-        "outputPricePer1M": 4.05,
+        "inputPricePer1M": 1.2,
+        "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4546,9 +6809,9 @@ export const orModels: TokenomicsModel[] = [
     "pricing": [
       {
         "inputPricePer1M": 0.192,
-        "outputPricePer1M": 16,
+        "outputPricePer1M": 15.9,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4577,10 +6840,42 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 2.2800000000000002,
-        "outputPricePer1M": 11.399999999999999,
+        "inputPricePer1M": 2.28,
+        "outputPricePer1M": 11.4,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-moonshotai-kimi-k3:tee",
+    "name": "[OR] MoonshotAI: Kimi K3 (TEE)",
+    "providerId": "moonshotai",
+    "family": "moonshotai",
+    "description": "Kimi K3 is a 2.8T parameter open-weight multimodal reasoning model from Moonshot AI. It is suited for complex coding, knowledge work, and long-horizon agentic workflows, and is particularly strong at...",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 65535,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 1.85,
+        "outputPricePer1M": 9.5,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4613,7 +6908,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 4.25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4642,10 +6937,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.19999999999999998,
+        "inputPricePer1M": 0.2,
         "outputPricePer1M": 1.2,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4674,10 +6969,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.09999999999999999,
+        "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4706,10 +7001,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.19999999999999998,
+        "inputPricePer1M": 0.2,
         "outputPricePer1M": 1.2,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4738,10 +7033,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.09999999999999999,
+        "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4773,7 +7068,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 12,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4805,7 +7100,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4837,7 +7132,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 12,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4869,7 +7164,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4898,10 +7193,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 4,
-        "outputPricePer1M": 20,
+        "inputPricePer1M": 5,
+        "outputPricePer1M": 30,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4930,10 +7225,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 2,
-        "outputPricePer1M": 10,
+        "inputPricePer1M": 2.5,
+        "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4962,10 +7257,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 4,
-        "outputPricePer1M": 20,
+        "inputPricePer1M": 5,
+        "outputPricePer1M": 30,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4994,20 +7289,20 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 2,
-        "outputPricePer1M": 10,
+        "inputPricePer1M": 2.5,
+        "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
   },
   {
     "id": "or-x-ai-grok-4.5",
-    "name": "[OR] SpaceXAI: Grok 4.5",
+    "name": "[OR] SpaceXSI: Grok 4.5",
     "providerId": "x-ai",
     "family": "x-ai",
-    "description": "Grok 4.5 is a model from SpaceXAI with frontier performance on coding, knowledge work, and STEM.",
+    "description": "Grok 4.5 is a model from SpaceXSI with frontier performance on coding, knowledge work, and STEM.",
     "status": "active",
     "contextWindow": 500000,
     "maxOutputTokens": 450000,
@@ -5029,7 +7324,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5061,7 +7356,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5091,7 +7386,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.7,
         "outputPricePer1M": 1.4,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5121,37 +7416,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 3,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-tencent-hy3",
-    "name": "[OR] Tencent: Hy3",
-    "providerId": "tencent",
-    "family": "tencent",
-    "description": "Hy3 is a 295B-parameter Mixture-of-Experts model from Tencent (21B active, 192 experts with top-8 routing) built for reasoning, agentic workflows, and real-world production use. It supports a configurable reasoning effort:...",
-    "status": "active",
-    "contextWindow": 262144,
-    "maxOutputTokens": 128000,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.13199999999999998,
-        "outputPricePer1M": 0.5279999999999999,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5183,7 +7448,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5215,7 +7480,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5247,7 +7512,39 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.25,
         "outputPricePer1M": 1.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-google-gemini-3.1-flash-lite-image:batch",
+    "name": "[OR] Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) (batch)",
+    "providerId": "google",
+    "family": "google",
+    "description": "Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) is Google's fastest, most cost-efficient Gemini image model, built for high-velocity developer pipelines and rapid-fire visual exploration. It delivers text-to-image generation...",
+    "status": "active",
+    "contextWindow": 65536,
+    "maxOutputTokens": 58982,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "image",
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.125,
+        "outputPricePer1M": 0.75,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5278,7 +7575,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 30,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5291,7 +7588,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "Gemini 3.1 Flash Image, a.k.a. \"Nano Banana 2,\" is Google’s latest state of the art image generation and editing model, delivering Pro-level visual quality at Flash speed. It combines advanced...",
     "status": "active",
     "contextWindow": 131072,
-    "maxOutputTokens": 32768,
+    "maxOutputTokens": 58982,
     "modalities": {
       "input": [
         "image",
@@ -5310,7 +7607,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.5,
         "outputPricePer1M": 3,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5342,37 +7639,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 12,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-cohere-north-mini-code:free",
-    "name": "[OR] Cohere: North Mini Code (free)",
-    "providerId": "cohere",
-    "family": "cohere",
-    "description": "North Mini Code is Cohere's first agentic coding model and the debut of its North family. A sparse mixture-of-experts model with 30B total parameters and 3B active, it is optimized...",
-    "status": "active",
-    "contextWindow": 256000,
-    "maxOutputTokens": 64000,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0,
-        "outputPricePer1M": 0,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5399,10 +7666,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.006,
-        "outputPricePer1M": 6.8,
+        "inputPricePer1M": 0.62,
+        "outputPricePer1M": 2.42,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5430,10 +7697,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.6,
+        "inputPricePer1M": 0.63,
         "outputPricePer1M": 3.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5462,10 +7729,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 10,
-        "outputPricePer1M": 50,
+        "inputPricePer1M": 8,
+        "outputPricePer1M": 40,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5497,7 +7764,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 10,
         "outputPricePer1M": 50,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5529,69 +7796,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-nvidia-nemotron-3.5-content-safety",
-    "name": "[OR] NVIDIA: Nemotron 3.5 Content Safety",
-    "providerId": "nvidia",
-    "family": "nvidia",
-    "description": "NVIDIA Nemotron 3.5 Content Safety is a compact 4B-parameter multimodal guardrail model from NVIDIA, fine-tuned from Google Gemma-3-4B. It moderates both inputs to and responses from LLMs and VLMs, accepting...",
-    "status": "active",
-    "contextWindow": 131072,
-    "maxOutputTokens": 117964,
-    "modalities": {
-      "input": [
-        "text",
-        "image"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.19999999999999998,
-        "outputPricePer1M": 0.19999999999999998,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-nvidia-nemotron-3.5-content-safety:free",
-    "name": "[OR] NVIDIA: Nemotron 3.5 Content Safety (free)",
-    "providerId": "nvidia",
-    "family": "nvidia",
-    "description": "NVIDIA Nemotron 3.5 Content Safety is a compact 4B-parameter multimodal guardrail model from NVIDIA, fine-tuned from Google Gemma-3-4B. It moderates both inputs to and responses from LLMs and VLMs, accepting...",
-    "status": "active",
-    "contextWindow": 128000,
-    "maxOutputTokens": 8192,
-    "modalities": {
-      "input": [
-        "text",
-        "image"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0,
-        "outputPricePer1M": 0,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5604,7 +7809,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "NVIDIA Nemotron 3 Ultra is an open frontier-reasoning and orchestration model from NVIDIA, with 55B active parameters out of 550B total (MoE). Built on a hybrid Transformer-Mamba mixture-of-experts architecture, it...",
     "status": "active",
     "contextWindow": 262144,
-    "maxOutputTokens": 182520,
+    "maxOutputTokens": 235929,
     "modalities": {
       "input": [
         "text"
@@ -5618,10 +7823,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.6,
-        "outputPricePer1M": 2.4,
+        "inputPricePer1M": 0.3,
+        "outputPricePer1M": 1.2,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5651,7 +7856,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5682,7 +7887,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.32,
         "outputPricePer1M": 1.28,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5710,10 +7915,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.22999999999999998,
-        "outputPricePer1M": 0.9199999999999999,
+        "inputPricePer1M": 0.23,
+        "outputPricePer1M": 0.92,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5745,7 +7950,39 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 1.2,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-minimax-minimax-m3:batch",
+    "name": "[OR] MiniMax: MiniMax M3 (batch)",
+    "providerId": "minimax",
+    "family": "minimax",
+    "description": "MiniMax-M3 is a multimodal foundation model from MiniMax. It supports text, image, and video inputs with text output, a 1M-token context window, and is suited for long-horizon agentic work, coding,...",
+    "status": "active",
+    "contextWindow": 524288,
+    "maxOutputTokens": 512000,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.224,
+        "outputPricePer1M": 0.88,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5757,7 +7994,7 @@ export const orModels: TokenomicsModel[] = [
     "family": "stepfun",
     "description": "Step 3.7 Flash is StepFun's latest high-efficiency multimodal Mixture-of-Experts model. It pairs a 196B-parameter language backbone with a vision encoder for native image and video understanding, activating roughly 11B parameters...",
     "status": "active",
-    "contextWindow": 262144,
+    "contextWindow": 256000,
     "maxOutputTokens": 230400,
     "modalities": {
       "input": [
@@ -5774,10 +8011,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.19999999999999998,
+        "inputPricePer1M": 0.2,
         "outputPricePer1M": 1.15,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5809,7 +8046,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5841,7 +8078,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 12.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5871,39 +8108,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.475,
         "outputPricePer1M": 4.425,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-x-ai-grok-build-0.1",
-    "name": "[OR] SpaceXAI: Grok Build 0.1",
-    "providerId": "x-ai",
-    "family": "x-ai",
-    "description": "Grok Build 0.1 is SpaceXAI’s fast coding model trained specifically for agentic software engineering workflows. It supports text and image inputs with text output, and is optimized for interactive coding...",
-    "status": "active",
-    "contextWindow": 256000,
-    "maxOutputTokens": 230400,
-    "modalities": {
-      "input": [
-        "text",
-        "image",
-        "file"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 1,
-        "outputPricePer1M": 2,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5937,7 +8142,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.5,
         "outputPricePer1M": 9,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5971,7 +8176,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.75,
         "outputPricePer1M": 4.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6003,7 +8208,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 1.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6037,7 +8242,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.25,
         "outputPricePer1M": 1.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6071,7 +8276,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.125,
         "outputPricePer1M": 0.75,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6103,17 +8308,17 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 30,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
   },
   {
     "id": "or-x-ai-grok-4.3",
-    "name": "[OR] SpaceXAI: Grok 4.3",
+    "name": "[OR] SpaceXSI: Grok 4.3",
     "providerId": "x-ai",
     "family": "x-ai",
-    "description": "Grok 4.3 is a reasoning model from SpaceXAI. It accepts text and image inputs with text output, and is suited for agentic workflows, instruction-following tasks, and applications requiring high factual...",
+    "description": "Grok 4.3 is a reasoning model from SpaceXSI. It accepts text and image inputs with text output, and is suited for agentic workflows, instruction-following tasks, and applications requiring high factual...",
     "status": "active",
     "contextWindow": 1000000,
     "maxOutputTokens": 900000,
@@ -6135,17 +8340,17 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 2.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
   },
   {
     "id": "or-x-ai-grok-4.3:batch",
-    "name": "[OR] SpaceXAI: Grok 4.3 (batch)",
+    "name": "[OR] SpaceXSI: Grok 4.3 (batch)",
     "providerId": "x-ai",
     "family": "x-ai",
-    "description": "Grok 4.3 is a reasoning model from SpaceXAI. It accepts text and image inputs with text output, and is suited for agentic workflows, instruction-following tasks, and applications requiring high factual...",
+    "description": "Grok 4.3 is a reasoning model from SpaceXSI. It accepts text and image inputs with text output, and is suited for agentic workflows, instruction-following tasks, and applications requiring high factual...",
     "status": "active",
     "contextWindow": 1000000,
     "maxOutputTokens": 900000,
@@ -6167,7 +8372,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 2,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6199,7 +8404,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.5,
         "outputPricePer1M": 7.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6231,7 +8436,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.75,
         "outputPricePer1M": 3.75,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6264,7 +8469,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6293,10 +8498,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.09999999999999999,
+        "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6328,7 +8533,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.75,
         "outputPricePer1M": 4.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6359,10 +8564,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 2,
-        "outputPricePer1M": 10,
+        "inputPricePer1M": 4,
+        "outputPricePer1M": 20,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6391,10 +8596,42 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.18239999999999998,
-        "outputPricePer1M": 9.338799999999999,
+        "inputPricePer1M": 0.192,
+        "outputPricePer1M": 15.9,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-~moonshotai-kimi-latest:tee",
+    "name": "[OR] MoonshotAI: Kimi Latest (TEE)",
+    "providerId": "~moonshotai",
+    "family": "~moonshotai",
+    "description": "This model always redirects to the latest model in the Kimi family.",
+    "status": "active",
+    "contextWindow": 1048576,
+    "maxOutputTokens": 65535,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 1.85,
+        "outputPricePer1M": 9.5,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6410,11 +8647,11 @@ export const orModels: TokenomicsModel[] = [
     "maxOutputTokens": 65536,
     "modalities": {
       "input": [
-        "text",
-        "image",
-        "video",
+        "audio",
         "file",
-        "audio"
+        "image",
+        "text",
+        "video"
       ],
       "output": [
         "text"
@@ -6425,10 +8662,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.75,
-        "outputPricePer1M": 3.75,
+        "inputPricePer1M": 1.5,
+        "outputPricePer1M": 7.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6460,7 +8697,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6490,9 +8727,9 @@ export const orModels: TokenomicsModel[] = [
     "pricing": [
       {
         "inputPricePer1M": 0.3,
-        "outputPricePer1M": 1.7999999999999998,
+        "outputPricePer1M": 1.8,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6524,7 +8761,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1875,
         "outputPricePer1M": 1.125,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6537,7 +8774,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "Qwen3.6-35B-A3B is an open-weight multimodal model from Alibaba Cloud with 35 billion total parameters and 3 billion active parameters per token. It uses a hybrid sparse mixture-of-experts architecture combining Gated...",
     "status": "active",
     "contextWindow": 262144,
-    "maxOutputTokens": 235929,
+    "maxOutputTokens": 65536,
     "modalities": {
       "input": [
         "text",
@@ -6553,10 +8790,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.09999999999999999,
-        "outputPricePer1M": 0.8999999999999999,
+        "inputPricePer1M": 0.117,
+        "outputPricePer1M": 0.878,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6564,6 +8801,38 @@ export const orModels: TokenomicsModel[] = [
   {
     "id": "or-qwen-qwen3.6-27b",
     "name": "[OR] Qwen: Qwen3.6 27B",
+    "providerId": "qwen",
+    "family": "qwen",
+    "description": "Qwen3.6 27B is a dense 27-billion-parameter language model from the Qwen Team at Alibaba, released in April 2026. It features hybrid multimodal capabilities — accepting text, image, and video inputs...",
+    "status": "active",
+    "contextWindow": 262144,
+    "maxOutputTokens": 32768,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.45,
+        "outputPricePer1M": 3.2,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-qwen-qwen3.6-27b:tee",
+    "name": "[OR] Qwen: Qwen3.6 27B (TEE)",
     "providerId": "qwen",
     "family": "qwen",
     "description": "Qwen3.6 27B is a dense 27-billion-parameter language model from the Qwen Team at Alibaba, released in April 2026. It features hybrid multimodal capabilities — accepting text, image, and video inputs...",
@@ -6585,10 +8854,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.44999999999999996,
-        "outputPricePer1M": 2.7,
+        "inputPricePer1M": 0.31,
+        "outputPricePer1M": 3.04,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6620,7 +8889,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 30,
         "outputPricePer1M": 180,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6652,7 +8921,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 15,
         "outputPricePer1M": 90,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6684,7 +8953,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 30,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6716,7 +8985,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6743,10 +9012,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 1.5999999999999999,
-        "outputPricePer1M": 3.1999999999999997,
+        "inputPricePer1M": 0.888188,
+        "outputPricePer1M": 1.5082,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6759,7 +9028,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "DeepSeek V4 Flash is an efficiency-optimized Mixture-of-Experts model from DeepSeek with 284B total parameters and 13B activated parameters, supporting a 1M-token context window. It is designed for fast inference and...",
     "status": "active",
     "contextWindow": 1048576,
-    "maxOutputTokens": 943717,
+    "maxOutputTokens": 393216,
     "modalities": {
       "input": [
         "text"
@@ -6773,103 +9042,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.091,
-        "outputPricePer1M": 0.182,
+        "inputPricePer1M": 0.09,
+        "outputPricePer1M": 0.18,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-tencent-hy3-preview",
-    "name": "[OR] Tencent: Hy3 preview",
-    "providerId": "tencent",
-    "family": "tencent",
-    "description": "Hy3 preview is a high-efficiency Mixture-of-Experts model from Tencent designed for agentic workflows and production use. It supports configurable reasoning levels across disabled, low, and high modes, allowing it to...",
-    "status": "active",
-    "contextWindow": 262144,
-    "maxOutputTokens": 235929,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.18,
-        "outputPricePer1M": 0.6,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-xiaomi-mimo-v2.5-pro",
-    "name": "[OR] Xiaomi: MiMo-V2.5-Pro",
-    "providerId": "xiaomi",
-    "family": "xiaomi",
-    "description": "MiMo-V2.5-Pro is Xiaomi’s flagship model, delivering strong performance in general agentic capabilities, complex software engineering, and long-horizon tasks, with top rankings on benchmarks such as ClawEval, GDPVal, and SWE-bench Pro....",
-    "status": "active",
-    "contextWindow": 1050000,
-    "maxOutputTokens": 235929,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.48,
-        "outputPricePer1M": 1.7999999999999998,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-xiaomi-mimo-v2.5",
-    "name": "[OR] Xiaomi: MiMo-V2.5",
-    "providerId": "xiaomi",
-    "family": "xiaomi",
-    "description": "MiMo-V2.5 is a native omnimodal model by Xiaomi. It delivers Pro-level agentic performance at roughly half the inference cost, while surpassing MiMo-V2-Omni in multimodal perception across image and video understanding...",
-    "status": "active",
-    "contextWindow": 1000000,
-    "maxOutputTokens": 65536,
-    "modalities": {
-      "input": [
-        "text",
-        "audio",
-        "image",
-        "video"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.39999999999999997,
-        "outputPricePer1M": 2,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6902,7 +9078,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 8,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6934,7 +9110,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 4,
         "outputPricePer1M": 20,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6965,7 +9141,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.65,
         "outputPricePer1M": 3.41,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6997,7 +9173,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7029,7 +9205,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 12.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7042,7 +9218,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "GLM-5.1 delivers a major leap in coding capability, with particularly significant gains in handling long-horizon tasks. Unlike previous models built around minute-level interactions, GLM-5.1 can work independently and continuously on...",
     "status": "active",
     "contextWindow": 204800,
-    "maxOutputTokens": 131072,
+    "maxOutputTokens": 128000,
     "modalities": {
       "input": [
         "text"
@@ -7056,10 +9232,40 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 1.4,
-        "outputPricePer1M": 4.4,
+        "inputPricePer1M": 0.966,
+        "outputPricePer1M": 3.036,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-z-ai-glm-5.1:tee",
+    "name": "[OR] Z.ai: GLM 5.1 (TEE)",
+    "providerId": "z-ai",
+    "family": "z-ai",
+    "description": "GLM-5.1 delivers a major leap in coding capability, with particularly significant gains in handling long-horizon tasks. Unlike previous models built around minute-level interactions, GLM-5.1 can work independently and continuously on...",
+    "status": "active",
+    "contextWindow": 202752,
+    "maxOutputTokens": 65535,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 1.25,
+        "outputPricePer1M": 4,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7072,7 +9278,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from Google DeepMind. Despite 25.2B total parameters, only 3.8B activate per token during inference — delivering near-31B quality at...",
     "status": "active",
     "contextWindow": 262144,
-    "maxOutputTokens": 32768,
+    "maxOutputTokens": 235929,
     "modalities": {
       "input": [
         "image",
@@ -7088,10 +9294,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.043000000000000003,
-        "outputPricePer1M": 0.129,
+        "inputPricePer1M": 0.075,
+        "outputPricePer1M": 0.225,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7123,7 +9329,39 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-google-gemma-4-26b-a4b-it:tee",
+    "name": "[OR] Google: Gemma 4 26B A4B  (TEE)",
+    "providerId": "google",
+    "family": "google",
+    "description": "Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from Google DeepMind. Despite 25.2B total parameters, only 3.8B activate per token during inference — delivering near-31B quality at...",
+    "status": "active",
+    "contextWindow": 262144,
+    "maxOutputTokens": 235929,
+    "modalities": {
+      "input": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.032,
+        "outputPricePer1M": 0.117,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7152,10 +9390,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.19999999999999998,
-        "outputPricePer1M": 0.39999999999999997,
+        "inputPricePer1M": 0.2,
+        "outputPricePer1M": 0.4,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7187,7 +9425,39 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-google-gemma-4-31b-it:tee",
+    "name": "[OR] Google: Gemma 4 31B (TEE)",
+    "providerId": "google",
+    "family": "google",
+    "description": "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output. Features a 256K token context window, configurable thinking/reasoning mode, native function...",
+    "status": "active",
+    "contextWindow": 262144,
+    "maxOutputTokens": 235929,
+    "modalities": {
+      "input": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.096,
+        "outputPricePer1M": 0.296,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7219,7 +9489,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.325,
         "outputPricePer1M": 1.95,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7251,17 +9521,17 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.2,
         "outputPricePer1M": 4,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
   },
   {
     "id": "or-x-ai-grok-4.20-multi-agent",
-    "name": "[OR] SpaceXAI: Grok 4.20 Multi-Agent",
+    "name": "[OR] SpaceXSI: Grok 4.20 Multi-Agent",
     "providerId": "x-ai",
     "family": "x-ai",
-    "description": "Grok 4.20 Multi-Agent is a variant of SpaceXAI’s Grok 4.20 designed for collaborative, agent-based workflows. Multiple agents operate in parallel to conduct deep research, coordinate tool use, and synthesize information...",
+    "description": "Grok 4.20 Multi-Agent is a variant of SpaceXSI’s Grok 4.20 designed for collaborative, agent-based workflows. Multiple agents operate in parallel to conduct deep research, coordinate tool use, and synthesize information...",
     "status": "active",
     "contextWindow": 2000000,
     "maxOutputTokens": 1800000,
@@ -7283,17 +9553,17 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 2.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
   },
   {
     "id": "or-x-ai-grok-4.20",
-    "name": "[OR] SpaceXAI: Grok 4.20",
+    "name": "[OR] SpaceXSI: Grok 4.20",
     "providerId": "x-ai",
     "family": "x-ai",
-    "description": "Grok 4.20 is a reasoning model from SpaceXAI with industry-leading speed and agentic tool calling capabilities. It combines the lowest hallucination rate on the market with strict prompt adherance, delivering...",
+    "description": "Grok 4.20 is a reasoning model from SpaceXSI with industry-leading speed and agentic tool calling capabilities. It combines the lowest hallucination rate on the market with strict prompt adherance, delivering...",
     "status": "active",
     "contextWindow": 2000000,
     "maxOutputTokens": 1800000,
@@ -7315,7 +9585,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 2.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7347,7 +9617,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7379,7 +9649,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7408,10 +9678,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.09999999999999999,
-        "outputPricePer1M": 0.09999999999999999,
+        "inputPricePer1M": 0.1,
+        "outputPricePer1M": 0.1,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7423,8 +9693,8 @@ export const orModels: TokenomicsModel[] = [
     "family": "minimax",
     "description": "MiniMax-M2.7 is a next-generation large language model designed for autonomous, real-world productivity and continuous improvement. Built to actively participate in its own evolution, M2.7 integrates advanced agentic capabilities through multi-agent...",
     "status": "active",
-    "contextWindow": 204800,
-    "maxOutputTokens": 176947,
+    "contextWindow": 196608,
+    "maxOutputTokens": 131072,
     "modalities": {
       "input": [
         "text"
@@ -7438,10 +9708,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.21,
-        "outputPricePer1M": 0.84,
+        "inputPricePer1M": 0.6,
+        "outputPricePer1M": 1.8,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7470,10 +9740,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.19999999999999998,
+        "inputPricePer1M": 0.2,
         "outputPricePer1M": 1.25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7502,10 +9772,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.09999999999999999,
+        "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.625,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7537,7 +9807,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.75,
         "outputPricePer1M": 4.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7569,7 +9839,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.375,
         "outputPricePer1M": 2.25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7600,23 +9870,24 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
   },
   {
-    "id": "or-z-ai-glm-5-turbo",
-    "name": "[OR] Z.ai: GLM 5 Turbo",
-    "providerId": "z-ai",
-    "family": "z-ai",
-    "description": "GLM-5 Turbo is a new model from Z.ai designed for fast inference and strong performance in agent-driven environments such as OpenClaw scenarios. It is deeply optimized for real-world agent workflows...",
+    "id": "or-mistralai-mistral-small-2603:batch",
+    "name": "[OR] Mistral: Mistral Small 4 (batch)",
+    "providerId": "mistralai",
+    "family": "mistralai",
+    "description": "Mistral Small 4 is the next major release in the Mistral Small family, unifying the capabilities of several flagship Mistral models into a single system. It combines strong reasoning from...",
     "status": "active",
-    "contextWindow": 202752,
-    "maxOutputTokens": 131072,
+    "contextWindow": 262144,
+    "maxOutputTokens": 209715,
     "modalities": {
       "input": [
-        "text"
+        "text",
+        "image"
       ],
       "output": [
         "text"
@@ -7627,10 +9898,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 1.2,
-        "outputPricePer1M": 4,
+        "inputPricePer1M": 0.075,
+        "outputPricePer1M": 0.3,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7642,8 +9913,8 @@ export const orModels: TokenomicsModel[] = [
     "family": "nvidia",
     "description": "NVIDIA Nemotron 3 Super is a 120B-parameter open hybrid MoE model, activating just 12B parameters for maximum compute efficiency and accuracy in complex multi-agent applications. Built on a hybrid Mamba-Transformer...",
     "status": "active",
-    "contextWindow": 1048576,
-    "maxOutputTokens": 262144,
+    "contextWindow": 262144,
+    "maxOutputTokens": 16384,
     "modalities": {
       "input": [
         "text"
@@ -7657,10 +9928,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.3,
-        "outputPricePer1M": 2.4,
+        "inputPricePer1M": 0.075,
+        "outputPricePer1M": 0.4,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7692,7 +9963,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.25,
         "outputPricePer1M": 2,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7705,7 +9976,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "Qwen3.5-9B is a multimodal foundation model from the Qwen3.5 family, designed to deliver strong reasoning, coding, and visual understanding in an efficient 9B-parameter architecture. It uses a unified vision-language design...",
     "status": "active",
     "contextWindow": 262144,
-    "maxOutputTokens": 235929,
+    "maxOutputTokens": 40960,
     "modalities": {
       "input": [
         "text",
@@ -7721,10 +9992,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.16999999999999998,
-        "outputPricePer1M": 0.25,
+        "inputPricePer1M": 0.077,
+        "outputPricePer1M": 0.113,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7756,7 +10027,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 30,
         "outputPricePer1M": 180,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7788,7 +10059,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 15,
         "outputPricePer1M": 90,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7820,7 +10091,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7852,37 +10123,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 7.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-inception-mercury-2",
-    "name": "[OR] Inception: Mercury 2",
-    "providerId": "inception",
-    "family": "inception",
-    "description": "Mercury 2 is an extremely fast reasoning LLM, and the first reasoning diffusion LLM (dLLM). Instead of generating tokens sequentially, Mercury 2 produces and refines multiple tokens in parallel, achieving...",
-    "status": "active",
-    "contextWindow": 128000,
-    "maxOutputTokens": 50000,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.25,
-        "outputPricePer1M": 0.75,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7916,7 +10157,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.25,
         "outputPricePer1M": 1.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7945,10 +10186,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.09999999999999999,
-        "outputPricePer1M": 0.39999999999999997,
+        "inputPricePer1M": 0.1,
+        "outputPricePer1M": 0.4,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7980,7 +10221,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.5,
         "outputPricePer1M": 3,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7993,7 +10234,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "The Qwen3.5 Series 35B-A3B is a native vision-language model designed with a hybrid architecture that integrates linear attention mechanisms and a sparse mixture-of-experts model, achieving higher inference efficiency. Its overall...",
     "status": "active",
     "contextWindow": 262144,
-    "maxOutputTokens": 81920,
+    "maxOutputTokens": 131072,
     "modalities": {
       "input": [
         "text",
@@ -8009,10 +10250,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.14,
-        "outputPricePer1M": 1,
+        "inputPricePer1M": 0.065,
+        "outputPricePer1M": 0.75,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8044,7 +10285,39 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.26,
         "outputPricePer1M": 2.6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-qwen-qwen3.5-27b:tee",
+    "name": "[OR] Qwen: Qwen3.5-27B (TEE)",
+    "providerId": "qwen",
+    "family": "qwen",
+    "description": "The Qwen3.5 27B native vision-language Dense model incorporates a linear attention mechanism, delivering fast response times while balancing inference speed and performance. Its overall capabilities are comparable to those of...",
+    "status": "active",
+    "contextWindow": 262144,
+    "maxOutputTokens": 235929,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.225,
+        "outputPricePer1M": 1.88,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8076,7 +10349,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.26,
         "outputPricePer1M": 2.08,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8108,7 +10381,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.065,
         "outputPricePer1M": 0.26,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8142,7 +10415,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 12,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8174,7 +10447,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.75,
         "outputPricePer1M": 14,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8201,10 +10474,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.7999999999999999,
-        "outputPricePer1M": 1.5999999999999999,
+        "inputPricePer1M": 0.8,
+        "outputPricePer1M": 1.6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8238,7 +10511,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 12,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8272,7 +10545,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8304,7 +10577,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 3,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8336,7 +10609,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.5,
         "outputPricePer1M": 7.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8368,7 +10641,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.26,
         "outputPricePer1M": 1.56,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8381,7 +10654,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "The Qwen3.5 series 397B-A17B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. It delivers...",
     "status": "active",
     "contextWindow": 262144,
-    "maxOutputTokens": 235929,
+    "maxOutputTokens": 81920,
     "modalities": {
       "input": [
         "text",
@@ -8397,10 +10670,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.5,
-        "outputPricePer1M": 3.5999999999999996,
+        "inputPricePer1M": 0.45,
+        "outputPricePer1M": 3,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8412,8 +10685,8 @@ export const orModels: TokenomicsModel[] = [
     "family": "minimax",
     "description": "MiniMax-M2.5 is a SOTA large language model designed for real-world productivity. Trained in a diverse range of complex real-world digital working environments, M2.5 builds upon the coding expertise of M2.1...",
     "status": "active",
-    "contextWindow": 204800,
-    "maxOutputTokens": 32768,
+    "contextWindow": 65536,
+    "maxOutputTokens": 58982,
     "modalities": {
       "input": [
         "text"
@@ -8427,10 +10700,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.27,
-        "outputPricePer1M": 0.95,
+        "inputPricePer1M": 0.3,
+        "outputPricePer1M": 1.2,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8443,7 +10716,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "GLM-5 is Z.ai’s flagship open-source foundation model engineered for complex systems design and long-horizon agent workflows. Built for expert developers, it delivers production-grade performance on large-scale programming tasks, rivaling leading...",
     "status": "active",
     "contextWindow": 204800,
-    "maxOutputTokens": 131072,
+    "maxOutputTokens": 128000,
     "modalities": {
       "input": [
         "text"
@@ -8457,10 +10730,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 1,
-        "outputPricePer1M": 3.1999999999999997,
+        "inputPricePer1M": 0.6,
+        "outputPricePer1M": 1.92,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8492,7 +10765,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8524,7 +10797,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 12.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8552,39 +10825,9 @@ export const orModels: TokenomicsModel[] = [
     "pricing": [
       {
         "inputPricePer1M": 0.12,
-        "outputPricePer1M": 0.7999999999999999,
+        "outputPricePer1M": 0.8,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-stepfun-step-3.5-flash",
-    "name": "[OR] StepFun: Step 3.5 Flash",
-    "providerId": "stepfun",
-    "family": "stepfun",
-    "description": "Step 3.5 Flash is StepFun's most capable open-source foundation model. Built on a sparse Mixture of Experts (MoE) architecture, it selectively activates only 11B of its 196B parameters per token....",
-    "status": "active",
-    "contextWindow": 262144,
-    "maxOutputTokens": 65536,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.09999999999999999,
-        "outputPricePer1M": 0.3,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8612,10 +10855,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.5,
-        "outputPricePer1M": 2.5,
+        "inputPricePer1M": 0.6,
+        "outputPricePer1M": 3,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8645,7 +10888,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.6,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8677,7 +10920,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8709,7 +10952,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.6,
         "outputPricePer1M": 2.4,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8721,7 +10964,7 @@ export const orModels: TokenomicsModel[] = [
     "family": "z-ai",
     "description": "As a 30B-class SOTA model, GLM-4.7-Flash offers a new option that balances performance and efficiency. It is further optimized for agentic coding use cases, strengthening coding capabilities, long-horizon task planning,...",
     "status": "active",
-    "contextWindow": 200000,
+    "contextWindow": 131072,
     "maxOutputTokens": 117964,
     "modalities": {
       "input": [
@@ -8736,10 +10979,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.060500000000000005,
-        "outputPricePer1M": 0.39999999999999997,
+        "inputPricePer1M": 0.0605,
+        "outputPricePer1M": 0.4,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8770,71 +11013,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.75,
         "outputPricePer1M": 14,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-bytedance-seed-seed-1.6-flash",
-    "name": "[OR] ByteDance Seed: Seed 1.6 Flash",
-    "providerId": "bytedance-seed",
-    "family": "bytedance-seed",
-    "description": "Seed 1.6 Flash is an ultra-fast multimodal deep thinking model by ByteDance Seed, supporting both text and visual understanding. It features a 256k context window and can generate outputs of...",
-    "status": "active",
-    "contextWindow": 262144,
-    "maxOutputTokens": 32768,
-    "modalities": {
-      "input": [
-        "image",
-        "text",
-        "video"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.075,
-        "outputPricePer1M": 0.3,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-bytedance-seed-seed-1.6",
-    "name": "[OR] ByteDance Seed: Seed 1.6",
-    "providerId": "bytedance-seed",
-    "family": "bytedance-seed",
-    "description": "Seed 1.6 is a general-purpose model released by the ByteDance Seed team. It incorporates multimodal capabilities and adaptive deep thinking with a 256K context window.",
-    "status": "active",
-    "contextWindow": 262144,
-    "maxOutputTokens": 32768,
-    "modalities": {
-      "input": [
-        "image",
-        "text",
-        "video"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.25,
-        "outputPricePer1M": 2,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8846,7 +11025,7 @@ export const orModels: TokenomicsModel[] = [
     "family": "z-ai",
     "description": "GLM-4.7 is Z.ai’s latest flagship model, featuring upgrades in two key areas: enhanced programming capabilities and more stable multi-step reasoning/execution. It demonstrates significant improvements in executing complex agent tasks while...",
     "status": "active",
-    "contextWindow": 204800,
+    "contextWindow": 202752,
     "maxOutputTokens": 131072,
     "modalities": {
       "input": [
@@ -8861,10 +11040,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.6,
-        "outputPricePer1M": 2.2,
+        "inputPricePer1M": 0.4,
+        "outputPricePer1M": 1.75,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8898,7 +11077,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.5,
         "outputPricePer1M": 3,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8932,7 +11111,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.25,
         "outputPricePer1M": 1.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8962,7 +11141,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.06,
         "outputPricePer1M": 0.24,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8994,7 +11173,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.75,
         "outputPricePer1M": 14,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9026,7 +11205,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 21,
         "outputPricePer1M": 168,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9058,7 +11237,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 10.5,
         "outputPricePer1M": 84,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9090,7 +11269,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.75,
         "outputPricePer1M": 14,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9122,38 +11301,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.875,
         "outputPricePer1M": 7,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-mistralai-devstral-2512",
-    "name": "[OR] Mistral: Devstral 2 2512",
-    "providerId": "mistralai",
-    "family": "mistralai",
-    "description": "Devstral 2 is a state-of-the-art open-source model by Mistral AI specializing in agentic coding. It is a 123B-parameter dense transformer model supporting a 256K context window. Devstral 2 supports exploring...",
-    "status": "active",
-    "contextWindow": 262144,
-    "maxOutputTokens": 209715,
-    "modalities": {
-      "input": [
-        "text",
-        "file"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.39999999999999997,
-        "outputPricePer1M": 2,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9183,7 +11331,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 3,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9213,9 +11361,9 @@ export const orModels: TokenomicsModel[] = [
     "pricing": [
       {
         "inputPricePer1M": 0.3,
-        "outputPricePer1M": 0.8999999999999999,
+        "outputPricePer1M": 0.9,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9246,7 +11394,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9276,10 +11424,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.3,
-        "outputPricePer1M": 2.5,
+        "inputPricePer1M": 0.33,
+        "outputPricePer1M": 2.75,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9307,10 +11455,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.19999999999999998,
-        "outputPricePer1M": 0.19999999999999998,
+        "inputPricePer1M": 0.2,
+        "outputPricePer1M": 0.2,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9341,7 +11489,38 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.15,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-mistralai-ministral-8b-2512:batch",
+    "name": "[OR] Mistral: Ministral 3 8B 2512 (batch)",
+    "providerId": "mistralai",
+    "family": "mistralai",
+    "description": "A balanced model in the Ministral 3 family, Ministral 3 8B is a powerful, efficient tiny language model with vision capabilities.",
+    "status": "active",
+    "contextWindow": 262144,
+    "maxOutputTokens": 209715,
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.075,
+        "outputPricePer1M": 0.075,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9369,10 +11548,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.09999999999999999,
-        "outputPricePer1M": 0.09999999999999999,
+        "inputPricePer1M": 0.1,
+        "outputPricePer1M": 0.1,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9404,7 +11583,39 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.5,
         "outputPricePer1M": 1.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-mistralai-mistral-large-2512:batch",
+    "name": "[OR] Mistral: Mistral Large 3 2512 (batch)",
+    "providerId": "mistralai",
+    "family": "mistralai",
+    "description": "Mistral Large 3 2512 is Mistral’s most capable model to date, featuring a sparse mixture-of-experts architecture with 41B active parameters (675B total), and released under the Apache 2.0 license.",
+    "status": "active",
+    "contextWindow": 262144,
+    "maxOutputTokens": 209715,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "file"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.25,
+        "outputPricePer1M": 0.75,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9434,7 +11645,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.26,
         "outputPricePer1M": 0.38,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9466,7 +11677,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9498,7 +11709,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 12.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9530,7 +11741,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 12,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9562,7 +11773,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9594,7 +11805,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.625,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9625,7 +11836,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9656,68 +11867,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.25,
         "outputPricePer1M": 2,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-moonshotai-kimi-k2-thinking",
-    "name": "[OR] MoonshotAI: Kimi K2 Thinking",
-    "providerId": "moonshotai",
-    "family": "moonshotai",
-    "description": "Kimi K2 Thinking is Moonshot AI’s most advanced open reasoning model to date, extending the K2 series into agentic, long-horizon reasoning. Built on the trillion-parameter Mixture-of-Experts (MoE) architecture introduced in...",
-    "status": "active",
-    "contextWindow": 262144,
-    "maxOutputTokens": 98304,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.6,
-        "outputPricePer1M": 2.5,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-amazon-nova-premier-v1",
-    "name": "[OR] Amazon: Nova Premier 1.0",
-    "providerId": "amazon",
-    "family": "amazon",
-    "description": "Amazon Nova Premier is the most capable of Amazon’s multimodal models for complex reasoning tasks and for use as the best teacher for distilling custom models.",
-    "status": "active",
-    "contextWindow": 1000000,
-    "maxOutputTokens": 32000,
-    "modalities": {
-      "input": [
-        "text",
-        "image"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 2.5,
-        "outputPricePer1M": 12.5,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9748,7 +11898,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 3,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9777,10 +11927,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.09999999999999999,
+        "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.3,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9807,43 +11957,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.075,
-        "outputPricePer1M": 0.3,
+        "inputPricePer1M": 0.17,
+        "outputPricePer1M": 0.36,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-openai-gpt-5-image-mini",
-    "name": "[OR] OpenAI: GPT-5 Image Mini",
-    "providerId": "openai",
-    "family": "openai",
-    "description": "GPT-5 Image Mini combines OpenAI's advanced language capabilities, powered by [GPT-5 Mini](https://openrouter.ai/openai/gpt-5-mini), with GPT Image 1 Mini for efficient image generation. This natively multimodal model features superior instruction following, text...",
-    "status": "active",
-    "contextWindow": 400000,
-    "maxOutputTokens": 128000,
-    "modalities": {
-      "input": [
-        "file",
-        "image",
-        "text"
-      ],
-      "output": [
-        "image",
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 2.5,
-        "outputPricePer1M": 2,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9875,7 +11992,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9907,7 +12024,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.5,
         "outputPricePer1M": 2.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9938,40 +12055,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.25,
         "outputPricePer1M": 0.75,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-openai-gpt-5-image",
-    "name": "[OR] OpenAI: GPT-5 Image",
-    "providerId": "openai",
-    "family": "openai",
-    "description": "[GPT-5](https://openrouter.ai/openai/gpt-5) Image combines OpenAI's GPT-5 model with state-of-the-art image generation capabilities. It offers major improvements in reasoning, code quality, and user experience while incorporating GPT Image 1's superior instruction following,...",
-    "status": "active",
-    "contextWindow": 400000,
-    "maxOutputTokens": 128000,
-    "modalities": {
-      "input": [
-        "image",
-        "text",
-        "file"
-      ],
-      "output": [
-        "image",
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 10,
-        "outputPricePer1M": 10,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10003,38 +12087,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 2.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-qwen-qwen3-vl-30b-a3b-thinking",
-    "name": "[OR] Qwen: Qwen3 VL 30B A3B Thinking",
-    "providerId": "qwen",
-    "family": "qwen",
-    "description": "Qwen3-VL-30B-A3B-Thinking is a multimodal model that unifies strong text generation with visual understanding for images and videos. Its Thinking variant enhances reasoning in STEM, math, and complex tasks. It excels...",
-    "status": "active",
-    "contextWindow": 262144,
-    "maxOutputTokens": 235929,
-    "modalities": {
-      "input": [
-        "text",
-        "image"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.29,
-        "outputPricePer1M": 1,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10065,71 +12118,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-openai-gpt-5-pro",
-    "name": "[OR] OpenAI: GPT-5 Pro",
-    "providerId": "openai",
-    "family": "openai",
-    "description": "GPT-5 Pro is OpenAI’s most advanced model, offering major improvements in reasoning, code quality, and user experience. It is optimized for complex tasks that require step-by-step reasoning, instruction following, and...",
-    "status": "active",
-    "contextWindow": 400000,
-    "maxOutputTokens": 128000,
-    "modalities": {
-      "input": [
-        "image",
-        "text",
-        "file"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 15,
-        "outputPricePer1M": 120,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-openai-gpt-5-pro:batch",
-    "name": "[OR] OpenAI: GPT-5 Pro (batch)",
-    "providerId": "openai",
-    "family": "openai",
-    "description": "GPT-5 Pro is OpenAI’s most advanced model, offering major improvements in reasoning, code quality, and user experience. It is optimized for complex tasks that require step-by-step reasoning, instruction following, and...",
-    "status": "active",
-    "contextWindow": 400000,
-    "maxOutputTokens": 128000,
-    "modalities": {
-      "input": [
-        "image",
-        "text",
-        "file"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 7.5,
-        "outputPricePer1M": 60,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10141,7 +12130,7 @@ export const orModels: TokenomicsModel[] = [
     "family": "z-ai",
     "description": "Compared with GLM-4.5, this generation brings several key improvements: Longer context window: The context window has been expanded from 128K to 200K tokens, enabling the model to handle more complex...",
     "status": "active",
-    "contextWindow": 204800,
+    "contextWindow": 202752,
     "maxOutputTokens": 131072,
     "modalities": {
       "input": [
@@ -10159,7 +12148,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.5,
         "outputPricePer1M": 2,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10191,39 +12180,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 3,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-anthropic-claude-sonnet-4.5:batch",
-    "name": "[OR] Anthropic: Claude Sonnet 4.5 (batch)",
-    "providerId": "anthropic",
-    "family": "anthropic",
-    "description": "Claude Sonnet 4.5 is Anthropic’s most advanced Sonnet model to date, optimized for real-world agents and coding workflows. It delivers state-of-the-art performance on coding benchmarks such as SWE-bench Verified, with...",
-    "status": "active",
-    "contextWindow": 1000000,
-    "maxOutputTokens": 64000,
-    "modalities": {
-      "input": [
-        "text",
-        "image",
-        "file"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 1.5,
-        "outputPricePer1M": 7.5,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10253,7 +12210,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.27,
         "outputPricePer1M": 0.41,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10283,7 +12240,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10313,7 +12270,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.85,
         "outputPricePer1M": 1.25,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10326,7 +12283,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "Qwen3-VL-235B-A22B Instruct is an open-weight multimodal model that unifies strong text generation with visual understanding across images and video. The Instruct model targets general vision-language use (VQA, document parsing, chart/table...",
     "status": "active",
     "contextWindow": 262144,
-    "maxOutputTokens": 32768,
+    "maxOutputTokens": 235929,
     "modalities": {
       "input": [
         "text",
@@ -10344,7 +12301,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.21,
         "outputPricePer1M": 1.9,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10374,7 +12331,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.27,
         "outputPricePer1M": 1,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10404,7 +12361,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.195,
         "outputPricePer1M": 0.975,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10417,7 +12374,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "Qwen3-Next-80B-A3B-Instruct is an instruction-tuned chat model in the Qwen3-Next series optimized for fast, stable responses without “thinking” traces. It targets complex tasks across reasoning, code generation, knowledge QA, and multilingual...",
     "status": "active",
     "contextWindow": 262144,
-    "maxOutputTokens": 16384,
+    "maxOutputTokens": 235929,
     "modalities": {
       "input": [
         "text"
@@ -10431,40 +12388,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.09,
+        "inputPricePer1M": 0.1,
         "outputPricePer1M": 1.1,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-moonshotai-kimi-k2-0905",
-    "name": "[OR] MoonshotAI: Kimi K2 0905",
-    "providerId": "moonshotai",
-    "family": "moonshotai",
-    "description": "Kimi K2 0905 is the September update of [Kimi K2 0711](moonshotai/kimi-k2). It is a large-scale Mixture-of-Experts (MoE) language model developed by Moonshot AI, featuring 1 trillion total parameters with 32...",
-    "status": "active",
-    "contextWindow": 262144,
-    "maxOutputTokens": 98304,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.6,
-        "outputPricePer1M": 2.5,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10494,7 +12421,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 3,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10524,70 +12451,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.25,
         "outputPricePer1M": 0.95,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-mistralai-mistral-medium-3.1",
-    "name": "[OR] Mistral: Mistral Medium 3.1",
-    "providerId": "mistralai",
-    "family": "mistralai",
-    "description": "Mistral Medium 3.1 is an updated version of Mistral Medium 3, which is a high-performance enterprise-grade language model designed to deliver frontier-level capabilities at significantly reduced operational cost. It balances...",
-    "status": "active",
-    "contextWindow": 131072,
-    "maxOutputTokens": 104857,
-    "modalities": {
-      "input": [
-        "text",
-        "image",
-        "file"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.39999999999999997,
-        "outputPricePer1M": 2,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-z-ai-glm-4.5v",
-    "name": "[OR] Z.ai: GLM 4.5V",
-    "providerId": "z-ai",
-    "family": "z-ai",
-    "description": "GLM-4.5V is a vision-language foundation model for multimodal agent applications. Built on a Mixture-of-Experts (MoE) architecture with 106B parameters and 12B activated parameters, it achieves state-of-the-art results in video understanding,...",
-    "status": "active",
-    "contextWindow": 65536,
-    "maxOutputTokens": 16384,
-    "modalities": {
-      "input": [
-        "text",
-        "image"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.6,
-        "outputPricePer1M": 1.7999999999999998,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10619,39 +12483,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-openai-gpt-5:batch",
-    "name": "[OR] OpenAI: GPT-5 (batch)",
-    "providerId": "openai",
-    "family": "openai",
-    "description": "GPT-5 is OpenAI’s most advanced model, offering major improvements in reasoning, code quality, and user experience. It is optimized for complex tasks that require step-by-step reasoning, instruction following, and accuracy...",
-    "status": "active",
-    "contextWindow": 400000,
-    "maxOutputTokens": 128000,
-    "modalities": {
-      "input": [
-        "text",
-        "image",
-        "file"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.625,
-        "outputPricePer1M": 5,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10664,7 +12496,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "GPT-5 Mini is a compact version of GPT-5, designed to handle lighter-weight reasoning tasks. It provides the same instruction-following and safety-tuning benefits as GPT-5, but with reduced latency and cost....",
     "status": "active",
     "contextWindow": 400000,
-    "maxOutputTokens": 128000,
+    "maxOutputTokens": 360000,
     "modalities": {
       "input": [
         "text",
@@ -10683,39 +12515,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.25,
         "outputPricePer1M": 2,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-openai-gpt-5-mini:batch",
-    "name": "[OR] OpenAI: GPT-5 Mini (batch)",
-    "providerId": "openai",
-    "family": "openai",
-    "description": "GPT-5 Mini is a compact version of GPT-5, designed to handle lighter-weight reasoning tasks. It provides the same instruction-following and safety-tuning benefits as GPT-5, but with reduced latency and cost....",
-    "status": "active",
-    "contextWindow": 400000,
-    "maxOutputTokens": 128000,
-    "modalities": {
-      "input": [
-        "text",
-        "image",
-        "file"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.125,
-        "outputPricePer1M": 1,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10728,7 +12528,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "GPT-5-Nano is the smallest and fastest variant in the GPT-5 system, optimized for developer tools, rapid interactions, and ultra-low latency environments. While limited in reasoning depth compared to its larger...",
     "status": "active",
     "contextWindow": 400000,
-    "maxOutputTokens": 128000,
+    "maxOutputTokens": 360000,
     "modalities": {
       "input": [
         "text",
@@ -10744,42 +12544,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.049999999999999996,
-        "outputPricePer1M": 0.39999999999999997,
+        "inputPricePer1M": 0.05,
+        "outputPricePer1M": 0.4,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-openai-gpt-5-nano:batch",
-    "name": "[OR] OpenAI: GPT-5 Nano (batch)",
-    "providerId": "openai",
-    "family": "openai",
-    "description": "GPT-5-Nano is the smallest and fastest variant in the GPT-5 system, optimized for developer tools, rapid interactions, and ultra-low latency environments. While limited in reasoning depth compared to its larger...",
-    "status": "active",
-    "contextWindow": 400000,
-    "maxOutputTokens": 128000,
-    "modalities": {
-      "input": [
-        "text",
-        "image",
-        "file"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.024999999999999998,
-        "outputPricePer1M": 0.19999999999999998,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10792,7 +12560,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "gpt-oss-120b is an open-weight, 117B-parameter Mixture-of-Experts (MoE) language model from OpenAI designed for high-reasoning, agentic, and general-purpose production use cases. It activates 5.1B parameters per forward pass and is optimized...",
     "status": "active",
     "contextWindow": 131072,
-    "maxOutputTokens": 65536,
+    "maxOutputTokens": 117964,
     "modalities": {
       "input": [
         "text"
@@ -10806,10 +12574,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.15,
-        "outputPricePer1M": 0.6,
+        "inputPricePer1M": 0.037,
+        "outputPricePer1M": 0.17,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10839,7 +12607,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.0296,
         "outputPricePer1M": 0.136,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10869,7 +12637,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.03,
         "outputPricePer1M": 0.13,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10899,7 +12667,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.024,
         "outputPricePer1M": 0.112,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10931,7 +12699,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 15,
         "outputPricePer1M": 75,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10963,7 +12731,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 7.5,
         "outputPricePer1M": 37.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10992,9 +12760,40 @@ export const orModels: TokenomicsModel[] = [
     "pricing": [
       {
         "inputPricePer1M": 0.3,
-        "outputPricePer1M": 0.8999999999999999,
+        "outputPricePer1M": 0.9,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-mistralai-codestral-2508:batch",
+    "name": "[OR] Mistral: Codestral 2508 (batch)",
+    "providerId": "mistralai",
+    "family": "mistralai",
+    "description": "Mistral's cutting-edge language model for coding released end of July 2025. Codestral specializes in low-latency, high-frequency tasks such as fill-in-the-middle (FIM), code correction and test generation.\n\n[Blog Post](https://mistral.ai/news/codestral-25-08)",
+    "status": "active",
+    "contextWindow": 256000,
+    "maxOutputTokens": 204800,
+    "modalities": {
+      "input": [
+        "text",
+        "file"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.15,
+        "outputPricePer1M": 0.45,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11024,7 +12823,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11051,40 +12850,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.09999999999999999,
+        "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.3,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-z-ai-glm-4.5",
-    "name": "[OR] Z.ai: GLM 4.5",
-    "providerId": "z-ai",
-    "family": "z-ai",
-    "description": "GLM-4.5 is our latest flagship foundation model, purpose-built for agent-based applications. It leverages a Mixture-of-Experts (MoE) architecture and supports a context length of up to 128k tokens. GLM-4.5 delivers significantly...",
-    "status": "active",
-    "contextWindow": 131072,
-    "maxOutputTokens": 98304,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.6,
-        "outputPricePer1M": 2.2,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11111,40 +12880,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.13,
-        "outputPricePer1M": 0.85,
+        "inputPricePer1M": 0.2,
+        "outputPricePer1M": 1.1,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-qwen-qwen3-235b-a22b-thinking-2507",
-    "name": "[OR] Qwen: Qwen3 235B A22B Thinking 2507",
-    "providerId": "qwen",
-    "family": "qwen",
-    "description": "Qwen3-235B-A22B-Thinking-2507 is a high-performance, open-weight Mixture-of-Experts (MoE) language model optimized for complex reasoning tasks. It activates 22B of its 235B parameters per forward pass and natively supports up to 262,144...",
-    "status": "active",
-    "contextWindow": 128000,
-    "maxOutputTokens": 16384,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.44999999999999996,
-        "outputPricePer1M": 3.5,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11174,7 +12913,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 1,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11202,10 +12941,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.09999999999999999,
-        "outputPricePer1M": 0.19999999999999998,
+        "inputPricePer1M": 0.1,
+        "outputPricePer1M": 0.2,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11236,10 +12975,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.09999999999999999,
-        "outputPricePer1M": 0.39999999999999997,
+        "inputPricePer1M": 0.1,
+        "outputPricePer1M": 0.4,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11252,7 +12991,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "Qwen3-235B-A22B-Instruct-2507 is a multilingual, instruction-tuned mixture-of-experts language model based on the Qwen3-235B architecture, with 22B active parameters per forward pass. It is optimized for general-purpose text generation, including instruction following,...",
     "status": "active",
     "contextWindow": 262144,
-    "maxOutputTokens": 117964,
+    "maxOutputTokens": 235929,
     "modalities": {
       "input": [
         "text"
@@ -11267,39 +13006,9 @@ export const orModels: TokenomicsModel[] = [
     "pricing": [
       {
         "inputPricePer1M": 0.14,
-        "outputPricePer1M": 0.7999999999999999,
+        "outputPricePer1M": 0.8,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-moonshotai-kimi-k2",
-    "name": "[OR] MoonshotAI: Kimi K2 0711",
-    "providerId": "moonshotai",
-    "family": "moonshotai",
-    "description": "Kimi K2 Instruct is a large-scale Mixture-of-Experts (MoE) language model developed by Moonshot AI, featuring 1 trillion total parameters with 32 billion active per forward pass. It is optimized for...",
-    "status": "active",
-    "contextWindow": 131072,
-    "maxOutputTokens": 98304,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.5700000000000001,
-        "outputPricePer1M": 2.3,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11326,23 +13035,23 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.19999999999999998,
-        "outputPricePer1M": 0.8999999999999999,
+        "inputPricePer1M": 0.2,
+        "outputPricePer1M": 0.9,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
   },
   {
-    "id": "or-tencent-hunyuan-a13b-instruct",
-    "name": "[OR] Tencent: Hunyuan A13B Instruct",
-    "providerId": "tencent",
-    "family": "tencent",
-    "description": "Hunyuan-A13B is a 13B active parameter Mixture-of-Experts (MoE) language model developed by Tencent, with a total parameter count of 80B and support for reasoning via Chain-of-Thought. It offers competitive benchmark...",
+    "id": "or-tngtech-deepseek-r1t2-chimera",
+    "name": "[OR] TNG: DeepSeek R1T2 Chimera",
+    "providerId": "tngtech",
+    "family": "tngtech",
+    "description": "DeepSeek-TNG-R1T2-Chimera is the second-generation Chimera model from TNG Tech. It is a 671 B-parameter mixture-of-experts text-generation model assembled from DeepSeek-AI’s R1-0528, R1, and V3-0324 checkpoints with an Assembly-of-Experts merge. The...",
     "status": "active",
     "contextWindow": 131072,
-    "maxOutputTokens": 117964,
+    "maxOutputTokens": 32768,
     "modalities": {
       "input": [
         "text"
@@ -11356,10 +13065,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.14,
-        "outputPricePer1M": 0.5700000000000001,
+        "inputPricePer1M": 1,
+        "outputPricePer1M": 2.625,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11386,10 +13095,40 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.8999999999999999,
+        "inputPricePer1M": 0.9,
         "outputPricePer1M": 1.9,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-morph-morph-v3-large:batch",
+    "name": "[OR] Morph: Morph V3 Large (batch)",
+    "providerId": "morph",
+    "family": "morph",
+    "description": "Morph's high-accuracy apply model for complex code edits. ~4,500 tokens/sec with 98% accuracy for precise code transformations. The model requires the prompt to be in the following format: <instruction>{instruction}</instruction> <code>{initial_code}</code>...",
+    "status": "active",
+    "contextWindow": 262144,
+    "maxOutputTokens": 131072,
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.45,
+        "outputPricePer1M": 0.95,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11416,10 +13155,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.7999999999999999,
+        "inputPricePer1M": 0.8,
         "outputPricePer1M": 1.2,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11431,7 +13170,7 @@ export const orModels: TokenomicsModel[] = [
     "family": "mistralai",
     "description": "Mistral-Small-3.2-24B-Instruct-2506 is an updated 24B parameter model from Mistral optimized for instruction following, repetition reduction, and improved function calling. Compared to the 3.1 release, version 3.2 significantly improves accuracy on...",
     "status": "active",
-    "contextWindow": 256000,
+    "contextWindow": 131072,
     "maxOutputTokens": 16384,
     "modalities": {
       "input": [
@@ -11448,139 +13187,9 @@ export const orModels: TokenomicsModel[] = [
     "pricing": [
       {
         "inputPricePer1M": 0.075,
-        "outputPricePer1M": 0.19999999999999998,
+        "outputPricePer1M": 0.2,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-minimax-minimax-m1",
-    "name": "[OR] MiniMax: MiniMax M1",
-    "providerId": "minimax",
-    "family": "minimax",
-    "description": "MiniMax-M1 is a large-scale, open-weight reasoning model designed for extended context and high-efficiency inference. It leverages a hybrid Mixture-of-Experts (MoE) architecture paired with a custom \"lightning attention\" mechanism, allowing it...",
-    "status": "active",
-    "contextWindow": 1000000,
-    "maxOutputTokens": 40000,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.55,
-        "outputPricePer1M": 2.2,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-google-gemini-2.5-flash",
-    "name": "[OR] Google: Gemini 2.5 Flash",
-    "providerId": "google",
-    "family": "google",
-    "description": "Gemini 2.5 Flash is Google's state-of-the-art workhorse model, specifically designed for advanced reasoning, coding, mathematics, and scientific tasks. It includes built-in \"thinking\" capabilities, enabling it to provide responses with greater...",
-    "status": "active",
-    "contextWindow": 1048576,
-    "maxOutputTokens": 65535,
-    "modalities": {
-      "input": [
-        "file",
-        "image",
-        "text",
-        "audio",
-        "video"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.3,
-        "outputPricePer1M": 2.5,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-google-gemini-2.5-pro",
-    "name": "[OR] Google: Gemini 2.5 Pro",
-    "providerId": "google",
-    "family": "google",
-    "description": "Gemini 2.5 Pro is Google’s state-of-the-art AI model designed for advanced reasoning, coding, mathematics, and scientific tasks. It employs “thinking” capabilities, enabling it to reason through responses with enhanced accuracy...",
-    "status": "active",
-    "contextWindow": 1048576,
-    "maxOutputTokens": 65536,
-    "modalities": {
-      "input": [
-        "text",
-        "image",
-        "file",
-        "audio",
-        "video"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 1.25,
-        "outputPricePer1M": 10,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-openai-o3-pro",
-    "name": "[OR] OpenAI: o3 Pro",
-    "providerId": "openai",
-    "family": "openai",
-    "description": "The o-series of models are trained with reinforcement learning to think before they answer and perform complex reasoning. The o3-pro model uses more compute to think harder and provide consistently...",
-    "status": "active",
-    "contextWindow": 200000,
-    "maxOutputTokens": 100000,
-    "modalities": {
-      "input": [
-        "text",
-        "file",
-        "image"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 20,
-        "outputPricePer1M": 80,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11613,7 +13222,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11641,41 +13250,9 @@ export const orModels: TokenomicsModel[] = [
     "pricing": [
       {
         "inputPricePer1M": 0.5,
-        "outputPricePer1M": 2.1500000000000004,
+        "outputPricePer1M": 2.15,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-mistralai-mistral-medium-3",
-    "name": "[OR] Mistral: Mistral Medium 3",
-    "providerId": "mistralai",
-    "family": "mistralai",
-    "description": "Mistral Medium 3 is a high-performance enterprise-grade language model designed to deliver frontier-level capabilities at significantly reduced operational cost. It balances state-of-the-art reasoning and multimodal performance with 8× lower cost...",
-    "status": "active",
-    "contextWindow": 131072,
-    "maxOutputTokens": 104857,
-    "modalities": {
-      "input": [
-        "text",
-        "image",
-        "file"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.39999999999999997,
-        "outputPricePer1M": 2,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11706,7 +13283,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.18,
         "outputPricePer1M": 0.18,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11736,7 +13313,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.12,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11766,7 +13343,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.12,
         "outputPricePer1M": 0.24,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11796,103 +13373,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.08,
         "outputPricePer1M": 0.28,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-openai-o3",
-    "name": "[OR] OpenAI: o3",
-    "providerId": "openai",
-    "family": "openai",
-    "description": "o3 is a well-rounded and powerful model across domains. It sets a new standard for math, science, coding, and visual reasoning tasks. It also excels at technical writing and instruction-following....",
-    "status": "active",
-    "contextWindow": 200000,
-    "maxOutputTokens": 100000,
-    "modalities": {
-      "input": [
-        "image",
-        "text",
-        "file"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 2,
-        "outputPricePer1M": 8,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-openai-o3:batch",
-    "name": "[OR] OpenAI: o3 (batch)",
-    "providerId": "openai",
-    "family": "openai",
-    "description": "o3 is a well-rounded and powerful model across domains. It sets a new standard for math, science, coding, and visual reasoning tasks. It also excels at technical writing and instruction-following....",
-    "status": "active",
-    "contextWindow": 200000,
-    "maxOutputTokens": 100000,
-    "modalities": {
-      "input": [
-        "image",
-        "text",
-        "file"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 1,
-        "outputPricePer1M": 4,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-openai-o4-mini:batch",
-    "name": "[OR] OpenAI: o4 Mini (batch)",
-    "providerId": "openai",
-    "family": "openai",
-    "description": "OpenAI o4-mini is a compact reasoning model in the o-series, optimized for fast, cost-efficient performance while retaining strong multimodal and agentic capabilities. It supports tool use and demonstrates competitive reasoning...",
-    "status": "active",
-    "contextWindow": 200000,
-    "maxOutputTokens": 100000,
-    "modalities": {
-      "input": [
-        "image",
-        "text",
-        "file"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.55,
-        "outputPricePer1M": 2.2,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11924,7 +13405,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 8,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11956,7 +13437,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 4,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11985,10 +13466,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.39999999999999997,
-        "outputPricePer1M": 1.5999999999999999,
+        "inputPricePer1M": 0.4,
+        "outputPricePer1M": 1.6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12017,10 +13498,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.19999999999999998,
-        "outputPricePer1M": 0.7999999999999999,
+        "inputPricePer1M": 0.2,
+        "outputPricePer1M": 0.8,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12049,42 +13530,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.09999999999999999,
-        "outputPricePer1M": 0.39999999999999997,
+        "inputPricePer1M": 0.1,
+        "outputPricePer1M": 0.4,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-openai-gpt-4.1-nano:batch",
-    "name": "[OR] OpenAI: GPT-4.1 Nano (batch)",
-    "providerId": "openai",
-    "family": "openai",
-    "description": "For tasks that demand low latency, GPT‑4.1 nano is the fastest and cheapest model in the GPT-4.1 series. It delivers exceptional performance at a small size with its 1 million...",
-    "status": "active",
-    "contextWindow": 1047576,
-    "maxOutputTokens": 32768,
-    "modalities": {
-      "input": [
-        "image",
-        "text",
-        "file"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.049999999999999996,
-        "outputPricePer1M": 0.19999999999999998,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12115,7 +13564,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.35,
         "outputPricePer1M": 1,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12143,10 +13592,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.09999999999999999,
+        "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.3,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12159,7 +13608,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "DeepSeek V3, a 685B-parameter, mixture-of-experts model, is the latest iteration of the flagship chat model family from the DeepSeek team. It succeeds the [DeepSeek V3](/deepseek/deepseek-chat-v3) model and performs really well...",
     "status": "active",
     "contextWindow": 163840,
-    "maxOutputTokens": 115200,
+    "maxOutputTokens": 147456,
     "modalities": {
       "input": [
         "text"
@@ -12173,10 +13622,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.29,
-        "outputPricePer1M": 1.1400000000000001,
+        "inputPricePer1M": 0.25,
+        "outputPricePer1M": 1,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12205,9 +13654,9 @@ export const orModels: TokenomicsModel[] = [
     "pricing": [
       {
         "inputPricePer1M": 0.351,
-        "outputPricePer1M": 0.5549999999999999,
+        "outputPricePer1M": 0.555,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12235,10 +13684,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.049999999999999996,
-        "outputPricePer1M": 0.09999999999999999,
+        "inputPricePer1M": 0.05,
+        "outputPricePer1M": 0.1,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12266,10 +13715,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.049999999999999996,
+        "inputPricePer1M": 0.05,
         "outputPricePer1M": 0.15,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12299,7 +13748,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12326,10 +13775,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.09999999999999999,
-        "outputPricePer1M": 0.19999999999999998,
+        "inputPricePer1M": 0.1,
+        "outputPricePer1M": 0.2,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12342,7 +13791,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "Gemma 3 introduces multimodality, supporting vision-language input and text outputs. It handles context windows up to 128k tokens, understands over 140 languages, and offers improved math, reasoning, and chat capabilities,...",
     "status": "active",
     "contextWindow": 131072,
-    "maxOutputTokens": 117964,
+    "maxOutputTokens": 16384,
     "modalities": {
       "input": [
         "text",
@@ -12358,9 +13807,9 @@ export const orModels: TokenomicsModel[] = [
     "pricing": [
       {
         "inputPricePer1M": 0.08,
-        "outputPricePer1M": 0.35,
+        "outputPricePer1M": 0.16,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12388,9 +13837,9 @@ export const orModels: TokenomicsModel[] = [
     "pricing": [
       {
         "inputPricePer1M": 0.55,
-        "outputPricePer1M": 0.7999999999999999,
+        "outputPricePer1M": 0.8,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12421,7 +13870,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 8,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12452,7 +13901,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 3,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12482,38 +13931,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 8,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-mistralai-mistral-saba",
-    "name": "[OR] Mistral: Saba",
-    "providerId": "mistralai",
-    "family": "mistralai",
-    "description": "Mistral Saba is a 24B-parameter language model specifically designed for the Middle East and South Asia, delivering accurate and contextually relevant responses while maintaining efficient performance. Trained on curated regional...",
-    "status": "active",
-    "contextWindow": 32768,
-    "maxOutputTokens": 26214,
-    "modalities": {
-      "input": [
-        "text",
-        "file"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.19999999999999998,
-        "outputPricePer1M": 0.6,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12540,10 +13958,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.7999999999999999,
-        "outputPricePer1M": 1.5999999999999999,
+        "inputPricePer1M": 0.8,
+        "outputPricePer1M": 1.6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12571,10 +13989,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.7999999999999999,
+        "inputPricePer1M": 0.8,
         "outputPricePer1M": 1,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12604,38 +14022,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.26,
         "outputPricePer1M": 0.78,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-openai-o3-mini:batch",
-    "name": "[OR] OpenAI: o3 Mini (batch)",
-    "providerId": "openai",
-    "family": "openai",
-    "description": "OpenAI o3-mini is a cost-efficient language model optimized for STEM reasoning tasks, particularly excelling in science, mathematics, and coding. This model supports the `reasoning_effort` parameter, which can be set to...",
-    "status": "active",
-    "contextWindow": 200000,
-    "maxOutputTokens": 100000,
-    "modalities": {
-      "input": [
-        "text",
-        "file"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.55,
-        "outputPricePer1M": 2.2,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12662,10 +14049,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.049999999999999996,
+        "inputPricePer1M": 0.05,
         "outputPricePer1M": 0.08,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12696,7 +14083,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 1,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12726,7 +14113,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.07,
         "outputPricePer1M": 0.14,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12756,7 +14143,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.2574,
         "outputPricePer1M": 1.0287,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12786,7 +14173,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.0375,
         "outputPricePer1M": 0.15,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12799,7 +14186,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "The Meta Llama 3.3 multilingual large language model (LLM) is a pretrained and instruction tuned generative model in 70B (text in/text out). The Llama 3.3 instruction tuned text only model...",
     "status": "active",
     "contextWindow": 131072,
-    "maxOutputTokens": 128000,
+    "maxOutputTokens": 32768,
     "modalities": {
       "input": [
         "text"
@@ -12813,10 +14200,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.19999999999999998,
-        "outputPricePer1M": 0.52,
+        "inputPricePer1M": 0.59,
+        "outputPricePer1M": 0.79,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12847,7 +14234,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.06,
         "outputPricePer1M": 0.24,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12877,7 +14264,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.035,
         "outputPricePer1M": 0.14,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12905,10 +14292,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.7999999999999999,
-        "outputPricePer1M": 3.1999999999999997,
+        "inputPricePer1M": 0.8,
+        "outputPricePer1M": 3.2,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12940,38 +14327,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-mistralai-mistral-large-2407",
-    "name": "[OR] Mistral Large 2407",
-    "providerId": "mistralai",
-    "family": "mistralai",
-    "description": "This is Mistral AI's flagship model, Mistral Large 2 (version mistral-large-2407). It's a proprietary weights-available model and excels at reasoning, code, JSON, chat, and more. Read the launch announcement [here](https://mistral.ai/news/mistral-large-2407/)....",
-    "status": "active",
-    "contextWindow": 131072,
-    "maxOutputTokens": 104857,
-    "modalities": {
-      "input": [
-        "text",
-        "file"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 2,
-        "outputPricePer1M": 6,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13001,7 +14357,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.66,
         "outputPricePer1M": 1,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13028,100 +14384,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.39999999999999997,
-        "outputPricePer1M": 0.39999999999999997,
+        "inputPricePer1M": 0.4,
+        "outputPricePer1M": 0.4,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-anthracite-org-magnum-v4-72b",
-    "name": "[OR] Magnum v4 72B",
-    "providerId": "anthracite-org",
-    "family": "anthracite-org",
-    "description": "This is a series of models designed to replicate the prose quality of the Claude 3 models, specifically Sonnet(https://openrouter.ai/anthropic/claude-3.5-sonnet) and Opus(https://openrouter.ai/anthropic/claude-3-opus).\n\nThe model is fine-tuned on top of [Qwen2.5 72B](https://openrouter.ai/qwen/qwen-2.5-72b-instruct).",
-    "status": "active",
-    "contextWindow": 32768,
-    "maxOutputTokens": 4096,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 2.5,
-        "outputPricePer1M": 5,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-qwen-qwen-2.5-7b-instruct",
-    "name": "[OR] Qwen: Qwen2.5 7B Instruct",
-    "providerId": "qwen",
-    "family": "qwen",
-    "description": "Qwen2.5 7B is the latest series of Qwen large language models. Qwen2.5 brings the following improvements upon Qwen2: - Significantly more knowledge and has greatly improved capabilities in coding and...",
-    "status": "active",
-    "contextWindow": 32768,
-    "maxOutputTokens": 29491,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.09999999999999999,
-        "outputPricePer1M": 0.19999999999999998,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-meta-llama-llama-3.2-1b-instruct",
-    "name": "[OR] Meta: Llama 3.2 1B Instruct",
-    "providerId": "meta-llama",
-    "family": "meta-llama",
-    "description": "Llama 3.2 1B is a 1-billion-parameter language model focused on efficiently performing natural language tasks, such as summarization, dialogue, and multilingual text analysis. Its smaller size allows it to operate...",
-    "status": "active",
-    "contextWindow": 60000,
-    "maxOutputTokens": 54000,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.027,
-        "outputPricePer1M": 0.201,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13134,7 +14400,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "Llama 3.2 3B is a 3-billion-parameter multilingual large language model, optimized for advanced natural language processing tasks like dialogue generation, reasoning, and summarization. Designed with the latest transformer architecture, it...",
     "status": "active",
     "contextWindow": 131072,
-    "maxOutputTokens": 72000,
+    "maxOutputTokens": 117964,
     "modalities": {
       "input": [
         "text"
@@ -13148,10 +14414,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.0509,
-        "outputPricePer1M": 0.335,
+        "inputPricePer1M": 0.05,
+        "outputPricePer1M": 0.33,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13179,9 +14445,9 @@ export const orModels: TokenomicsModel[] = [
     "pricing": [
       {
         "inputPricePer1M": 0.36,
-        "outputPricePer1M": 0.39999999999999997,
+        "outputPricePer1M": 0.4,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13211,7 +14477,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13241,37 +14507,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-sao10k-l3.1-euryale-70b",
-    "name": "[OR] Sao10K: Llama 3.1 Euryale 70B v2.2",
-    "providerId": "sao10k",
-    "family": "sao10k",
-    "description": "Euryale L3.1 70B v2.2 is a model focused on creative roleplay from [Sao10k](https://ko-fi.com/sao10k). It is the successor of [Euryale L3 70B v2.1](/models/sao10k/l3-euryale-70b).",
-    "status": "active",
-    "contextWindow": 131072,
-    "maxOutputTokens": 16384,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.85,
-        "outputPricePer1M": 0.85,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13299,9 +14535,9 @@ export const orModels: TokenomicsModel[] = [
     "pricing": [
       {
         "inputPricePer1M": 0.04,
-        "outputPricePer1M": 0.049999999999999996,
+        "outputPricePer1M": 0.05,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13333,7 +14569,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13363,7 +14599,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.72,
         "outputPricePer1M": 0.72,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13390,10 +14626,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.049999999999999996,
+        "inputPricePer1M": 0.05,
         "outputPricePer1M": 0.08,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13423,7 +14659,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.029,
         "outputPricePer1M": 0.03,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13455,7 +14691,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13487,7 +14723,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13519,7 +14755,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.075,
         "outputPricePer1M": 0.3,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13549,7 +14785,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.65,
         "outputPricePer1M": 0.65,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13581,7 +14817,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13613,7 +14849,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13645,220 +14881,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-mistralai-mixtral-8x22b-instruct",
-    "name": "[OR] Mistral: Mixtral 8x22B Instruct",
-    "providerId": "mistralai",
-    "family": "mistralai",
-    "description": "Mistral's official instruct fine-tuned version of [Mixtral 8x22B](/models/mistralai/mixtral-8x22b). It uses 39B active parameters out of 141B, offering unparalleled cost efficiency for its size. Its strengths include: - strong math, coding,...",
-    "status": "active",
-    "contextWindow": 65536,
-    "maxOutputTokens": 52428,
-    "modalities": {
-      "input": [
-        "text",
-        "file"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 2,
-        "outputPricePer1M": 6,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-openai-gpt-4-turbo:batch",
-    "name": "[OR] OpenAI: GPT-4 Turbo (batch)",
-    "providerId": "openai",
-    "family": "openai",
-    "description": "The latest GPT-4 Turbo model with vision capabilities. Vision requests can now use JSON mode and function calling.\n\nTraining data: up to December 2023.",
-    "status": "active",
-    "contextWindow": 128000,
-    "maxOutputTokens": 4096,
-    "modalities": {
-      "input": [
-        "text",
-        "image"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 5,
-        "outputPricePer1M": 15,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-mistralai-mistral-large",
-    "name": "[OR] Mistral Large",
-    "providerId": "mistralai",
-    "family": "mistralai",
-    "description": "This is Mistral AI's flagship model, Mistral Large 2 (version `mistral-large-2407`). It's a proprietary weights-available model and excels at reasoning, code, JSON, chat, and more. Read the launch announcement [here](https://mistral.ai/news/mistral-large-2407/)....",
-    "status": "active",
-    "contextWindow": 128000,
-    "maxOutputTokens": 102400,
-    "modalities": {
-      "input": [
-        "text",
-        "file"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 2,
-        "outputPricePer1M": 6,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-openai-gpt-3.5-turbo-0613",
-    "name": "[OR] OpenAI: GPT-3.5 Turbo (older v0613)",
-    "providerId": "openai",
-    "family": "openai",
-    "description": "GPT-3.5 Turbo is OpenAI's fastest model. It can understand and generate natural language or code, and is optimized for chat and traditional completion tasks.\n\nTraining data up to Sep 2021.",
-    "status": "active",
-    "contextWindow": 4095,
-    "maxOutputTokens": 3685,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 1,
-        "outputPricePer1M": 2,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-openai-gpt-3.5-turbo-16k",
-    "name": "[OR] OpenAI: GPT-3.5 Turbo 16k",
-    "providerId": "openai",
-    "family": "openai",
-    "description": "This model offers four times the context length of gpt-3.5-turbo, allowing it to support approximately 20 pages of text in a single request at a higher cost. Training data: up...",
-    "status": "active",
-    "contextWindow": 16385,
-    "maxOutputTokens": 4096,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 3,
-        "outputPricePer1M": 4,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-mancer-weaver",
-    "name": "[OR] Mancer: Weaver (alpha)",
-    "providerId": "mancer",
-    "family": "mancer",
-    "description": "An attempt to recreate Claude-style verbosity, but don't expect the same level of coherence or memory. Meant for use in roleplay/narrative situations.",
-    "status": "active",
-    "contextWindow": 8000,
-    "maxOutputTokens": 6000,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.39999999999999997,
-        "outputPricePer1M": 0.75,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-undi95-remm-slerp-l2-13b",
-    "name": "[OR] ReMM SLERP 13B",
-    "providerId": "undi95",
-    "family": "undi95",
-    "description": "A recreation trial of the original MythoMax-L2-B13 but with updated models. #merge",
-    "status": "active",
-    "contextWindow": 6144,
-    "maxOutputTokens": 5529,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.35,
-        "outputPricePer1M": 0.65,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13870,7 +14893,7 @@ export const orModels: TokenomicsModel[] = [
     "family": "gryphe",
     "description": "One of the highest performing and most popular fine-tunes of Llama 2 13B, with rich descriptions and roleplay. #merge",
     "status": "active",
-    "contextWindow": 8192,
+    "contextWindow": 4096,
     "maxOutputTokens": 3686,
     "modalities": {
       "input": [
@@ -13888,37 +14911,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.08,
         "outputPricePer1M": 0.11,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-openai-gpt-4",
-    "name": "[OR] OpenAI: GPT-4",
-    "providerId": "openai",
-    "family": "openai",
-    "description": "OpenAI's flagship model, GPT-4 is a large-scale multimodal language model capable of solving difficult problems with greater accuracy than previous models due to its broader general knowledge and advanced reasoning...",
-    "status": "active",
-    "contextWindow": 8191,
-    "maxOutputTokens": 4096,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 30,
-        "outputPricePer1M": 60,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13928,42 +14921,7 @@ export const orModels: TokenomicsModel[] = [
     "name": "[OR] Auto Router",
     "providerId": "openrouter",
     "family": "openrouter",
-    "description": "Auto is OpenRouter’s general-purpose router, now powered by [Jev Router](https://openrouter.ai/typesafe/jev-router). It replaces market-spend rankings with request-aware selection of both the model and reasoning effort, weighing task difficulty, measured benchmark results,...",
-    "status": "active",
-    "contextWindow": 2000000,
-    "maxOutputTokens": 0,
-    "modalities": {
-      "input": [
-        "text",
-        "image",
-        "audio",
-        "file",
-        "video"
-      ],
-      "output": [
-        "text",
-        "image"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": -1000000,
-        "outputPricePer1M": -1000000,
-        "currency": "USD",
-        "effectiveDate": "2026-11-05",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-openrouter-auto-code",
-    "name": "[OR] Auto Code",
-    "providerId": "openrouter",
-    "family": "openrouter",
-    "description": "Auto Code is OpenRouter’s router built specifically for coding agents and harnesses. It uses the same routing engine as the [Auto Router](https://openrouter.ai/openrouter/auto), with every request treated as part of an...",
+    "description": "Auto is OpenRouter’s flagship model router, built for general-purpose usage. Each request bills at the routed model's rate (API pricing shows -1). It adapts to each request, choosing cost-optimal models...",
     "status": "active",
     "contextWindow": 2000000,
     "maxOutputTokens": 65536,
@@ -13988,7 +14946,42 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": -1000000,
         "outputPricePer1M": -1000000,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-openrouter-auto-code",
+    "name": "[OR] Auto Code",
+    "providerId": "openrouter",
+    "family": "openrouter",
+    "description": "Auto Code is OpenRouter’s router built specifically for coding agents and harnesses. Each request bills at the routed model's rate (API pricing shows -1). It uses the same routing engine...",
+    "status": "active",
+    "contextWindow": 2000000,
+    "maxOutputTokens": 65536,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "file",
+        "video"
+      ],
+      "output": [
+        "text",
+        "image"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": -1000000,
+        "outputPricePer1M": -1000000,
+        "currency": "USD",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14022,7 +15015,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": -1000000,
         "outputPricePer1M": -1000000,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14052,7 +15045,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": -1000000,
         "outputPricePer1M": -1000000,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14062,7 +15055,7 @@ export const orModels: TokenomicsModel[] = [
     "name": "[OR] Auto Router (Beta)",
     "providerId": "openrouter",
     "family": "openrouter",
-    "description": "The experimental version of our Auto Router where we test new improvements. Use it to get the latest and greatest version of our general purpose auto router, but expect beta...",
+    "description": "The experimental version of our Auto Router where we test new improvements. Each request bills at the routed model's rate (API pricing shows -1). Use it to get the latest...",
     "status": "active",
     "contextWindow": 2000000,
     "maxOutputTokens": 65536,
@@ -14087,7 +15080,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": -1000000,
         "outputPricePer1M": -1000000,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14097,7 +15090,7 @@ export const orModels: TokenomicsModel[] = [
     "name": "[OR] OpenRouter: Fusion",
     "providerId": "openrouter",
     "family": "openrouter",
-    "description": "Fusion turns your prompt into a small multi-model deliberation. A panel of expert models (see below) analyzes your prompt in parallel with web search and web fetch enabled, then a...",
+    "description": "Fusion turns your prompt into a small multi-model deliberation. Each request bills at the rates of the models it calls (API pricing shows -1). A panel of expert models (see...",
     "status": "active",
     "contextWindow": 1000000,
     "maxOutputTokens": 0,
@@ -14117,7 +15110,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": -1000000,
         "outputPricePer1M": -1000000,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14127,7 +15120,7 @@ export const orModels: TokenomicsModel[] = [
     "name": "[OR] Pareto Code Router",
     "providerId": "openrouter",
     "family": "openrouter",
-    "description": "The Pareto Router maintains a tiered shortlist of strong coding models, ranked by [Artificial Analysis](https://artificialanalysis.ai/) coding percentiles. Set min_coding_score between 0 and 1 on the [pareto-router plugin](https://openrouter.ai/docs/guides/routing/routers/pareto-router#the-min_coding_score-parameter) to control how...",
+    "description": "The Pareto Router maintains a tiered shortlist of strong coding models, ranked by [Artificial Analysis](https://artificialanalysis.ai/) coding percentiles. Each request bills at the routed model's rate (API pricing shows -1). Set...",
     "status": "active",
     "contextWindow": 2000000,
     "maxOutputTokens": 0,
@@ -14147,7 +15140,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": -1000000,
         "outputPricePer1M": -1000000,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14178,7 +15171,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14208,7 +15201,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": -1000000,
         "outputPricePer1M": -1000000,
         "currency": "USD",
-        "effectiveDate": "2026-11-05",
+        "effectiveDate": "2026-12-21",
         "source": "https://openrouter.ai/models"
       }
     ]
