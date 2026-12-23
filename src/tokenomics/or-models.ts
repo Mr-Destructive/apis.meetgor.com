@@ -26,7 +26,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 40,
         "outputPricePer1M": 200,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -58,7 +58,39 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 4,
         "outputPricePer1M": 20,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-anthropic-claude-opus-5.6:batch",
+    "name": "[OR] Anthropic: Claude Opus 5.6 (batch)",
+    "providerId": "anthropic",
+    "family": "anthropic",
+    "description": "Claude Opus 5.6 is Anthropic's flagship model for demanding reasoning, coding, and long-horizon agentic work, succeeding Claude Opus 5.5 at the same price. Anthropic reports a large jump in coding,...",
+    "status": "active",
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "file"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 2,
+        "outputPricePer1M": 10,
+        "currency": "USD",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -90,7 +122,39 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-anthropic-claude-sonnet-5.6:batch",
+    "name": "[OR] Anthropic: Claude Sonnet 5.6 (batch)",
+    "providerId": "anthropic",
+    "family": "anthropic",
+    "description": "Claude Sonnet 5.6 is Anthropic's Sonnet-class model for high-volume coding, agentic, and everyday knowledge work, succeeding Claude Sonnet 5.5 at the same per-token price. Anthropic reports it is more intelligent...",
+    "status": "active",
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "file"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 1,
+        "outputPricePer1M": 5,
+        "currency": "USD",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -122,7 +186,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.05,
         "outputPricePer1M": 0.25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -152,7 +216,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -182,7 +246,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -214,7 +278,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 1.2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -248,7 +312,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.5,
         "outputPricePer1M": 7.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -282,7 +346,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.5,
         "outputPricePer1M": 7.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -316,7 +380,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.75,
         "outputPricePer1M": 3.75,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -347,7 +411,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.084,
         "outputPricePer1M": 0.24,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -378,7 +442,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.042,
         "outputPricePer1M": 0.12,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -409,7 +473,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.6,
         "outputPricePer1M": 2.4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -441,7 +505,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -472,37 +536,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 3.2,
         "outputPricePer1M": 17.6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-scaledown-toolcall-fast:free",
-    "name": "[OR] ScaleDown: Toolcall Fast (free)",
-    "providerId": "scaledown",
-    "family": "scaledown",
-    "description": "Toolcall-Fast is the same Constrained Decoding Model (CDM) as ScaleDown Toolcall, with input capped at 100k tokens so it responds with lower latency. It is constrained to the tools you...",
-    "status": "active",
-    "contextWindow": 100000,
-    "maxOutputTokens": 90000,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0,
-        "outputPricePer1M": 0,
-        "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -515,7 +549,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "DeepSeek V4.1 Flash 1214 is DeepSeek’s December 14 update for coding agents and computer use. It can call tools in parallel, so an agent can gather results from independent tasks...",
     "status": "active",
     "contextWindow": 1048576,
-    "maxOutputTokens": 943718,
+    "maxOutputTokens": 393216,
     "modalities": {
       "input": [
         "text",
@@ -530,10 +564,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.034,
-        "outputPricePer1M": 0.46,
+        "inputPricePer1M": 0.15,
+        "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -561,10 +595,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.045,
-        "outputPricePer1M": 0.194,
+        "inputPricePer1M": 0.024,
+        "outputPricePer1M": 0.093,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -595,7 +629,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.55,
         "outputPricePer1M": 1.4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -628,7 +662,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 8,
         "outputPricePer1M": 40,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -661,7 +695,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 4,
         "outputPricePer1M": 20,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -693,7 +727,39 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.5,
         "outputPricePer1M": 7.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
+        "source": "https://openrouter.ai/models"
+      }
+    ]
+  },
+  {
+    "id": "or-google-gemini-nano-banana-3:batch",
+    "name": "[OR] Google: Nano Banana 3 (batch)",
+    "providerId": "google",
+    "family": "google",
+    "description": "Nano Banana 3 (Gemini Nano Banana 3) is Google's image generation and editing model, succeeding Nano Banana 2.1. It accepts text and image inputs and returns images with optional text....",
+    "status": "active",
+    "contextWindow": 131072,
+    "maxOutputTokens": 65536,
+    "modalities": {
+      "input": [
+        "image",
+        "text"
+      ],
+      "output": [
+        "image",
+        "text"
+      ]
+    },
+    "tags": [
+      "openrouter"
+    ],
+    "pricing": [
+      {
+        "inputPricePer1M": 0.75,
+        "outputPricePer1M": 3.75,
+        "currency": "USD",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -727,7 +793,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.07,
         "outputPricePer1M": 0.35,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -759,7 +825,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.02,
         "outputPricePer1M": 0.15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -791,7 +857,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.03,
         "outputPricePer1M": 0.18,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -823,7 +889,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.029,
         "outputPricePer1M": 0.175,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -855,7 +921,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.8,
         "outputPricePer1M": 3.1,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -885,7 +951,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -915,7 +981,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -947,7 +1013,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.4,
         "outputPricePer1M": 4.4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -977,7 +1043,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 3,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1004,10 +1070,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.439,
-        "outputPricePer1M": 1.327,
+        "inputPricePer1M": 0.448,
+        "outputPricePer1M": 1.357,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1037,7 +1103,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.85,
         "outputPricePer1M": 2.65,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1067,7 +1133,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1101,7 +1167,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 4,
         "outputPricePer1M": 20,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1135,7 +1201,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 3,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1164,10 +1230,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.2298,
-        "outputPricePer1M": 8.991,
+        "inputPricePer1M": 0.3,
+        "outputPricePer1M": 8,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1199,7 +1265,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 4,
         "outputPricePer1M": 20,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1231,7 +1297,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 2.7,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1262,7 +1328,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.12,
         "outputPricePer1M": 0.36,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1293,7 +1359,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.5,
         "outputPricePer1M": 1,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1323,7 +1389,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.03,
         "outputPricePer1M": 0.12,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1353,7 +1419,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.09,
         "outputPricePer1M": 0.36,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1386,7 +1452,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.5,
         "outputPricePer1M": 1,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1414,10 +1480,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.02475,
-        "outputPricePer1M": 0.099,
+        "inputPricePer1M": 0.06,
+        "outputPricePer1M": 0.24,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1448,7 +1514,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.06,
         "outputPricePer1M": 0.24,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1479,7 +1545,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.2,
         "outputPricePer1M": 2.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1510,7 +1576,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1544,7 +1610,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 3,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1578,7 +1644,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.5,
         "outputPricePer1M": 7.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1610,7 +1676,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 8,
         "outputPricePer1M": 40,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1642,7 +1708,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 4,
         "outputPricePer1M": 20,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1674,7 +1740,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 8,
         "outputPricePer1M": 40,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1706,7 +1772,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 4,
         "outputPricePer1M": 20,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1738,7 +1804,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1770,7 +1836,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1802,7 +1868,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1834,7 +1900,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1865,7 +1931,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.07,
         "outputPricePer1M": 0.281,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1897,7 +1963,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.425,
         "outputPricePer1M": 4.275,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1928,7 +1994,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 0.9,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1962,7 +2028,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.5,
         "outputPricePer1M": 7.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -1996,7 +2062,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.75,
         "outputPricePer1M": 3.75,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2026,7 +2092,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.28,
         "outputPricePer1M": 1.13,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2056,7 +2122,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.13,
         "outputPricePer1M": 3.94,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2090,7 +2156,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 4,
         "outputPricePer1M": 20,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2124,7 +2190,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2155,7 +2221,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2186,7 +2252,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 1,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2218,7 +2284,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 8,
         "outputPricePer1M": 40,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2250,7 +2316,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 4,
         "outputPricePer1M": 20,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2263,7 +2329,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "Muse Ember is the smallest and most efficient model from Meta that’s designed for complex reasoning execution and the work agents repeat all day: tool calls, coding agent subtasks, routing,...",
     "status": "active",
     "contextWindow": 1048576,
-    "maxOutputTokens": 524288,
+    "maxOutputTokens": 943718,
     "modalities": {
       "input": [
         "text",
@@ -2284,7 +2350,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2316,7 +2382,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 8,
         "outputPricePer1M": 40,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2346,7 +2412,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.08,
         "outputPricePer1M": 0.2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2376,7 +2442,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2409,7 +2475,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.5,
         "outputPricePer1M": 9,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2439,7 +2505,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.2,
         "outputPricePer1M": 0.8,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2472,7 +2538,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.5,
         "outputPricePer1M": 9,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2502,7 +2568,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.2,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2533,7 +2599,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.417,
         "outputPricePer1M": 1.2505,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2563,7 +2629,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 1.2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2595,7 +2661,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.37,
         "outputPricePer1M": 1.25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2626,7 +2692,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 12.5,
         "outputPricePer1M": 75,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2658,7 +2724,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 10,
         "outputPricePer1M": 50,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2690,7 +2756,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 10,
         "outputPricePer1M": 50,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2721,7 +2787,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.07,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2752,7 +2818,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2784,7 +2850,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2816,7 +2882,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.5,
         "outputPricePer1M": 2.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2848,7 +2914,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2880,7 +2946,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.5,
         "outputPricePer1M": 2.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2909,10 +2975,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.2298,
-        "outputPricePer1M": 8.991,
+        "inputPricePer1M": 0.3,
+        "outputPricePer1M": 8,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2944,7 +3010,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.372,
         "outputPricePer1M": 5.583,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -2976,7 +3042,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 4,
         "outputPricePer1M": 20,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3008,7 +3074,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3039,7 +3105,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.098,
         "outputPricePer1M": 0.294,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3070,7 +3136,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.035,
         "outputPricePer1M": 0.149,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3101,7 +3167,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 1.2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3133,7 +3199,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.6,
         "outputPricePer1M": 3,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3163,7 +3229,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.125,
         "outputPricePer1M": 0.4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3194,7 +3260,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.08,
         "outputPricePer1M": 0.13,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3228,7 +3294,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 4.25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3260,7 +3326,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.47,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3292,7 +3358,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3323,7 +3389,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": -1000000,
         "outputPricePer1M": -1000000,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3353,7 +3419,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.05,
         "outputPricePer1M": 0.7,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3387,7 +3453,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 4,
         "outputPricePer1M": 20,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3421,7 +3487,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3453,7 +3519,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.04,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3485,7 +3551,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.04,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3519,7 +3585,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 4,
         "outputPricePer1M": 20,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3551,7 +3617,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3583,7 +3649,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.05,
         "outputPricePer1M": 0.25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3615,7 +3681,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.5,
         "outputPricePer1M": 7.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3647,7 +3713,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.75,
         "outputPricePer1M": 3.75,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3678,7 +3744,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.7,
         "outputPricePer1M": 2.1,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3708,7 +3774,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.075,
         "outputPricePer1M": 0.225,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3740,7 +3806,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3772,7 +3838,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3804,7 +3870,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3836,7 +3902,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3868,7 +3934,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3900,7 +3966,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3933,7 +3999,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 1.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3964,7 +4030,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 3,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -3994,7 +4060,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.68,
         "outputPricePer1M": 5.28,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4026,7 +4092,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 4,
         "outputPricePer1M": 12,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4056,7 +4122,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.7,
         "outputPricePer1M": 1.4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4086,7 +4152,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 3,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4117,7 +4183,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 1.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4149,7 +4215,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4181,7 +4247,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.05,
         "outputPricePer1M": 0.25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4213,7 +4279,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4245,7 +4311,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.05,
         "outputPricePer1M": 0.25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4277,7 +4343,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4309,7 +4375,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4341,7 +4407,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4373,7 +4439,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4405,7 +4471,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 4,
         "outputPricePer1M": 20,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4437,7 +4503,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4470,7 +4536,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 4.35,
         "outputPricePer1M": 8.7,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4503,7 +4569,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.14,
         "outputPricePer1M": 0.28,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4536,7 +4602,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.435,
         "outputPricePer1M": 0.87,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4568,7 +4634,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4600,7 +4666,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.6,
         "outputPricePer1M": 4.8,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4633,7 +4699,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.47,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4664,7 +4730,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.075,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4696,7 +4762,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.37,
         "outputPricePer1M": 1.25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4726,7 +4792,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.66,
         "outputPricePer1M": 1.98,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4739,7 +4805,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "This model always redirects to the latest model in the DeepSeek Flash family.",
     "status": "active",
     "contextWindow": 1048576,
-    "maxOutputTokens": 943718,
+    "maxOutputTokens": 393216,
     "modalities": {
       "input": [
         "text",
@@ -4754,10 +4820,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.034,
-        "outputPricePer1M": 0.46,
+        "inputPricePer1M": 0.15,
+        "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4788,7 +4854,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.55,
         "outputPricePer1M": 1.4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4818,7 +4884,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.03,
         "outputPricePer1M": 0.15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4848,7 +4914,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.05,
         "outputPricePer1M": 0.23,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4881,7 +4947,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 8,
         "outputPricePer1M": 40,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4913,7 +4979,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4945,7 +5011,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -4977,7 +5043,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5009,7 +5075,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 30,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5041,7 +5107,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5072,7 +5138,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.13,
         "outputPricePer1M": 0.59,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5103,7 +5169,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.05,
         "outputPricePer1M": 0.15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5135,7 +5201,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 10,
         "outputPricePer1M": 50,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5167,7 +5233,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5199,7 +5265,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 10,
         "outputPricePer1M": 50,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5231,7 +5297,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5263,7 +5329,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5295,7 +5361,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.15,
         "outputPricePer1M": 3.45,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5328,7 +5394,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 4.25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5362,7 +5428,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.825,
         "outputPricePer1M": 4.125,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5396,7 +5462,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.375,
         "outputPricePer1M": 1.875,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5428,7 +5494,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 10,
         "outputPricePer1M": 50,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5460,7 +5526,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5490,7 +5556,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.06,
         "outputPricePer1M": 0.15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5519,10 +5585,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.11,
-        "outputPricePer1M": 0.6,
+        "inputPricePer1M": 0.075,
+        "outputPricePer1M": 0.25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5554,7 +5620,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.08,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5586,7 +5652,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.47,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5615,10 +5681,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.11,
-        "outputPricePer1M": 0.6,
+        "inputPricePer1M": 0.075,
+        "outputPricePer1M": 0.25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5650,7 +5716,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.023,
         "outputPricePer1M": 0.068,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5682,7 +5748,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.08,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5713,7 +5779,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.2156,
         "outputPricePer1M": 0.6468,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5743,7 +5809,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.044,
         "outputPricePer1M": 0.177,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5773,7 +5839,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.074,
         "outputPricePer1M": 0.295,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5805,7 +5871,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.4,
         "outputPricePer1M": 4.4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5835,7 +5901,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5865,7 +5931,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.8,
         "outputPricePer1M": 5.75,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5895,7 +5961,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.074,
         "outputPricePer1M": 0.295,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5925,7 +5991,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.0774,
         "outputPricePer1M": 1.554,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5955,7 +6021,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.28,
         "outputPricePer1M": 1.249,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -5985,7 +6051,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6015,7 +6081,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.8,
         "outputPricePer1M": 5.75,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6047,7 +6113,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.06,
         "outputPricePer1M": 1.96,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6079,7 +6145,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.16,
         "outputPricePer1M": 2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6092,7 +6158,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "Qwen3.8 27B is an open-weight dense vision-language model from Qwen. It is suited for coding, professional workflows, research, multimodal interaction, and long-running agent tasks, with flexible thinking that can be...",
     "status": "active",
     "contextWindow": 262144,
-    "maxOutputTokens": 65536,
+    "maxOutputTokens": 235929,
     "modalities": {
       "input": [
         "text",
@@ -6111,7 +6177,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.04,
         "outputPricePer1M": 1.25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6145,7 +6211,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.75,
         "outputPricePer1M": 3.75,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6179,7 +6245,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.375,
         "outputPricePer1M": 1.875,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6211,7 +6277,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.5,
         "outputPricePer1M": 2.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6241,7 +6307,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6271,7 +6337,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.66,
         "outputPricePer1M": 1.98,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6303,7 +6369,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6335,7 +6401,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.6,
         "outputPricePer1M": 4.8,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6365,7 +6431,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.025,
         "outputPricePer1M": 0.1,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6395,7 +6461,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6427,7 +6493,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.9,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6457,7 +6523,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6488,7 +6554,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 1.2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6519,7 +6585,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.24,
         "outputPricePer1M": 0.96,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6552,7 +6618,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 4.25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6582,7 +6648,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.06,
         "outputPricePer1M": 0.18,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6612,7 +6678,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.06,
         "outputPricePer1M": 0.18,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6642,7 +6708,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.048,
         "outputPricePer1M": 0.144,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6674,7 +6740,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.45,
         "outputPricePer1M": 1.2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6706,7 +6772,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.36,
         "outputPricePer1M": 0.96,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6738,7 +6804,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.03,
         "outputPricePer1M": 0.13,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6770,7 +6836,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6802,37 +6868,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 12.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-inclusionai-ling-3.0-flash",
-    "name": "[OR] inclusionAI: Ling 3.0 Flash",
-    "providerId": "inclusionai",
-    "family": "inclusionai",
-    "description": "*Ling-3.0-flash* is a *124B-parameter Mixture-of-Experts (MoE) model*, with approximately *5.1B parameters activated per token*. The model is designed with *token efficiency and production-scale agentic inference* as key priorities, enabling developers...",
-    "status": "active",
-    "contextWindow": 262144,
-    "maxOutputTokens": 32768,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.021,
-        "outputPricePer1M": 0.063,
-        "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6866,7 +6902,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.75,
         "outputPricePer1M": 3.75,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6900,7 +6936,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.375,
         "outputPricePer1M": 1.875,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6934,7 +6970,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 2.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -6968,7 +7004,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 1.25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7000,7 +7036,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.2,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7032,7 +7068,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.192,
         "outputPricePer1M": 15.9,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7064,7 +7100,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.28,
         "outputPricePer1M": 11.4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7096,7 +7132,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.85,
         "outputPricePer1M": 9.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7129,7 +7165,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 4.25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7161,7 +7197,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.2,
         "outputPricePer1M": 1.2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7193,7 +7229,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7225,7 +7261,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.2,
         "outputPricePer1M": 1.2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7257,7 +7293,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7289,7 +7325,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 12,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7321,7 +7357,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7353,7 +7389,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 12,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7385,7 +7421,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7417,7 +7453,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 30,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7449,7 +7485,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7478,10 +7514,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 5,
-        "outputPricePer1M": 30,
+        "inputPricePer1M": 5.5,
+        "outputPricePer1M": 33,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7513,7 +7549,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7545,7 +7581,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7577,7 +7613,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7607,7 +7643,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.7,
         "outputPricePer1M": 1.4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7637,7 +7673,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 3,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7669,7 +7705,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7701,7 +7737,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7733,7 +7769,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.25,
         "outputPricePer1M": 1.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7765,7 +7801,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.125,
         "outputPricePer1M": 0.75,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7796,7 +7832,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 30,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7828,7 +7864,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.5,
         "outputPricePer1M": 3,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7860,7 +7896,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 12,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7890,7 +7926,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.62,
         "outputPricePer1M": 2.42,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7921,7 +7957,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.63,
         "outputPricePer1M": 3.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7953,7 +7989,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 8,
         "outputPricePer1M": 40,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -7985,7 +8021,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 10,
         "outputPricePer1M": 50,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8017,7 +8053,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8047,7 +8083,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 1.2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8077,7 +8113,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8108,7 +8144,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.32,
         "outputPricePer1M": 1.28,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8139,7 +8175,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.23,
         "outputPricePer1M": 0.92,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8171,7 +8207,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 1.2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8203,7 +8239,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.224,
         "outputPricePer1M": 0.88,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8235,7 +8271,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.2,
         "outputPricePer1M": 1.15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8267,7 +8303,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8299,7 +8335,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 12.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8329,7 +8365,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.475,
         "outputPricePer1M": 4.425,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8363,7 +8399,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.5,
         "outputPricePer1M": 9,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8397,7 +8433,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.75,
         "outputPricePer1M": 4.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8429,7 +8465,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 1.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8463,7 +8499,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.25,
         "outputPricePer1M": 1.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8497,7 +8533,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.125,
         "outputPricePer1M": 0.75,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8529,7 +8565,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 30,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8561,7 +8597,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 2.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8593,7 +8629,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8625,7 +8661,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.5,
         "outputPricePer1M": 7.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8657,7 +8693,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.75,
         "outputPricePer1M": 3.75,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8690,7 +8726,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8722,7 +8758,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8754,7 +8790,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.75,
         "outputPricePer1M": 4.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8788,7 +8824,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 4,
         "outputPricePer1M": 20,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8820,7 +8856,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.192,
         "outputPricePer1M": 15.9,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8852,7 +8888,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.85,
         "outputPricePer1M": 9.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8886,7 +8922,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.5,
         "outputPricePer1M": 7.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8918,7 +8954,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8950,7 +8986,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 1.8,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -8982,7 +9018,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1875,
         "outputPricePer1M": 1.125,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9014,7 +9050,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.12,
         "outputPricePer1M": 0.9,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9046,7 +9082,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.45,
         "outputPricePer1M": 3.2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9078,7 +9114,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.31,
         "outputPricePer1M": 3.04,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9110,7 +9146,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 30,
         "outputPricePer1M": 180,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9142,7 +9178,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 15,
         "outputPricePer1M": 90,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9174,7 +9210,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 30,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9206,7 +9242,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9236,7 +9272,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.888188,
         "outputPricePer1M": 1.5082,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9266,7 +9302,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.09,
         "outputPricePer1M": 0.18,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9299,7 +9335,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 8,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9331,7 +9367,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 4,
         "outputPricePer1M": 20,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9362,7 +9398,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.65,
         "outputPricePer1M": 3.41,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9394,7 +9430,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9426,7 +9462,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 12.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9456,7 +9492,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.966,
         "outputPricePer1M": 3.036,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9486,7 +9522,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9518,7 +9554,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.075,
         "outputPricePer1M": 0.225,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9550,7 +9586,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9582,7 +9618,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.032,
         "outputPricePer1M": 0.117,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9614,7 +9650,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.2,
         "outputPricePer1M": 0.4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9646,7 +9682,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9678,7 +9714,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.096,
         "outputPricePer1M": 0.296,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9710,7 +9746,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.325,
         "outputPricePer1M": 1.95,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9742,7 +9778,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.2,
         "outputPricePer1M": 4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9774,7 +9810,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 2.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9806,7 +9842,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 2.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9838,7 +9874,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9870,7 +9906,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9902,7 +9938,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.1,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9932,7 +9968,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.6,
         "outputPricePer1M": 1.8,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9964,7 +10000,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.2,
         "outputPricePer1M": 1.25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -9996,7 +10032,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.625,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10028,7 +10064,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.75,
         "outputPricePer1M": 4.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10060,7 +10096,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.375,
         "outputPricePer1M": 2.25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10091,7 +10127,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10122,7 +10158,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.075,
         "outputPricePer1M": 0.3,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10152,7 +10188,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.075,
         "outputPricePer1M": 0.4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10184,7 +10220,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.25,
         "outputPricePer1M": 2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10216,7 +10252,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.085,
         "outputPricePer1M": 0.125,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10248,7 +10284,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 30,
         "outputPricePer1M": 180,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10280,7 +10316,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 15,
         "outputPricePer1M": 90,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10312,7 +10348,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10344,7 +10380,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 7.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10378,7 +10414,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.25,
         "outputPricePer1M": 1.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10410,7 +10446,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10442,7 +10478,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.5,
         "outputPricePer1M": 3,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10455,7 +10491,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "The Qwen3.5 Series 35B-A3B is a native vision-language model designed with a hybrid architecture that integrates linear attention mechanisms and a sparse mixture-of-experts model, achieving higher inference efficiency. Its overall...",
     "status": "active",
     "contextWindow": 262144,
-    "maxOutputTokens": 131072,
+    "maxOutputTokens": 235929,
     "modalities": {
       "input": [
         "text",
@@ -10471,10 +10507,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.065,
-        "outputPricePer1M": 0.75,
+        "inputPricePer1M": 0.15,
+        "outputPricePer1M": 1,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10506,7 +10542,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.26,
         "outputPricePer1M": 2.6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10538,7 +10574,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.225,
         "outputPricePer1M": 1.88,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10570,7 +10606,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.26,
         "outputPricePer1M": 2.08,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10602,7 +10638,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.065,
         "outputPricePer1M": 0.26,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10636,7 +10672,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 12,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10668,7 +10704,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.75,
         "outputPricePer1M": 14,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10698,7 +10734,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.8,
         "outputPricePer1M": 1.6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10732,7 +10768,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 12,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10766,7 +10802,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10798,7 +10834,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 3,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10830,7 +10866,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.5,
         "outputPricePer1M": 7.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10862,7 +10898,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.26,
         "outputPricePer1M": 1.56,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10894,7 +10930,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.45,
         "outputPricePer1M": 3,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10924,7 +10960,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 1.2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10954,7 +10990,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.6,
         "outputPricePer1M": 1.92,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -10986,7 +11022,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11018,7 +11054,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 12.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11048,7 +11084,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.12,
         "outputPricePer1M": 0.8,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11079,7 +11115,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.6,
         "outputPricePer1M": 3,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11109,7 +11145,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.6,
         "outputPricePer1M": 6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11141,7 +11177,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11173,7 +11209,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.6,
         "outputPricePer1M": 2.4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11203,7 +11239,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.0605,
         "outputPricePer1M": 0.4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11234,7 +11270,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.75,
         "outputPricePer1M": 14,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11264,7 +11300,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.4,
         "outputPricePer1M": 1.75,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11298,7 +11334,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.5,
         "outputPricePer1M": 3,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11332,37 +11368,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.25,
         "outputPricePer1M": 1.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-nvidia-nemotron-3-nano-30b-a3b",
-    "name": "[OR] NVIDIA: Nemotron 3 Nano 30B A3B",
-    "providerId": "nvidia",
-    "family": "nvidia",
-    "description": "NVIDIA Nemotron 3 Nano 30B A3B is a small language MoE model with highest compute efficiency and accuracy for developers to build specialized agentic AI systems. The model is fully...",
-    "status": "active",
-    "contextWindow": 262144,
-    "maxOutputTokens": 235929,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 0.06,
-        "outputPricePer1M": 0.24,
-        "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11394,7 +11400,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.75,
         "outputPricePer1M": 14,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11426,7 +11432,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 21,
         "outputPricePer1M": 168,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11458,7 +11464,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 10.5,
         "outputPricePer1M": 84,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11490,7 +11496,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.75,
         "outputPricePer1M": 14,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11522,7 +11528,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.875,
         "outputPricePer1M": 7,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11552,7 +11558,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 3,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11584,7 +11590,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 0.9,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11615,7 +11621,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11648,7 +11654,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.33,
         "outputPricePer1M": 2.75,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11679,7 +11685,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.2,
         "outputPricePer1M": 0.2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11710,7 +11716,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11741,7 +11747,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.075,
         "outputPricePer1M": 0.075,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11772,7 +11778,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.1,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11804,7 +11810,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.5,
         "outputPricePer1M": 1.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11836,7 +11842,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.25,
         "outputPricePer1M": 0.75,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11866,7 +11872,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.26,
         "outputPricePer1M": 0.38,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11898,7 +11904,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11930,7 +11936,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 12.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11962,7 +11968,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 12,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -11994,7 +12000,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12026,7 +12032,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.625,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12057,7 +12063,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12088,7 +12094,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.25,
         "outputPricePer1M": 2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12119,7 +12125,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 3,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12151,7 +12157,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.3,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12181,7 +12187,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.17,
         "outputPricePer1M": 0.36,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12213,7 +12219,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12245,7 +12251,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.5,
         "outputPricePer1M": 2.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12276,7 +12282,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.25,
         "outputPricePer1M": 0.75,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12308,7 +12314,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 2.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12339,7 +12345,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12369,7 +12375,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.5,
         "outputPricePer1M": 2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12401,7 +12407,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 3,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12431,7 +12437,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.27,
         "outputPricePer1M": 0.41,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12461,7 +12467,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12491,7 +12497,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.85,
         "outputPricePer1M": 1.25,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12522,7 +12528,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.21,
         "outputPricePer1M": 1.9,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12552,7 +12558,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.27,
         "outputPricePer1M": 1,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12582,7 +12588,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.195,
         "outputPricePer1M": 0.975,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12595,7 +12601,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "Qwen3-Next-80B-A3B-Instruct is an instruction-tuned chat model in the Qwen3-Next series optimized for fast, stable responses without “thinking” traces. It targets complex tasks across reasoning, code generation, knowledge QA, and multilingual...",
     "status": "active",
     "contextWindow": 262144,
-    "maxOutputTokens": 235929,
+    "maxOutputTokens": 16384,
     "modalities": {
       "input": [
         "text"
@@ -12609,40 +12615,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.1,
+        "inputPricePer1M": 0.09,
         "outputPricePer1M": 1.1,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
-        "source": "https://openrouter.ai/models"
-      }
-    ]
-  },
-  {
-    "id": "or-nousresearch-hermes-4-405b",
-    "name": "[OR] Nous: Hermes 4 405B",
-    "providerId": "nousresearch",
-    "family": "nousresearch",
-    "description": "Hermes 4 is a large-scale reasoning model built on Meta-Llama-3.1-405B and released by Nous Research. It introduces a hybrid reasoning mode, where the model can choose to deliberate internally with...",
-    "status": "active",
-    "contextWindow": 131072,
-    "maxOutputTokens": 117964,
-    "modalities": {
-      "input": [
-        "text"
-      ],
-      "output": [
-        "text"
-      ]
-    },
-    "tags": [
-      "openrouter"
-    ],
-    "pricing": [
-      {
-        "inputPricePer1M": 1,
-        "outputPricePer1M": 3,
-        "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12672,7 +12648,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.25,
         "outputPricePer1M": 0.95,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12704,7 +12680,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12736,7 +12712,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.25,
         "outputPricePer1M": 2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12768,7 +12744,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.05,
         "outputPricePer1M": 0.4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12798,7 +12774,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.09,
         "outputPricePer1M": 0.36,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12828,7 +12804,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.0296,
         "outputPricePer1M": 0.136,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12858,7 +12834,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.03,
         "outputPricePer1M": 0.13,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12888,7 +12864,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.024,
         "outputPricePer1M": 0.112,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12920,7 +12896,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 15,
         "outputPricePer1M": 75,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12952,7 +12928,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 7.5,
         "outputPricePer1M": 37.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -12983,7 +12959,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 0.9,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13014,7 +12990,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.45,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13044,7 +13020,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13074,7 +13050,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.3,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13104,7 +13080,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.2,
         "outputPricePer1M": 1.1,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13134,7 +13110,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.3,
         "outputPricePer1M": 1,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13165,7 +13141,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13199,7 +13175,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13229,7 +13205,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.14,
         "outputPricePer1M": 0.8,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13259,7 +13235,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.45,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13289,7 +13265,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 2.625,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13319,7 +13295,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.9,
         "outputPricePer1M": 1.9,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13349,7 +13325,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.45,
         "outputPricePer1M": 0.95,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13379,7 +13355,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.8,
         "outputPricePer1M": 1.2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13410,7 +13386,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.075,
         "outputPricePer1M": 0.2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13443,7 +13419,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13473,7 +13449,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.5,
         "outputPricePer1M": 2.15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13504,7 +13480,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.18,
         "outputPricePer1M": 0.18,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13534,7 +13510,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.12,
         "outputPricePer1M": 0.5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13564,7 +13540,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.12,
         "outputPricePer1M": 0.24,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13594,7 +13570,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.08,
         "outputPricePer1M": 0.28,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13626,7 +13602,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 8,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13658,7 +13634,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13690,7 +13666,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.4,
         "outputPricePer1M": 1.6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13722,7 +13698,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.2,
         "outputPricePer1M": 0.8,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13754,7 +13730,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13785,7 +13761,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.35,
         "outputPricePer1M": 1,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13816,7 +13792,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.3,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13846,7 +13822,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.25,
         "outputPricePer1M": 1,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13877,7 +13853,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.351,
         "outputPricePer1M": 0.555,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13890,7 +13866,7 @@ export const orModels: TokenomicsModel[] = [
     "description": "Gemma 3 introduces multimodality, supporting vision-language input and text outputs. It handles context windows up to 128k tokens, understands over 140 languages, and offers improved math, reasoning, and chat capabilities,...",
     "status": "active",
     "contextWindow": 131072,
-    "maxOutputTokens": 117964,
+    "maxOutputTokens": 16384,
     "modalities": {
       "input": [
         "text",
@@ -13905,10 +13881,10 @@ export const orModels: TokenomicsModel[] = [
     ],
     "pricing": [
       {
-        "inputPricePer1M": 0.04,
-        "outputPricePer1M": 0.05,
+        "inputPricePer1M": 0.05,
+        "outputPricePer1M": 0.1,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13939,7 +13915,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.05,
         "outputPricePer1M": 0.15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13969,7 +13945,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -13999,7 +13975,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.1,
         "outputPricePer1M": 0.2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14030,7 +14006,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.08,
         "outputPricePer1M": 0.16,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14060,7 +14036,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.55,
         "outputPricePer1M": 0.8,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14091,7 +14067,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 8,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14122,7 +14098,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 3,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14152,7 +14128,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2,
         "outputPricePer1M": 8,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14182,7 +14158,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.8,
         "outputPricePer1M": 1.6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14213,7 +14189,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.8,
         "outputPricePer1M": 1,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14243,7 +14219,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.26,
         "outputPricePer1M": 0.78,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14273,7 +14249,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.05,
         "outputPricePer1M": 0.08,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14304,7 +14280,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1,
         "outputPricePer1M": 1,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14334,7 +14310,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.07,
         "outputPricePer1M": 0.14,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14364,7 +14340,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.2574,
         "outputPricePer1M": 1.0287,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14394,7 +14370,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.0375,
         "outputPricePer1M": 0.15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14424,7 +14400,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.59,
         "outputPricePer1M": 0.79,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14455,7 +14431,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.06,
         "outputPricePer1M": 0.24,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14485,7 +14461,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.035,
         "outputPricePer1M": 0.14,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14516,7 +14492,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.8,
         "outputPricePer1M": 3.2,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14548,7 +14524,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14578,7 +14554,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.66,
         "outputPricePer1M": 1,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14608,7 +14584,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.4,
         "outputPricePer1M": 0.4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14638,7 +14614,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.05,
         "outputPricePer1M": 0.33,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14668,7 +14644,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.36,
         "outputPricePer1M": 0.4,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14698,7 +14674,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14728,7 +14704,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14758,7 +14734,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.04,
         "outputPricePer1M": 0.05,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14790,7 +14766,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14820,7 +14796,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.72,
         "outputPricePer1M": 0.72,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14850,7 +14826,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.05,
         "outputPricePer1M": 0.08,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14880,7 +14856,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.029,
         "outputPricePer1M": 0.03,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14912,7 +14888,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14944,7 +14920,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.15,
         "outputPricePer1M": 0.6,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -14976,7 +14952,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.075,
         "outputPricePer1M": 0.3,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -15006,7 +14982,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.65,
         "outputPricePer1M": 0.65,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -15038,7 +15014,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 2.5,
         "outputPricePer1M": 10,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -15070,7 +15046,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 5,
         "outputPricePer1M": 15,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -15102,7 +15078,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 1.25,
         "outputPricePer1M": 5,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -15132,7 +15108,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0.08,
         "outputPricePer1M": 0.11,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -15167,7 +15143,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": -1000000,
         "outputPricePer1M": -1000000,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -15202,7 +15178,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": -1000000,
         "outputPricePer1M": -1000000,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -15236,7 +15212,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": -1000000,
         "outputPricePer1M": -1000000,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -15266,7 +15242,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": -1000000,
         "outputPricePer1M": -1000000,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -15301,7 +15277,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": -1000000,
         "outputPricePer1M": -1000000,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -15331,7 +15307,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": -1000000,
         "outputPricePer1M": -1000000,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -15361,7 +15337,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": -1000000,
         "outputPricePer1M": -1000000,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -15392,7 +15368,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": 0,
         "outputPricePer1M": 0,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
@@ -15422,7 +15398,7 @@ export const orModels: TokenomicsModel[] = [
         "inputPricePer1M": -1000000,
         "outputPricePer1M": -1000000,
         "currency": "USD",
-        "effectiveDate": "2026-12-22",
+        "effectiveDate": "2026-12-23",
         "source": "https://openrouter.ai/models"
       }
     ]
